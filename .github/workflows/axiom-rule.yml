@@ -1,0 +1,15 @@
+# Owner's rule "pas d'axiom" with its explicit exclusion list (decisions D-1 and D-6, 2026-12-05). Blocking.
+# This repository holds the canonical checker and list; the other repositories fetch them from main.
+name: axiom-rule
+on:
+  push:
+  pull_request:
+jobs:
+  axiom-rule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checker controls
+        run: python3 tools/test_check_axiom_exclusions.py
+      - name: Check every axiom against the exclusion list
+        run: python3 tools/check_axiom_exclusions.py --repo LeanMaster --root .
