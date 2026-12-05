@@ -1,0 +1,216 @@
+{
+ "_comment": "Owner's decision D-1 (2026-12-05, 'Liste d'exclusion explicite'): exceptions to the rule 'pas d'axiom' (docs/RAPPORT_CLAUDE_CODE_2026-12.md section 0). Only planted negative controls for auditors (R4) and vendored third-party code that is not built (R5) are excluded. Any other `axiom` declaration in a listed repository is a violation; checked by tools/check_axiom_exclusions.py. Source: docs/AXIOM_INVENTORY_2026-12-05.md. Changing this list needs an owner decision.",
+ "decided": "2026-12-05",
+ "repositories": {
+  "S1": {
+   "github": "xaviercallens/SocrateAI-DualScaleTopologicalUniverseModel-LeanProposal",
+   "excluded": [
+    {
+     "id": "S1-03",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "i_sq",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-04",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "phi_sq",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-05",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "golden_coupling",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-06",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "modulus_Omega",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-07",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "E3_basis",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-08",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "phi_continued_fraction",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-09",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "phi_nested_radical",
+     "reason": "vendored third-party code, not built (R5)"
+    },
+    {
+     "id": "S1-10",
+     "path": "external/zenodo_20290893/omega-pcf-01-hilbert-polya-65ab6d0/lean/PCF_Complete_v11_Unified.lean",
+     "name": "hecke_1920",
+     "reason": "vendored third-party code, not built (R5)"
+    }
+   ]
+  },
+  "LeanMaster": {
+   "github": "xaviercallens/SocrateAI-Scientific-Agora-LeanMaster",
+   "excluded": [
+    {
+     "id": "LM-01",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H13/Autoresearch_Tadpole_controls.lean",
+     "name": "ctl_planted_axiom",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-02",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H7/Autoresearch_EnstrophyControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-03",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H7/contribution/Autoresearch_EnstrophyFlowControls.lean",
+     "name": "ctl_flow_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-04",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H7/contribution/recheck_Autoresearch_EnstrophyControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-05",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H8/Autoresearch_SkBoundControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-06",
+     "path": "contrib/openai_math_corollaries/audit/autoresearch_2026-10-25/H8/contribution/Autoresearch_SkBoundShapeControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-07",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/DipolarExcitonAuditH1Controls.lean",
+     "name": "audit_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-08",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/DipolarExcitonControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-09",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/DipolarExcitonMultipolarControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-10",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/DipolarExcitonStep1Controls.lean",
+     "name": "ctl1_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-11",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/DyadicHilbertControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-12",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/KeldyshCMControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-13",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/PopGenControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-14",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/YukawaControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-15",
+     "path": "contrib/openai_math_corollaries/lean/Autoresearch/YukawaMixControls.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-16",
+     "path": "contrib/openai_math_corollaries/lean/BAOCert/Axioms.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-17",
+     "path": "contrib/openai_math_corollaries/lean/BAOCert/P2/Axioms.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-18",
+     "path": "contrib/openai_math_corollaries/lean/BAOCert/P3/Axioms.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-19",
+     "path": "contrib/openai_math_corollaries/lean/Triangular/Axioms.lean",
+     "name": "ctl_cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-20",
+     "path": "contrib/openai_math_corollaries/verification/openai_math/hypotheses/night_2026-10-08/LT_CMP/controls/CtlSolAxiom.lean",
+     "name": "cheat",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "LM-21",
+     "path": "contrib/openai_math_corollaries/verification/openai_math/hypotheses/night_2026-10-08/LT_D/controls/neg_axiom.lean",
+     "name": "smuggled",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    }
+   ]
+  },
+  "QuantumFluids": {
+   "github": "xaviercallens/SocrateAI-Scientific-QuantumFluids",
+   "excluded": [
+    {
+     "id": "QF-01",
+     "path": "book/facts/audit_controls/AuditControls.lean",
+     "name": "planted_axiom",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    },
+    {
+     "id": "QF-02",
+     "path": "book/facts/audit_controls/AuditControls_audited.lean",
+     "name": "planted_axiom",
+     "reason": "planted negative control for an auditor, not built (R4)"
+    }
+   ]
+  },
+  "Simulator": {
+   "github": "xaviercallens/SocrateAI-Scientific-DualScaleSimulator",
+   "excluded": [],
+   "_note": "No exclusion decided. The 27 axioms of proofs/BuscherRules.lean and proofs/LeanscratchDB/HoloAlg.lean are retracted and out of the build after Simulator PR #19 (F6, 2026-12-05) but still present, so the checker reports them until the owner decides: delete the files, or exclude them as retracted."
+  },
+  "LeanFlow": {
+   "github": "xaviercallens/SocrateAI-Scientific-Agora-LeanFlow",
+   "excluded": []
+  }
+ }
+}
