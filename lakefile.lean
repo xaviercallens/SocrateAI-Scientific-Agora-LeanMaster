@@ -52,6 +52,13 @@ lean_lib «StringTheoryFormalization» where
 lean_lib «DualScaleStream2» where
   roots := #[`DualScaleStream2]
 
+-- === P0 of the owner's work plan (December 2026): frozen statements, proofs, controls ===
+-- Statements frozen by the owner on 2026-12-05 in `DualScaleP0/Statements.lean`; agents add proofs and controls only.
+-- Not a default_target; build with `lake build DualScaleP0`.
+
+lean_lib «DualScaleP0» where
+  roots := #[`DualScaleP0]
+
 -- === Stream 3: micro/macro dual-scale cosmology pilot ===
 -- Separate `lean_lib` so a Stream 3 failure never turns Streams 1/2 red; imports neither.
 -- Not a default_target until it builds clean; build with `lake build DualScaleCosmology`.
