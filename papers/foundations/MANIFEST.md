@@ -64,6 +64,8 @@ Every PDF here is hash-pinned at fetch time. `.txt` files are `pdftotext` extrac
 | hep-th_9605150.pdf | hep-th/9605150 | F-theory and Orientifolds | A. Sen | 1996 | 2cb9cfd0ee4ddea8ad25fa75e2c67df36f556ae89ce9c743a130614db6ea826f | yes | Tadpole correction (added 2026-09-18): each of the four O7-planes carries −4 units of seven-brane charge, neutralized by sixteen seven-branes, four at each plane, SO(8)⁴ (ll. 238–250) |
 | hep-th_9601038.pdf | hep-th/9601038 | Consistency Conditions for Orientifolds and D-Manifolds | E. G. Gimon, J. Polchinski | 1996 | 8f7f40e7770657b167d2e965089d8be2283d76576020f23fbd8f26789d3bb86e | yes | Tadpole correction (added 2026-09-18): type I on T⁴/ℤ₂ with 5-branes; eq. (3.12) (l. 503) is a Chan–Paton projection, not a charge; tadpole solution n₉ = n₅ = 32, eq. (4.1) (ll. 842–848) |
 | hep-th_9608145.pdf | hep-th/9608145 | Threshold Corrections in K3 × T² Heterotic String Compactifications | M. Henningson, G. Moore | 1996 | d70a2b45d92584696b40cedd34ab5dddbea8bdf6fdfe663ea59201a45b2294ed | yes | Stream 8 (added 2026-09-19): T⁴/Z_n orbifold K3s exist for n = 2, 3, 4, 6 (ll. 189–195); the four orbifolds are points of one K3 moduli space, hypermultiplets do not mix with vector multiplets, thresholds independent of n except on the orbifold-only Wilson-line branch, which freezes K3 at the orbifold point (ll. 1371–1381); extra SU(2) (n = 2) or U(1) (n = 3, 4, 6) only in the orbifold limit (ll. 1359–1367). Text-extraction caveats: l. 1536 reads n = 3, 4, 5 (for 6); the k_{a,b} table ll. 1325–1358 is scrambled — use (2.11), ll. 315–325 |
+| 2605_30417.pdf | 2605.30417v1 | Logarithm of charge ratio in black hole entropy | Muktajyoti Saha, Ashoke Sen, P. Shanmugapriya | 2026 | a1d4e5f77ac859681f81d9018bfcf7848daea493ad7eaed218547d535d433557 | yes | Charge-ratio test, report point 8a (fetched 2026-12-05; v1 of 28 May 2026 is the only version on the abs page that day; 25 pp.): ln(λ_Q/λ_P) coefficient `−(r+2)/2` for N = 4, `−8 ln λ_P − 4 ln(λ_Q/λ_P)` for N = 8, eq. (1.1) p. 3 ll. 94–105 and eq. (4.3) p. 18 ll. 761–767; microscopic value (2.5) p. 6 ll. 196–200; conventions (2.1)–(2.2) p. 5 ll. 157–168. Extracts and convention comparison: `saha_sen_2026_extracts.md` |
+| 2606_17149.pdf | 2606.17149v1 | Extended Supergravity Needs String Scale Cut-off | Ashoke Sen | 2026 | 1d88929371bb342f9299318f73b84d23edd35ac2cf598c93a68640ee1a117c81 | yes | Charge-ratio test, report point 8a (fetched 2026-12-05; v1 of 15 Jun 2026 is the only version on the abs page that day; 24 pp.): N = 4 result differs from 2605.30417 "since we are in a different duality frame", p. 11 ll. 429–433; pure-NSNS formula (3.6) p. 11 ll. 417–428; general formula (2.10) p. 8 l. 313 with n_NS of (3.3) p. 10 ll. 373–389 |
 
 ## Not downloaded (journal-only, cite by reference)
 
@@ -76,7 +78,7 @@ not from memory. (An earlier version of this list had the two Buscher years swap
 
 ## Notes
 
-- All arXiv PDFs fetched 2026-09-16; titles, authors, dates extracted from arXiv citation metadata (HTML meta tags)
+- arXiv PDFs fetched 2026-09-16 unless the row says otherwise (2605.30417 and 2606.17149: fetched 2026-12-05, version pinned in the arXiv ID column); titles, authors, dates extracted from arXiv citation metadata (HTML meta tags)
 - pdftotext available on system; all `.txt` files successfully generated
 - Huybrechts copy transferred from sibling repo (`SocrateAI-Scientific-Agora-K3-DarkMatter/docs/literature/`) to maintain canonical reference library across projects
-- All PDFs verified as valid PDF documents (v1.4); sizes range 130K–1.3M
+- All PDFs verified as valid PDF documents (v1.4; 2605_30417.pdf and 2606_17149.pdf are PDF 1.7); sizes range 130K–1.3M

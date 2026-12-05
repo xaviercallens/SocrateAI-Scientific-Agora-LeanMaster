@@ -1,0 +1,1043 @@
+                                                 Logarithm of charge ratio in black hole entropy
+
+
+
+                                                           Muktajyoti Saha, Ashoke Sen, P. Shanmugapriya
+
+                                                        International Centre for Theoretical Sciences - TIFR
+arXiv:2605.30417v1 [hep-th] 28 May 2026
+
+
+
+
+                                                                      Bengaluru - 560089, India
+                                           E-mail: muktajyoti.saha@icts.res.in, ashoke.sen@icts.res.in, shanmugapriya.prakasam@icts.res.in
+
+
+
+                                                                                     Abstract
+
+                                              Logarithmic correction to BPS black hole entropy, computed from microscopic description,
+                                          often contains terms involving large ratios of charges, besides the logarithmic terms involving
+                                          the overall scale of the charges. If the electric charges are much larger than the magnetic
+                                          charges, then the attractor value of the string coupling is small and one might hope to use
+                                          weakly coupled string theory to compute logarithmic corrections involving ratios of charges
+                                          from the macroscopic side. We compute these for black holes in flat space-time, preserving
+                                          four supercharges, in N = 2, N = 4 and N = 8 supersymmetric string compactifications
+                                          in four dimensions. We find perfect agreement with the microscopic results in N = 4 and
+                                          N = 8 theories, for which the microscopic results are known. Various stringy and statistical
+                                          mechanical effects become important in this analysis, including 1) use of the correct ultra-
+                                          violet cut-off (string scale instead of Planck scale), 2) correct path integral measure (ultra-
+                                          local measure with appropriate dilaton dependent metric), 3) use of the correct path integral
+                                          variable (Kalb-Ramond 2-form instead of the dual axion) and 4) change of ensemble (from
+                                          grand canonical to microcanonical). We also verify that the measure we use is consistent with
+                                          what follows from the BV formalism of string field theory.
+
+
+
+
+                                                                                         1
+Contents
+1 Introduction                                                                                               2
+
+2 The problem                                                                                                4
+
+3 Computation of the logarithmic terms                                                                       7
+        3.1   N = 4 theories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          10
+        3.2   N = 8 theory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          15
+
+4 Axion to Kalb-Ramond field                                                                               17
+
+5 N = 2 theories                                                                                           19
+
+A Measure from string field theory                                                                         20
+
+
+1         Introduction
+Black hole entropy in a quantum theory of gravity has a universal term given by the Bekenstein-
+Hawking formula. It also has a semi-universal term proportional to the logarithm of the area
+that depends only on the spectrum of massless states and their interaction in the low energy
+effective field theory, but is insensitive to the spectrum and interaction of massive states or the
+higher derivative terms in the low energy effective field theory. For many supersymmetric black
+holes the leading Bekenstein-Hawking entropy and the subleading logarithmic corrections have
+been shown to agree with the result of microscopic counting of the black hole states.1
+        The goal of this paper will be to explore the finer details of the logarithmic correction to
+the black hole entropy. Earlier analysis of logarithmic corrections was performed assuming
+that the near horizon geometry of the black hole has a single large parameter, – the area of
+the event horizon. In particular the string coupling was assumed to be of order unity so that
+the string scale and the Planck scale are of the same order, and one did not need to worry
+about whether the argument of the log involves the horizon area measured in string scale or the
+Planck scale. However for certain supersymmetric black holes, by taking the electric charges
+carried by the black hole to be much larger than the magnetic charges, one can ensure that the
+    1
+    Throughout this paper we shall define entropy as the logarithm of the appropriate helicity supertrace index
+to be defined later.
+
+
+
+                                                      2
+near horizon value of the string coupling is small. In this case we have two large near horizon
+parameters, the horizon area measured in the string scale and the inverse of the near horizon
+value of the string coupling. In terms of the charges, the large parameters can be taken to be
+the overall scale of the magnetic charge and the ratio of the electric and the magnetic charges.
+Consequently the black hole entropy can have two types of logarithmic terms: the logarithm
+of the magnetic charge and the logarithm of the ratio of the electric and the magnetic charge.
+   Since the near horizon string coupling is weak, one might expect that we can use perturba-
+tive string theory to compute the coefficients of these two type of logarithmic terms separately.
+This is the task we undertake in this paper. In particular, we compute this for black holes
+preserving four supercharges in a wide class of heterotic and type II string compactifications to
+3+1 dimensional Minkowski space with N = 4 and N = 8 supersymmetry using the procedure
+for computing black hole index described in [1–4]. For these black holes the exact result of
+microscopic counting is known. From these one can extract the coefficients of the logarithmic
+terms and we find perfect agreement between the microscopic and the macroscopic results in
+all cases.
+   We now summarize the main results. Let us denote by λQ and λP the scales of the electric
+and magnetic charges carried by the black hole. Then we find that both the macroscopic and
+the microscopic analysis give the following logarithmic correction to the black hole entropy:
+                                                       r+2    λQ
+                         N = 4 theories :          −       ln    ,
+                                                        2     λP
+                                                                             λQ
+                          N = 8 theory :           −8 ln λP − 4 ln              ,           (1.1)
+                                                                             λP
+where, for the N = 4 theories, r denotes the total number of matter multiplets in the theory.
+For the N = 8 theory, the spectrum and interaction are completely fixed by supersymmetry
+in the low energy limit.
+   We also derive similar results for N = 2 supersymmetric heterotic string theory in four
+dimensions with the result:
+                                                                   
+                         1                                 3 − nV            λQ
+                           (23 − nV + nH ) ln λP +                      ln      ,           (1.2)
+                         6                                    2              λP
+
+where nV and nH are, respectively, the number of vector multiplets and hypermultiplets. In
+this case there are no known microscopic counting results that one can compare this with.
+   During this analysis we encounter various subtle points that we list below:
+
+
+                                               3
+    1. We use the method of [1–4] to compute the index of the black holes under consideration.
+       This gives the result in the grand canonical ensemble. While extracting the microcanon-
+      ical entropy from this by Fourier transformation, we encounter additional logarithms of
+      the ratios of electric and magnetic charges that need to be accounted for.
+
+    2. String theory contains a Kalb-Ramond 2-form field which is often dualized to a scalar
+      field while writing the low energy effective action. However the result of path integral
+      over the scalar and the 2-form field differ by contribution from the zero modes of the two
+      form field. These generate logarithms of the ratios of electric and magnetic charges that
+      need to be accounted for.
+
+    3. Since for small string coupling the string scale and the Planck scale differ by a large
+      number, it makes a difference whether in computing the logarithmic corrections due to
+      the non-zero modes of the fields we take the ultra-violet cut-off to be string scale or the
+      Planck scale. In a weakly coupled string theory the natural ultra-violet cut-off is the
+      string scale. We use this for computing the contribution from the non-zero modes.
+
+    4. The choice of UV cut-off is also related to the integration measure that we need to use
+      while carrying out path integral over the zero modes of various fields. This is turn can
+      be determined from the BV master action of string field theory. We use this measure for
+      carrying out the path integral over the fields and show that this is also compatible with
+      using the string scale as the UV cut-off.
+
+
+2     The problem
+We shall analyze supersymmetric black holes, carrying four unbroken supersymmetries, in
+heterotic string theory on T 6 × R3,1 [5, 6], the 3+1 dimensional CHL type models [7] with
+N = 4 supersymmetry and type II string theory on T 6 × R3,1 [8, 9]. The CHL type models
+that we consider include all models analyzed in [10–14]. In these models we start from type
+II or heterotic string theory on T 6 and take a quotient by a transformation that acts on only
+the left-moving world-sheet fields, together with a shift along one of the circles. This projects
+out all the RR sector massless fields in the type II theory and preserves all supersymmetries
+arising from the right-moving sector of the world-sheet. We shall refer to type II on T 6 × R3,1
+as the N = 8 theory and the heterotic string theory on T 6 × R3,1 , as well as all the CHL type
+models, collectively as N = 4 theories. The black holes in the N = 8 theory could carry both
+
+                                                  4
+NSNS and RR sector charges, but we shall restrict the charge vector to lie in the NSNS sector.
+In this case, in all of these theories, the leading Bekenstein Hawking entropy for all of these
+black holes have the form
+                                            p
+                                  SBH = π    Q2 P 2 − (Q.P )2 ,                             (2.1)
+
+where Q and P are vectors of electric and magnetic charges carried by the black hole, and
+
+                      Q2 = QT LQ,       P 2 = P T LP,            Q.P = QT LP ,              (2.2)
+
+where L is a matrix with 6 eigenvalues −1, 6 eigenvalues +1 for the N = 8 theory and r
+eigenvalues +1 for the N = 4 theories. The value of r depends on the particular model we are
+considering. For T 6 compactification of heterotic string theory we have r = 22.
+   Logarithmic corrections to the entropy have been computed from path integral over massless
+fields in the near horizon AdS2 × S 2 geometry [15–17] as well as the full geometry [3, 4]. The
+computation was done in the limit when Q and P are both large. In this limit the size of the
+black hole scales as the charge and a logarithm of the size a of the black hole can be translated
+to a logarithm of the charge. Computations based on the near horizon AdS2 × S 2 geometry
+and the full geometry agree, and the result for the logarithmic correction is:
+
+                               N = 4 theories :             0,
+                                N = 8 theory :              −8 ln a .                       (2.3)
+
+Both the leading contribution (2.1) and the logarithmic correction (2.3) agree with the results
+of microscopic counting [5, 6, 8–11, 14–16, 18].
+   In this paper we shall consider a situation where the electric charges are much larger than
+the magnetic charges even though both charges are large. Let us denote by λQ and λP the
+scales of the electric and the magnetic charges. In this case we expect that there should also be
+corrections to the entropy proportional to ln(λQ /λP ). Let us parametrize the net logarithmic
+corrections to the entropy in these two theories as
+                                                            λQ
+                        N = 4 theories :            cH ln      ,
+                                                            λP
+                                                                        λQ
+                         N = 8 theory :             −8 ln λP + cII ln      ,                (2.4)
+                                                                        λP
+so as to be consistent with (2.3) when both λP and λQ are of order a. Our goal will be to
+compute the coefficients cH and cII .
+
+                                                5
+    The microscopic results for these ratios are known. In the N = 4 theories, the result
+is [5, 6, 10, 11, 14]2
+                                                r+2
+                                        cH = −         .                                  (2.5)
+                                                  2
+On the other hand in N = 8 theory, the full U-duality group forces the entropy to be a function
+   p
+of Q2 P 2 − (Q.P )2 , i.e. of the combination λQ λP . Hence it follows from (2.4) that
+
+                                                      cII = −4 .                                           (2.6)
+
+This also agrees with the result of microscopic counting [18].
+    A different approach to computing the coefficients cH from the macroscopic side was adopted
+in [6,10,11], where the four derivative correction to the effective action was first computed using
+a dual description of the theory following [19] and then that action was used to compute the
+correction to the entropy using Wald’s general formula [20]. Our goal will be to compute the
+entropy directly in the description where the string coupling is small instead of relying on any
+conjectured duality symmetry.
+       For later use, it will be useful to review some features of the near horizon geometry of the
+black hole. From (2.3) it follows that in the Einstein frame, the size of the black hole is of
+order
+                                                                      p
+                                 aE ∼ {Q2 P 2 − (Q.P )2 }1/4 ∼         λQ λP .                             (2.7)
+
+On the other hand the near horizon value of the four dimensional dilaton ϕ is given by (see
+e.g. [14])                                        p
+                                        Q2 P 2 − (Q.P )2
+                                        −2ϕ                λQ
+                                    e         =          ∼     .                                           (2.8)
+                                              P2           λP
+Hence the size of the horizon, measured in the string metric, takes the form
+
+                                                  aS ∼ eϕ aE ∼ λP .                                        (2.9)
+
+   Since we work in the limit λQ >> λP , we see from (2.8) that the string coupling eϕ at the
+horizon is small in this limit. Hence we can use perturbative string theory for our analysis.
+In this case the natural ultra-violet (UV) cut-off is the string scale. On the other hand the
+natural infrared (IR) cut-off is the horizon size, which, when measured in the string scale, is
+   2
+     This can be seen, e.g. from equation (3.1.25), (3.1.40) and (3.1.49) of [14] after accounting for the fact
+that r in this paper is r − 6 of [14]. For the heterotic string compactifications there is also a term linear in
+λQ , but this can be attributed to string tree level four derivative correction to the effective action. See e.g.
+eqs.(3.1.50)-(3.1.53) of [14] for a review.
+
+
+                                                          6
+aS ∼ λP . Hence aS also represents the ratio of the IR and UV cut-off. In our analysis we shall
+express the arguments of the logarithmic terms in terms of aS ∼ λP and the near horizon value
+of the string coupling                                     s
+                                                               λP
+                                              gs = eϕ ∼           .                                      (2.10)
+                                                               λQ
+
+
+3       Computation of the logarithmic terms
+In this section we shall compute the logarithmic terms in N = 4 supersymmetric compactifi-
+cations of heterotic and type II string theories and N = 8 supersymmetric compactification of
+type II string theory. For this we shall use the macroscopic expression for the index based on
+the full asymptotically flat space-time geometry, following [1–4]. The advantage of using this
+formalism is that one does not need to worry about possible logarithmic contribution from the
+hair modes, – the modes living outside the horizon.3
+    We begin by reviewing the procedure described in [1–4] for computing the black hole index.
+If the black hole of interest breaks 2n space-time supersymmetries, then the relevant index
+is [19, 23]4
+                                    (−1)n/2
+                           Bn (P, Q) =       T rP,Q,⃗k=0 [(−1)F e−βH (2h)n ] ,              (3.1)
+                                      n!
+where T rP,Q,⃗k=0 denotes that the trace is taken over all states at rest, carrying fixed charges
+P, Q and h is the third component of the angular momentum in the rest frame. Rotational
+invariance can be used to show that the result does not depend on the choice of the third axis.
+The role of the (2h)n factor in the trace is to prevent the cancellation between the bosonic and
+fermionic state contribution that arises due to 2n broken supersymmetry generators acting
+on a state, creating new state with opposite statistics. The index can be shown to receive
+contribution only from supersymmetric states that break at most 2n supersymmetries. All of
+these states have the same mass MBP S (P, Q). If we denote by eSBP S (P,Q) the number of such
+states, counted with sign as described in footnote 4, then up to an overall sign, we have
+
+                                   Bn (P, Q) = eSBP S (P,Q)−βMBP S (P,Q) .                                 (3.2)
+    3
+                                                                                                 p
+     In particular while the hair modes described in [21, 22] do not give corrections of order ln λQ λP , they do
+give contributions proportional to ln(λQ /λP ) for λQ >> λP .
+   4
+     With this choice of normalization, Bn counts the number of BPS supermultiplets with sign, the sign being
++ (−) if the maximum helicity of the states in the supermultiplet is integer (integer + half).
+
+
+
+
+                                                       7
+    The strategy for computing Bn will be to begin with the Euclidean path integral over all
+fields with appropriate boundary conditions set on the fields at ∞. These boundary conditions
+are set by the magnetic charges Pi , the inverse temperature β, the chemical potential µi dual to
+the electric charges Qi and the angular velocity ω, which can also be interpreted as the chemical
+potential dual to the third component of the angular momentum [24]. β determines the period
+of the Euclidean time τ , µi ’s determine the asymptotic values of the time component of the
+gauge fields, and βω determines the shift in the azimuthal angle ϕ that must accompany the
+τ → τ + β transformation for periodic identification of the coordinates. We also insert a factor
+of (2J3 )n in the path integral, where J3 is the third component of the angular momentum,
+constructed from the fields by the usual Noether procedure. Thus we can write:
+                                                 Z
+                               Zn (β, P, µ, ω) =      eI (2J3 )n ,                   (3.3)
+                                                      Fields
+
+I being the euclidean action, related to the Lorentzian action IL as I = iIL . Such a path
+integral computes [24]
+
+                           Zn (β, P, µ, ω) = T rP [e−βH+βµ.Q+βωh (2h)n ] ,                      (3.4)
+
+where T rP denotes trace over all states carrying fixed magnetic charges Pi . It should be
+understood that in this formula P, Q, µ are multi-component variables since there are multiple
+gauge fields in the theory. For the special case of βω = 2πi, we get, using e2πih = (−1)F ,
+
+              Zn (β, P, µ, ω = 2πi/β) = T rP [e−βH+βµ.Q (−1)F (2h)n ]
+              X Z d3 k −β               k2
+                                        ⃗
+            =     L3          3
+                                e 2MBP S (P,Q)
+                                               T rP,Q,⃗k=0 [e−βMBP S (P,Q)+βµ.Q (−1)F (2h)n ]
+               Q
+                          (2π)
+              X
+            ∼     eSBP S (P,Q)−βMBP S (P,Q)+βµ.Q L3 (MBP S /β)3/2 ,                             (3.5)
+                 Q
+
+ where ∼ denotes equality up to numerical factors and we shall choose the convention that L,
+⃗k, β and MBP S are all measured in the string units. In writing the above equation we have
+ imagined that the system is placed inside a box of size L so that the density of states is of
+order L3 d3 k/(2π)3 . We have used the non-relativistic formula for the kinetic energy since in
+the limit of large charges the black hole is heavy. Relativistic corrections will be suppressed
+by additional powers of charges in the denominator.
+   Defining
+                                              ν ≡ β µ,                                          (3.6)
+
+                                                  8
+(3.5) can be reversed as
+                                                           Z
+                              −3
+         e   SBP S (P,Q)                3/2 βMBP S (P,Q)
+                           ∼ L (β/MBP S )   e                  dnv ν e−ν.Q+ln Zn (β,P,µ=ν/β,ω=2πi/β) ,    (3.7)
+
+where nv is the total number of vector fields. The νi integrals in (3.7) run along the imaginary
+axes so that (3.7) gives Fourier transform, but this will not play any role in our analysis since
+we shall analyze this using saddle point approximation. Our goal will be to compute the
+logarithmic correction to SBP S by evaluating the right hand side of (3.7).
+       The integral on the right hand side receives contribution from the Euclidean rotating black
+hole saddle point, satisfying the equation
+                                                       ∂ ln Zn
+                                                Qi =           .                                          (3.8)
+                                                         ∂νi
+After carrying out the integration over νi we get, to the first subleading order, and ignoring
+additive constants,
+
+                    SBP S (P, Q) = βMBP S (P, Q) − ν.Q + ln Zn (β, P, ν/β, ω = 2πi/β)
+                                            3     β      1        ∂ 2 ln Zn
+                                 − 3 ln L + ln        − ln det              ,                             (3.9)
+                                            2 MBP S      2         ∂νi ∂νj
+evaluated at the saddle point. It will be understood from now on that all quantities must be
+evaluated at the saddle point. Even though the individual terms on the right hand side depend
+on β, SBP S computed from this formula is expected to be independent of β.
+   In the full geometry, the scalar moduli, including the string coupling, vary and as a result
+the scaling analysis that determines the dependence on λQ /λP , becomes difficult. To avoid
+this problem we shall set the asymptotic moduli to be their attractor values so that the moduli
+remain frozen at their attractor values everywhere in the solution and we can apply the scaling
+analysis. In fact in this case the solution just becomes a Euclidean Kerr-Newman black hole
+with appropriate imaginary angular momentum so that we satisfy the βω = 2πi condition.5
+Explicit form of this solution can be found in [3]. For the same reason, we shall set β to be
+   5
+    This can be seen as follows. In [25] the authors constructed charged rotating black hole solutions in STU
+model and for special choice of charges these reduce to Kerr-Newman black holes with constant scalars. Since
+STU model is a consistent truncation of N = 4 and N = 8 supergravity, these black holes can also be regarded
+as solutions in N = 4 and N = 8 supergravity in four dimensions for some special choice of charge vectors Q, P
+and asymptotic values of the moduli fields. We can now perform a continuous SL(2,R) S-duality transformation
+on the moduli and charges to convert this to a solution carrying arbitrary values of P 2 , Q2 and Q.P preserving
+the combination Q2 P 2 − (Q.P )2 and then a continuous SO(6,r) T-duality transformation to convert this to a
+solution carrying arbitrary charge vectors Q and P preserving the combinations Q2 , P 2 and Q.P .
+
+
+                                                       9
+of order λP since the Schwarzschild radius of the black hole solution measured in string units
+is of order λP . On the other hand the Schwarzschild radius is of order GN MBP S and in the
+string units the Newton’s constant GN is of order gs2 ∼ λP /λQ . This gives
+
+                                                          β        λP
+                           MBP S ∼ gs−2 λP ∼ λQ ,              ∼      ,                    (3.10)
+                                                       MBP S       λQ
+
+and (3.9) may be written as
+
+             SBP S (P, Q) = βMBP S (P, Q) − ν.Q + ln Zn (β, P, ν/β, ω = 2πi/β)
+                                     3 λP      1       ∂ 2 ln Zn
+                          − 3 ln L + ln     − ln det             .                         (3.11)
+                                     2 λQ 2             ∂νi ∂νj
+
+The dominant contribution to Zn comes from an euclidean rotating black hole saddle point
+with parameters set by P , µ, β and ω = 2πi/β. While the usual euclidean rotating black hole
+saddle has complex metric, in this case the metric is real due to imaginary ω. The logarithmic
+contribution to ln Zn comes from one loop determinant of massless field fluctuations around
+this saddle point. We shall now evaluate this separately for the N = 4 theories and N = 8
+theories.
+
+3.1    N = 4 theories
+We begin our analysis with the N = 4 theories. We can divide the logarithmic contribution to
+ln Zn into two parts, the non-zero mode contribution and the zero mode contribution. The non-
+zero mode contribution is evaluated using the heat kernel expansion [26]. This consists of two
+steps. In the first step one includes both, the non-zero mode and the zero mode contribution,
+in the heat kernel. One can compute this either by explicitly evaluating the eigenvalues of the
+kinetic operator or by expressing the heat kernel in a general background as an integral of a
+local scalar constructed from the background fields [26]. Both approaches are supposed to give
+the same result. It was shown in [27,28] that for BPS black holes of the type we are analyzing,
+the local scalar to be integrated is proportional to the Euler density and hence its integral is a
+topological invariant, taking the same value in the full Euclidean black hole geometry and the
+near horizon AdS2 × S 2 geometry. Hence we can use the result of the near horizon geometry
+computed in [15, 16]. It takes the form:
+                                           
+                                   169 124
+                                 −     +      ln a2 = −2 ln a ,                            (3.12)
+                                    45   45
+
+                                               10
+where −169/45 is the contribution from the bosonic fields in the gravity multiplet and 124/45
+is the contribution from the fermionic fields in the gravitino multiplet. The matter multiplet
+contribution vanishes. a is the size of the black hole.
+   The result given in (3.12) is based on the understanding that each bosonic mode gives a
+contribution of order a to the partition function since the eigenvalues of the bosonic kinetic
+operator are of order a−2 and each fermionic mode gives a contribution of order a−1/2 to the
+partition function since the eigenvalues of the fermionic kinetic operator are of order a−1 . How-
+ever this is not true for the zero modes for which the eigenvalues vanish. Hence to get the actual
+contribution from the non-zero modes we need to remove the zero mode contribution. These
+zero modes come from three translational and two rotational zero modes which are degrees of
+freedom of the metric and 2n gravitino zero modes associated with the 2n supersymmetries
+that are broken by the black hole solution. Note that rotation about the third axis leaves
+the black hole invariant and hence does not generate a zero mode. Also note that rotation
+about the 1 and 2 axes will not be compatible with the asymptotic boundary condition for
+generic angular momentum since the periodicity in Euclidean time requires also a shift in the
+azimuthal angle and a rotation about 1 and 2 axes do not respect this boundary condition.
+However for βω = 2πi the accompanying shift in the azimuthal angle becomes 2π and hence
+the rotations about 1 and 2 axes generate allowed deformation of the solution. Together the 5
+zero modes of the metric and 2n zero modes of the gravitini would give a contribution
+
+                                        5 ln a − n ln a ,                                  (3.13)
+
+if they are treated as non-zero modes. This contribution has been overcounted in (3.12).
+Subtracting this from (3.12) we get the non-zero mode contribution to the heat kernel:
+
+                            −2 ln a − 5 ln a + n ln a = (n − 7) ln a .                     (3.14)
+
+   We are however not quite done with the analysis of the non-zero mode contributions. Since
+our goal is to keep track of logarithms of λP and λQ separately, we need to determine whether
+a in (3.14) is λQ or λP or some sort of weighted geometric mean of these quantities. To fix
+this we need to know which metric we should use to compute the size a of the black hole that
+appears in the non-zero mode contribution to the partition function. Since in weakly coupled
+string theory the string scale provides the UV cut-off, it is natural to assume that a should
+be the size of the black hole measured in the string scale, i.e. we should set a = λP . This
+can be stated formally by fixing the path integral measure as follows. Let us suppose that we
+
+                                               11
+have a rank k covariant tensor field Cµ1 ···µk . Then we normalize the fields Cµ1 ···µk such that the
+quadratic part of the action has the form
+                              Z
+                                  d4 x Cµ1 ···µk Aµ1 ···µk ;ν1 ···νk Cν1 ···νk ,               (3.15)
+
+where Aµ1 ···µk ;ν1 ···νk is a second order differential operator that scales as the inverse string
+metric and does not depend on the string coupling. Effectively this means that only the two
+derivatives contract with the inverse metric; any factor of the inverse metric that might be
+needed to contract the indices of Cµ1 ···µn is absorbed into a redefinition of Cµ1 ···µn . In other
+words we use tensors carrying tangent space indices which are contracted by flat metric. Also
+   √
+the det G factor and any function of the dilaton, e.g. e−2ϕ that might have appeared as the
+coefficient of the kinetic term, is removed by absorbing (det G)1/4 and the appropriate functions
+of ϕ, e.g. e−ϕ , into a redefinition of the tensor fields. With tensor fields normalized this way,
+we use flat measure for computing the partition function
+                              Z    Y
+                         Zn =           dCµ1 ···µn (x) × · · · eI (2h)n ,                     (3.16)
+                                    x,µ1 ,···,µn
+
+where · · · denote integration measure over other fields, determined in the same way and I is
+the action. A similar prescription holds for half integer spin fields where the kinetic term scales
+as the inverse of a string frame vierbein that contracts with the single derivative in the kinetic
+term. Rest of the factors involving the string metric and the dilaton are absorbed into the
+fields. The integration measure is again a flat integration measure for fields normalized this
+way. This procedure effectively sets the string scale as the UV cut-off since the eigenvalues of
+the kinetic operator are determined by the size of the black hole measured in string units.
+   We have verified in appendix A that this integration measure is compatible with the inte-
+gration measure in string field theory that follows from the BV formalism.
+   With this prescription the integration over each bosonic mode will generate a factor of the
+size of the black hole measured in the string metric and the integration over a pair of fermionic
+modes will generate a factor of the inverse size of the black hole, also measured in the string
+metric. Therefore a in (3.14) should be identified as λP and we finally get the non-zero mode
+contribution to ln Zn to be
+                                             (n − 7) ln λP .                                  (3.17)
+
+   We now turn to the evaluation of the contribution from the zero modes. A zero mode inte-
+gral involves integration over certain modes of the fields, with integration measure normalized
+
+                                                   12
+as in (3.15), (3.16). For the zero modes of the metric, it is easy to see that the fluctuations
+hµν , normalized as in (3.15), (3.16), appears in the expression for the string metric Gµν as
+
+                                                  Gµν = GB
+                                                         µν + gs hµν ,                                         (3.18)
+
+where GB
+       µν is the background value of the string metric. With this the quadratic term involving
+hµν will have a factor of gs2 that cancels the background value of e−2ϕ that appears in the action.
+                                                     √
+On the other hand the size dependence from the det G factor cancels the two factors of Gµν
+that are needed to be contracted with the two factors of hµν , and we are left with a single
+factor of Gµν that is to be contracted with the two derivatives. This agrees with the general
+prescription given in (3.15), (3.16).
+      To evaluate the contribution from the metric zero modes we have to find the range of
+integration over these zero modes. For these we note that the zero modes are associated with
+diffeomorphism transformations with parameters that do not vanish at infinity. Since under a
+diffeomorphism with parameter ξ µ , δGµν = Dµ ξν + Dν ξµ , we can write
+
+                        δhµν = gs−1 ∂µ (GB   ρ         B ρ
+                                                            
+                                         νρ ξ ) + ∂ν (Gµρ ξ ) + non-linear terms .                             (3.19)
+
+Noting that GB     2                                ρ
+             µν ∼ λP , we see that if the range of ξ is ∆ξ, then the range of the corresponding
+zero mode of the metric scales as
+                                                           gs−1 λ2P ∆ξ .                                       (3.20)
+
+      Let us first consider the translation zero modes. They must span a physical distance equal
+to the length L of the box in which we have enclosed the system. Since L is measured in the
+string metric that scales as λ2P , the coordinate distance associated with this length is L/λP .6
+(3.20) now shows that the three translation modes give a net factor of
+                                                     3
+                                                 L                             3/2   3/2
+                                      gs−1 λ2P             ∼ gs−3 L3 λ3P ∼ L3 λP λQ ,                          (3.21)
+                                                 λP
+
+where in the last step we used gs2 = λP /λQ .
+  For rotational zero modes the analysis is similar but since the parameter is the angle of
+rotation it has a finite range. Hence using (3.20) we get the following net contribution from
+the rotational zero modes
+                                                        2
+                                             gs−1 λ2P        ∼ gs−2 λ4P ∼ λ3P λQ .                             (3.22)
+  6
+      Since in our convention the string metric scales as λ2P , the asymptotic metric is also of order λ2P .
+
+
+                                                                13
+   Next we turn to the gravitino zero modes. Let us denote by ψµ the gravitino zero mode
+normalized according to the procedure described above. Then the only dependence of the
+gravitino kinetic term on λP or λQ comes through the inverse vierbein contracted with a single
+derivative appearing in the kinetic term. The inverse vierbein scales as λ−1
+                                                                          P . The rotation
+generator J3 , constructed from the action using the Noether procedure, will involve replacing
+the derivative by the spin of the zero mode and hence will scale as λ−1
+                                                                     P . Therefore the (2h)
+                                                                                             n
+
+factor will produce a factor of λ−n
+                                 P times the product of 2n zero modes. The zero mode integral
+now takes the form
+                                    2n
+                                  Z Y                 2n
+                                                      Y
+                                           dψ0i λ−n
+                                                 P          ψ0i ∼ λ−n
+                                                                   P .                     (3.23)
+                                     i=1              i=1
+
+There are also non-zero mode contributions to 2h in the form:
+
+                 2h = zero mode contribution + non-zero mode contribution .                (3.24)
+
+When we raise it to n-th power and express the result in a binomial expansion, any term in-
+volving non-zero mode contribution will have less than n powers of the zero mode contribution.
+Hence it will have less than 2n factors of ψ0i and the contributions will vanish after integration
+over the zero modes in (3.23).
+    Adding the logarithm of (3.21), (3.22) and (3.23) we get the net zero mode contribution to
+ln Zn :
+                                                                     
+         3        3                                              9             5
+ 3 ln L + ln λP + ln λQ + 3 ln λP + ln λQ − n ln λP = 3 ln L +     − n ln λP + ln λQ . (3.25)
+         2        2                                              2             2
+
+Adding it to the non-zero mode contribution (3.17), we get the net logarithmic term in ln Zn :
+                                   
+                               9             5                  5         5
+    (n − 7) ln λP + 3 ln L +     − n ln λP + ln λQ = 3 ln L − ln λP + ln λQ .          (3.26)
+                               2             2                  2         2
+                                       2
+   Our next task is to estimate det ∂∂νln Zn
+                                       i ∂νj
+                                             . At the saddle point ln Zn scales as SBH ∼ λP λQ .
+Since Qi = ∂ ln Zn /∂νi scales as λQ , we must have, at the saddle point
+
+                                              νi ∼ λP .                                    (3.27)
+
+Hence, taking into account the fact that νi is an r + 6 dimensional vector, we get
+
+                                     ∂ 2 ln Zn
+                                              
+                                det              ∼ (λQ /λP )(r+6) .                        (3.28)
+                                     ∂νi ∂νj
+
+                                                  14
+     Substituting (3.26) and (3.28) into (3.11) we get
+
+          SBP S (P, Q) = βMBP S (P, Q) − ν.Q + ln Zclassical
+                                    5         5              3 λP   r + 6 λQ
+                       + 3 ln L − ln λP + ln λQ − 3 ln L + ln     −      ln
+                                    2         2              2 λQ     2     λP
+                                      r + 4 λQ
+                       = Sclassical −      ln    ,                                         (3.29)
+                                        2     λP
+where Sclassical is the classical entropy given by the terms in the first line. The coefficient of
+the ln(λQ /λP ) term differs from the microscopic prediction (2.4), (2.5) by 1. We shall resolve
+this discrepancy in section 4.
+
+3.2     N = 8 theory
+We now turn to type II string theory on T 6 . We first consider the contribution from the non-
+zero modes. The heat kernel contribution, that includes the zero modes, was found in [16] to
+be                                                
+                            169 124 136 44
+                         −      +      −     −       ln a2 = −10 ln a ,                 (3.30)
+                             45    45     45    45
+where the first two terms are the contributions in the N = 4 theories and the last two are the
+contributions from the extra bosonic and fermionic modes that arise in type II on T 6 × R3,1 .
+The original analysis in [16] was carried out in the near horizon AdS2 × S 2 background, but
+following the same logic as in the case of N = 4 theories, one can argue that (3.30) is also
+valid for the full black hole solution with βω = 2πi.
+    The zero mode contribution to the heat kernel is given by the same expression as (3.13)
+since the zero mode structure is the same except that n is different. Subtracting this from
+(3.30), and replacing a by λP using the same logic as in the case of N = 4 theories, we get the
+net non-zero mode contribution to ln Zn to be
+
+                                         (n − 15) ln λP .                                  (3.31)
+
+    The analysis of the zero mode contribution to Zn is also identical. We get the same result
+as (3.25):                                   
+                                         9              5
+                              3 ln L +     − n ln λP + ln λQ .                          (3.32)
+                                         2              2
+Adding this to (3.31) we get the net logarithmic correction to ln Zn :
+                                              21        5
+                                   3 ln L −      ln λP + ln λQ .                           (3.33)
+                                               2        2
+                                                 15
+                                  2
+    Finally, let us estimate det ∂∂νln  Zn
+                                     i ∂νj
+                                           . When the chemical potential associated with the RR
+                                                  2
+sector gauge fields are set to zero, the matrix ∂∂νln  Zn
+                                                    i ∂νj
+                                                          takes a block diagonal form with no mixing
+between the RR and NSNS sector fields. Hence we can evaluate the determinants of the two
+blocks separately and take their product. First let us consider the NSNS sector block. As
+before, at the saddle point ln Zn scales as SBH ∼ λP λQ . The Qi ’s coming from NSNS sector
+charges scale as λQ . Hence for these we must have, at the saddle point
+
+                                             νi ∼ λP .                                       (3.34)
+
+On the other hand for the RR sector charges there is no intrinsic difference between electric and
+magnetic charges since they can be transformed into each other by T-duality transformation.
+                        p
+Hence the Qi ’s scale as λQ λP and
+                                                 p
+                                          νi ∼       λQ λP .                                 (3.35)
+
+There is another way to see this scaling of νi . For this let us work in the coordinate system where
+λ2P appears as the overall factor in the metric, and the compact coordinate ranges (including
+the period of the euclidean time coordinate) are of order unity, the horizon is at r ∼ 1 and
+the asymptotic region corresponds to r >> 1. In this coordinate system the asymptotic value
+                      (i)                       R (i)
+of the gauge fields Aτ will be order νi since Aτ dτ , which is invariant under coordinate
+                                        (i)
+transformation, is of order νi . Since Aτ vanishes at the horizon and hence changes by νi over
+a distance scale of order unity, the field strengths are of order νi . When we square this and
+contract with two factors of the inverse metric to get the Lagrangian density, it scales as λ−4
+                                                                                             P .
+Since the kinetic term of the gauge fields arising from the RR sector does not carry the e−2ϕ
+factor that the kinetic term of NSNS sector gauge fields carries [29], we do not have any other
+                                                              √
+factor in the Lagrangian density. We now multiply this by det G ∼ λ4P and integrate over
+the space-time volume to get the action. This gives the contribution to ln Zn to be of order
+
+                                       λ4P × λ−4   2    2
+                                              P × νi ∼ νi .                                  (3.36)
+                                                    p
+Since ln Zn scales as λQ λP , we assign the scale    λQ λP to the νi ’s associated to the RR sector
+gauge fields so that ∂ 2 ln Zn /∂νi ∂νj ∼ 1. In contrast, due to the explicit factor of e−2ϕ in
+the kinetic term of the NSNS sector fields, ln Zn will get contribution of order gs−2 νi2 for the
+boundary values νi of the NSNS sector gauge fields. Since gs2 scales as λP /λQ , we see that
+∂ 2 ln Zn /∂νi ∂νj ∼ gs−2 ∼ λQ /λP , and the corresponding νi ’s must scale as λP .
+
+
+                                                 16
+   Taking into account the fact that we have 12 NSNS sector gauge fields and 16 RR sector
+gauge fields7 , we get
+                                     ∂ 2 ln Zn
+                                              
+                                 det             ∼ (λQ /λP )12 .                   (3.37)
+                                     ∂νi ∂νj
+        Substituting (3.33) and (3.37) into (3.11)
+
+               SBP S (P, Q) = βMBP S (P, Q) − ν.Q + ln Zclassical (β, P, ν/β, ω = 2πi/β)
+                                         21          5                  3 λP           λQ
+                            + 3 ln L −      ln λP + ln λQ − 3 ln L + ln         − 6 ln
+                                          2          2                  2 λQ           λP
+                                                          λQ
+                            = Sclassical − 8 ln λP − 5 ln    .                                        (3.38)
+                                                          λP
+Again we see that the coefficient of the ln(λQ /λP ) term differs from the microscopic prediction
+(2.4), (2.6) by 1. We shall resolve this discrepancy in section 4.
+
+
+4         Axion to Kalb-Ramond field
+Let us review the logic behind our analysis so far. We have chosen the charges and the
+asymptotic values of the moduli fields so that the string coupling remains small everywhere in
+the Euclidean black hole saddle point. In this case the dynamics of the fluctuating fields in
+this background should be described by weakly coupled string theory and we should be able
+to carry out our analysis using the string scale as the UV cut-off.
+        While the logic is sound, there is one caveat. In our analysis we have dualized the Kalb-
+Ramond 2-form field into the axion field forming the real part of the complex modulus τ ,
+whose imaginary part is the inverse of the square of the string coupling. However the path
+integral in string field theory, which should be the valid description at weak coupling, is over
+the Kalb-Ramond field instead of the axion. So we need to go back to the description in terms
+of the 2-form field Bµν . It was shown in [30] that the difference in the value of the heat kernel
+under a duality transformation comes entirely from the zero modes. Therefore we need to
+remove the contribution from the zero modes of the axion field from the results in section 3
+and include the effect of integration over the zero modes of the 2-form field. The axion field,
+being a scalar, has no zero modes, since the only possible zero mode is a constant and this is
+    7
+    Note that we had restricted the charge vector to lie entirely in the NSNS sector so that the near horizon
+value of the string coupling would be small. This statement would then amount to evaluating the gravitational
+path integral at zero chemical potential for the RR sector charges. As we have shown, the change of ensemble
+from grand canonical to microcanonical produces factors of order unity for the RR sector charges.
+
+
+                                                     17
+not normalizable. So we do not have to remove anything from the results of section 3. On
+the other hand, 2-form field Bµν does have normalizable zero modes in the Euclidean Kerr-
+Newman black holes of the type we are considering. They are simply the electromagnetic field
+associated with the electrically charged euclidean Kerr-Newman black hole and its Hodge dual,
+which would be the electromagnetic field associated with the magnetically charged euclidean
+Kerr-Newman black hole.8 The normalizability of these modes can be seen by noting that in
+cartesian coordinates these modes decay as 1/r2 for large radial distance r. Hence the square of
+these forms fall off as 1/r4 which integrates to finite value, since the spatial integrals generate
+a factor of r2 dr and the time integral is finite due to finite size of the time circle.
+    We shall now evaluate the contribution from these two zero modes. Since Bµν is a rank two
+tensor, the analysis begins as in the case of the metric. The analog of (3.18) takes the form:
+                                                B
+                                         Bµν = Bµν + gs bµν ,                                       (4.1)
+        B
+where Bµν  is the background value of the 2-form field which vanishes for Kerr-Newman black
+hole. To find the range of integration over the zero modes of bµν , we note that the euclidean
+world-sheet of the fundamental string, wrapped on some 2-cycle C, has a term in its action of
+          R                                        R
+the form i C B. Since this appear in the exponent, C B has a period of order unity. For the
+euclidean black hole the relevant 2-cycles can be taken to be the celestial sphere and the r-τ
+              R
+plane.9 Since C B for these cycles do not have any dependence on the metric or the dilaton,
+the integration range of the zero modes of Bµν will be of order unity. This in turn means that
+the integration range of the zero modes of bµν is of order gs−1 and the integration over the two
+zero modes produces a factor of gs−2 ∼ λQ /λP . This gives an extra logarithmic correction to
+the entropy of the form
+                                              λQ
+                                           ln    .                                       (4.2)
+                                              λP
+Adding this to (3.29) and (3.38) we get the final results for the logarithmic terms in N = 4
+and N = 8 theories:
+                                             r + 2 λQ
+              SBP S (P, Q) = Sclassical −         ln    ,       for N = 4 theories,
+                                               2     λP
+                                                            λQ
+              SBP S (P, Q) = Sclassical − 8 ln λP − 4 ln       ,      for N = 8 theory .            (4.3)
+                                                            λP
+  8
+     This is consistent with the fact that the black hole space-time has Euler number 2, and there are no
+normalizable zero and one forms and hence also no normalizable three and four forms. Due to the absence of
+normalizable zero and one forms there are also no ghost zero modes.
+   9
+     Note that even though the r-τ plane is non-compact, the integral of the zero mode wave-function along
+this plane is finite. This is sufficient to establish the periodicity of the zero mode.
+
+
+                                                   18
+This agrees with the microscopic results given in (2.4), (2.5) and (2.6).
+                                                                         ′
+   One might worry that in type II theory we also have 2-form fields Bµν   coming from the RR
+sector. The sources of these fields are D-strings or D-branes with all but one spatial world-
+volume directions wrapped along some compact direction, and one can repeat the analysis.
+                       ′
+                          that appear in the D-brane world-volume action as C B ′ have no
+                                                                               R
+However, the fields Bµν
+factor of e−2ϕ in their space-time action [29] and hence the gs factor will be missing in the
+analog of (4.1). Therefore integration over these zero modes does not produce any factor of gs .
+
+
+5     N = 2 theories
+In this section we shall generalize the analysis to half-BPS black holes in heterotic string theory
+on K3 × T 2 , as well as various orbifolds of heterotic string theory on T 6 that preserve N = 2
+supersymmetry, e.g. the one described in [31]. If the resulting theory has nV vector multiplet
+and nH hyper-multiplet fields, then the net contribution to the logarithmic correction to the
+entropy due to the heat kernel is given by the expression [32]
+                                
+                       53 589         1                  1
+             −8 ln a     −         + ln a (nH − nV ) = (11 − nV + nH ) ln a ,                 (5.1)
+                       90 720         6                  6
+
+where 53/90 represents the contribution to the heat kernel from the bosonic fields of the gravity
+multiplet and −589/720 represents the contribution to the heat kernel from the fermionic fields
+of the gravity multiplet. This is the analog of (3.12). Subtracting the zero mode contribution
+(3.13) from this, and replacing a by λP as in the case of N = 4, 8 theories described earlier,
+we get the net contribution to the entropy from the non-zero modes to be
+                            1
+                              (11 − nV + nH ) ln λP − (5 − n) ln λP .                         (5.2)
+                            6
+In this case n = 2 since a half BPS black hole in N = 2 supersymmetric theory breaks four
+supersymmetries.
+    The zero mode contribution is given by (3.32)
+                                            
+                                        9            5
+                             3 ln L +     − n ln λP + ln λQ .                                 (5.3)
+                                        2            2
+
+with n = 2. Adding this to (5.2) we get the net logarithmic contribution to ln Zn to be:
+                           1                                5
+                             (8 − nV + nH ) ln λP + 3 ln L + ln λQ .                          (5.4)
+                           6                                2
+                                                19
+Also, we have nV + 1 gauge fields, – nV from the vector multiplets and one from the gravity
+multiplet, all coming from the NS sector. Hence we have the analog of (3.28)
+                                     ∂ 2 ln Zn
+                                              
+                                 det             ∼ (λQ /λP )nV +1 .                   (5.5)
+                                     ∂νi ∂νj
+Finally changing the integration variables from the axion to the Kalb-Ramond field produces
+an extra term in the entropy
+                                               λQ
+                                              ln   ,                                           (5.6)
+                                               λP
+as in (4.2). Substituting these into (3.11) we get
+                                                                     
+                                  1                            nV + 1      λQ
+              SBP S = Sclassical + (23 − nV + nH ) ln λP + 2 −          ln    .                (5.7)
+                                  6                              2         λP
+At present there are no microscopic results that one can compare this with.
+
+Acknowledgement: This work was supported by Department of Atomic Energy, Government
+of India, under project no. RTI4019. The work of A.S. was supported by the ICTS-Infosys
+Madhava Chair Professorship. We acknowledge ChatGPT for providing useful information.
+
+
+A      Measure from string field theory
+In our analysis the measure that we have used was described between (3.15) and (3.16). The
+goal of this section will be to show that this is the measure that follows from string field theory.
+   In string field theory the BV formalism fixes the measure. In particular, the integration
+measure over the string field is flat. (See e.g. [33] for a review.) If this has to agree with the
+integration measure described in (3.15), (3.16), then the kinetic term of the string field should
+have the property that under a change in the background string metric Gµν or the dilaton ϕ,
+the only change in the kinetic term will be induced by the components of δGµν contracted with
+the derivatives acting on the fields. We shall verify this using the example of bosonic string
+theory in locally flat space-time but the result is quite general. Let us suppose that the tensor
+field C is the metric fluctuation hµν itself, and we want to study the effect of deforming the
+background string frame metric. Then the change in the quadratic term in the action will be
+proportional to the three point function
+   Z
+                                         ¯ ν (0) cc̄ ∂X ρ ∂X
+     dD k δGµν hρσ (k) hαβ (−k) cc̄ ∂X µ ∂X               ¯ σ eik.X (1) cc̄ ∂X α ∂X
+                                                                                 ¯ β e−ik.X (∞) .
+                                                                                              (A.1)
+
+                                                   20
+We shall assume that hµν (k) satisfies k µ hµν = 0 = k ν hµν for simplicity, since the vertex
+operator associated with hµν not satisfying these conditions have additional terms [33]. In this
+case the three point function appearing in (A.1) gets contribution only from terms where ∂X µ
+     ¯ ν factors inside the correlation function contract with e±ik.X , bringing down powers of
+and ∂X
+momentum. There are no contributions where ∂X µ is contracted with ∂X ρ or ∂X α , or where
+¯ ν is contracted with ∂X
+∂X                     ¯ σ or ∂X
+                              ¯ β . This shows that the change in Gµν only affects the kinetic
+term through contraction with momenta and not through contraction with the indices of the
+tensor fields hρσ or hαβ . This analysis easily generalizes to other tensor fields, the main thrust
+of the argument being that the required correlation function has odd number of ∂X and odd
+           ¯ insertions, and hence the only way to get a non-zero answer will be to contract
+number of ∂X
+            ¯ with the eik.X factors.
+a ∂X and a ∂X
+   We also need to verify that the kinetic term does not change under a change in the dilaton
+field. For this we note that the zero momentum dilaton vertex operator is proportional to
+(c∂ 2 c − c̄∂¯2 c̄). So under a change in the dilaton proportional to δϕ, the kinetic term for metric
+fluctuation will change by an amount proportional to
+    Z
+       dD k δϕ hρσ (k) hαβ (−k) (c∂ 2 c − c̄∂¯2 c̄)(0) cc̄ ∂X ρ ∂X
+                                                                ¯ σ eik.X (1) cc̄ ∂X α ∂X
+                                                                                       ¯ β e−ik.X (∞) .
+                                                                                                     (A.2)
+This vanishes by ghost number conservation. This proves the desired result.
+   This analysis can be easily generalized to the NSNS sector fields in type II string theory and
+NS sector states in superstring theory. For RNS, NSR and RR sector fields in type II string
+theory and R sector states in the heterotic string theory, the vanishing of the zero momentum
+dilaton coupling follows in the same way using ghost number conservation, but the effect of
+background metric requires a more detailed analysis. For R sector states we need to show that
+the dependence of the kinetic term on the metric comes through the contraction of the single
+∂µ factor to the inverse vierbein, but as discussed in [34], in string field theory the local Lorentz
+symmetry is already gauge fixed and the vierbein appears as the symmetric square root of the
+metric. The desired result can be established following [35] but we shall not give the details of
+the analysis here.
+
+
+References
+ [1] A. Cabo-Bizet, D. Cassani, D. Martelli and S. Murthy, “Microscopic origin of the
+     Bekenstein-Hawking entropy of supersymmetric AdS5 black holes,” JHEP 10 (2019), 062
+
+                                                    21
+    doi:10.1007/JHEP10(2019)062 [arXiv:1810.11442 [hep-th]].
+
+ [2] L. V. Iliesiu, M. Kologlu and G. J. Turiaci, “Supersymmetric indices factorize,” JHEP 05
+    (2023), 032 doi:10.1007/JHEP05(2023)032 [arXiv:2107.09062 [hep-th]].
+
+ [3] A. H. Anupam, P. V. Athira, C. Chowdhury and A. Sen, “Logarithmic correction to BPS
+    black hole entropy from supersymmetric index at finite temperature,” JHEP 03 (2024),
+    095 doi:10.1007/JHEP03(2024)095 [arXiv:2306.07322 [hep-th]].
+
+ [4] A. H. Anupam, C. Chowdhury and A. Sen, “Revisiting logarithmic correction to five
+    dimensional BPS black hole entropy,” JHEP 05 (2024), 070 doi:10.1007/JHEP05(2024)070
+    [arXiv:2308.00038 [hep-th]].
+
+ [5] R. Dijkgraaf, E. P. Verlinde and H. L. Verlinde, “Counting dyons in N=4 string the-
+    ory,” Nucl. Phys. B 484 (1997), 543-561 doi:10.1016/S0550-3213(96)00640-2 [arXiv:hep-
+    th/9607026 [hep-th]].
+
+ [6] G. Lopes Cardoso, B. de Wit, J. Kappeli and T. Mohaupt, “Asymptotic degeneracy of
+    dyonic N = 4 string states and black hole entropy,” JHEP 12 (2004), 075 doi:10.1088/1126-
+    6708/2004/12/075 [arXiv:hep-th/0412287 [hep-th]].
+
+ [7] S. Chaudhuri, G. Hockney and J. D. Lykken, “Maximally supersymmetric string theories
+     in D < 10,” Phys. Rev. Lett. 75 (1995), 2264-2267 doi:10.1103/PhysRevLett.75.2264
+    [arXiv:hep-th/9505054 [hep-th]].
+
+ [8] D. Shih, A. Strominger and X. Yin, “Counting dyons in N=8 string theory,” JHEP 06
+     (2006), 037 doi:10.1088/1126-6708/2006/06/037 [arXiv:hep-th/0506151 [hep-th]].
+
+ [9] B. Pioline, “BPS black hole degeneracies and minimal automorphic representations,”
+     JHEP 08 (2005), 071 doi:10.1088/1126-6708/2005/08/071 [arXiv:hep-th/0506228 [hep-
+    th]].
+
+[10] D. P. Jatkar and A. Sen, “Dyon spectrum in CHL models,” JHEP 04 (2006), 018
+     doi:10.1088/1126-6708/2006/04/018 [arXiv:hep-th/0510147 [hep-th]].
+
+[11] J. R. David and A. Sen, “CHL Dyons and Statistical Entropy Function from D1-D5 Sys-
+     tem,” JHEP 11 (2006), 072 doi:10.1088/1126-6708/2006/11/072 [arXiv:hep-th/0605210
+    [hep-th]].
+
+                                             22
+[12] J. R. David, D. P. Jatkar and A. Sen, “Dyon Spectrum in N=4 Supersymmetric Type II
+     String Theories,” JHEP 11 (2006), 073 doi:10.1088/1126-6708/2006/11/073 [arXiv:hep-
+    th/0607155 [hep-th]].
+
+[13] J. R. David, D. P. Jatkar and A. Sen, “Dyon spectrum in generic N=4 supersymmetric
+     Z(N) orbifolds,” JHEP 01 (2007), 016 doi:10.1088/1126-6708/2007/01/016 [arXiv:hep-
+    th/0609109 [hep-th]].
+
+[14] A. Sen, “Black Hole Entropy Function, Attractors and Precision Counting of Microstates,”
+    Gen. Rel. Grav. 40 (2008), 2249-2431 doi:10.1007/s10714-008-0626-4 [arXiv:0708.1270
+    [hep-th]].
+
+[15] S. Banerjee, R. K. Gupta and A. Sen, “Logarithmic Corrections to Extremal
+    Black Hole Entropy from Quantum Entropy Function,” JHEP 03 (2011), 147
+    doi:10.1007/JHEP03(2011)147 [arXiv:1005.3044 [hep-th]].
+
+[16] S. Banerjee, R. K. Gupta, I. Mandal and A. Sen, “Logarithmic Corrections to N=4 and
+    N=8 Black Hole Entropy: A One Loop Test of Quantum Gravity,” JHEP 11 (2011), 143
+    doi:10.1007/JHEP11(2011)143 [arXiv:1106.0080 [hep-th]].
+
+[17] C. Keeler, F. Larsen and P. Lisbao, “Logarithmic Corrections to N ≥ 2 Black
+    Hole Entropy,” Phys. Rev. D 90 (2014) no.4, 043011 doi:10.1103/PhysRevD.90.043011
+    [arXiv:1404.1379 [hep-th]].
+
+[18] A.   Sen,   “Arithmetic      of   N=8   Black    Holes,”    JHEP     02   (2010),    090
+    doi:10.1007/JHEP02(2010)090 [arXiv:0908.0039 [hep-th]].
+
+[19] A. Gregori, E. Kiritsis, C. Kounnas, N. A. Obers, P. M. Petropoulos and B. Pioline, “R**2
+    corrections and nonperturbative dualities of N=4 string ground states,” Nucl. Phys. B 510
+    (1998), 423-476 doi:10.1016/S0550-3213(97)00635-4 [arXiv:hep-th/9708062 [hep-th]].
+
+[20] R. M. Wald, “Black hole entropy is the Noether charge,” Phys. Rev. D 48 (1993) no.8,
+    R3427-R3431 doi:10.1103/PhysRevD.48.R3427 [arXiv:gr-qc/9307038 [gr-qc]].
+
+[21] N. Banerjee, I. Mandal and A. Sen, “Black Hole Hair Removal,” JHEP 07 (2009), 091
+    doi:10.1088/1126-6708/2009/07/091 [arXiv:0901.0359 [hep-th]].
+
+
+
+                                             23
+[22] D. P. Jatkar, A. Sen and Y. K. Srivastava, “Black Hole Hair Removal: Non-linear Analy-
+     sis,” JHEP 02 (2010), 038 doi:10.1007/JHEP02(2010)038 [arXiv:0907.0593 [hep-th]].
+
+[23] C. Bachas and E. Kiritsis, “F(4) terms in N=4 string vacua,” Nucl. Phys. B Proc. Suppl.
+     55 (1997), 194-199 doi:10.1016/S0920-5632(97)00079-0 [arXiv:hep-th/9611205 [hep-th]].
+
+[24] G. W. Gibbons and S. W. Hawking, “Action Integrals and Partition Functions in Quantum
+    Gravity,” Phys. Rev. D 15 (1977), 2752-2756 doi:10.1103/PhysRevD.15.2752
+
+[25] D. D. K. Chow and G. Compère, “Black holes in N=8 supergravity from SO(4,4) hid-
+    den symmetries,” Phys. Rev. D 90 (2014) no.2, 025029 doi:10.1103/PhysRevD.90.025029
+    [arXiv:1404.2602 [hep-th]].
+
+[26] D. V. Vassilevich, “Heat kernel expansion: User’s manual,” Phys. Rept. 388 (2003), 279-
+    360 doi:10.1016/j.physrep.2003.09.002 [arXiv:hep-th/0306138 [hep-th]].
+
+[27] A. M. Charles and F. Larsen, “Universal corrections to non-extremal black hole en-
+     tropy in N ≥ 2 supergravity,” JHEP 06 (2015), 200 doi:10.1007/JHEP06(2015)200
+    [arXiv:1505.01156 [hep-th]].
+
+[28] S. Karan, G. Banerjee and B. Panda, “Seeley-DeWitt Coefficients in N = 2 Einstein-
+    Maxwell Supergravity Theory and Logarithmic Corrections to N = 2 Extremal Black
+    Hole Entropy,” JHEP 08 (2019), 056 doi:10.1007/JHEP08(2019)056 [arXiv:1905.13058
+    [hep-th]].
+
+[29] J. Polchinski, “String theory. Vol. 2: Superstring theory and beyond,” Cambridge
+     University Press, 2007, ISBN 978-0-511-25228-0, 978-0-521-63304-8, 978-0-521-67228-3
+    doi:10.1017/CBO9780511618123
+
+[30] M. J. Duff and P. van Nieuwenhuizen, “Quantum Inequivalence of Different Field Repre-
+    sentations,” Phys. Lett. B 94 (1980), 179-182 doi:10.1016/0370-2693(80)90852-7
+
+[31] S. Ferrara, J. A. Harvey, A. Strominger and C. Vafa, “Second quantized mirror symmetry,”
+    Phys. Lett. B 361 (1995), 59-65 doi:10.1016/0370-2693(95)01074-Z [arXiv:hep-th/9505162
+    [hep-th]].
+
+[32] A. Sen, “Logarithmic Corrections to N=2 Black Hole Entropy: An Infrared Window into
+     the Microstates,” Gen. Rel. Grav. 44 (2012) no.5, 1207-1266 doi:10.1007/s10714-012-1336-
+    5 [arXiv:1108.3842 [hep-th]].
+
+                                             24
+[33] A. Sen and B. Zwiebach, “String Field Theory: A Review,” [arXiv:2405.19421 [hep-th]].
+
+[34] A. Sen, “Covariant Action for Type IIB Supergravity,” JHEP 07 (2016), 017
+    doi:10.1007/JHEP07(2016)017 [arXiv:1511.08220 [hep-th]].
+
+[35] R. A. Mamade and B. Zwiebach, “Type II RR string fields and exotic diffeomorphisms,”
+    JHEP 09 (2025), 063 doi:10.1007/JHEP09(2025)063 [arXiv:2506.00120 [hep-th]].
+
+
+
+
+                                            25
+
