@@ -1,5 +1,9 @@
 # Énoncés P0 proposés au gel — 5 décembre 2026
 
+> **Note datée du 2026-12-05 : GELÉ.** Xavier a choisi « Geler tel quel » (hq conservé dans FK) et a confirmé que le WP4
+> vise le §7.2 de la v2. Les énoncés sont dans `DualScaleP0/Statements.lean`. Le texte ci-dessous est laissé tel qu'il a été
+> proposé.
+
 **Statut : PROPOSÉ, NON GELÉ.** Les règles du plan de travail (`docs/RAPPORT_CLAUDE_CODE_2026-12.md`, §0, et `CLAUDE.md`) disent :
 « énoncés gelés dans `Statements.lean` ; l'agent ne fournit que preuves, certificats et contrôles ». Ce document propose donc des
 énoncés à Xavier. Aucun n'entre dans `Statements.lean` ni dans la bibliothèque avant son gel. Aucune preuve n'est commitée ici.
