@@ -1,0 +1,989 @@
+                                               Extended Supergravity Needs String Scale Cut-off
+
+
+
+                                                                                   Ashoke Sen
+
+                                                         International Centre for Theoretical Sciences - TIFR
+arXiv:2606.17149v1 [hep-th] 15 Jun 2026
+
+
+
+
+                                                                       Bengaluru - 560089, India
+                                                                            E-mail: ashoke.sen@icts.res.in
+
+
+
+                                                                                     Abstract
+
+                                             Many string compactifications down to four non-compact space-time dimensions with N =
+                                          8, N = 6 and N = 4 supersymmetry have BPS black holes carrying pure D-brane charges and
+                                          preserving four supersymmetries. The string coupling does not flow in these backgrounds and
+                                          can be set to any arbitrary value. Therefore the supersymmetric index of these black holes must
+                                          be independent of the string coupling. On the other hand, explicit computation of one loop
+                                          correction to the index from gravitational path integral is sensitive to the choice of ultraviolet
+                                          cut-off. We show that if the cut-off scale is chosen to be the string scale in accordance with
+                                          the rules of string theory, then the dependence of the index on the string coupling disappears
+                                          in accordance with the expectation from supersymmetry. Similar results are obtained for type
+                                          II string theories compactified on Calabi-Yau manifolds with zero Euler number. For non-zero
+                                          Euler number we encounter a puzzle that we discuss but do not fully resolve.
+
+
+
+
+                                                                                          1
+Contents
+1 Introduction                                                                                      2
+
+2 Collection of useful results                                                                      6
+
+3 Logarithmic corrections in pure D-brane system                                                    8
+
+4 Dependence on the ultraviolet cut-off                                                            11
+
+5 Discussion                                                                                       15
+
+A Computations in the N = 6 supersymmetric theory                                                  18
+
+B Ultraviolet cut-off and path integral measure                                                    19
+
+
+1     Introduction
+Gravitational theories with extended supersymmetry in four space-time dimensions have BPS
+states carrying U(1) gauge charges. Those that preserve only four supersymmetries are partic-
+ularly important since gravitational backreaction turns them into charged black holes when the
+gravitational coupling is sufficiently strong. For these black holes we can define an appropriate
+index, which is protected against the change in the coupling constant gs as a consequence of
+supersymmetry. On the other hand, we can compute this index using gravitational path inte-
+gral and test if it is really protected against the change in gs . While at tree level supergravity
+this result follows from the so called attractor mechanism [1, 2], this is not obvious at the loop
+level. In fact at the loop level the result is sensitive to the ultraviolet cut-off of the theory. The
+goal of this paper will be to show that if the ultraviolet cut-off is chosen to be the string scale
+then the one loop correction to the index indeed becomes independent of the string coupling
+in N = 8, N = 6 and N = 4 supersymmetric theories and a class of N = 2 supersymmetric
+theories, obtained from type II string theory compactification on Calabi-Yau manifolds with
+vanishing Euler number. On the other hand, for different choice of cut-off, the index in the
+N = 8, N = 6 and N = 2 supersymmetric theories become gs dependent, contradicting the
+prediction of supersymmetry. Hence for these theories, maintaining supersymmetry at the loop
+level seems to necessitate the use of string theory as the ultraviolet completion of the theory.
+
+
+
+                                                  2
+   This result may seem surprising since a priori supergravity does not know anything about
+the string scale. The way the information about the string scale enters our analysis is through
+the charge quantization rules. If the various gauge fields are normalized so that they couple to
+charges whose quanta are of order unity, independent of the asymptotic values of the moduli
+fields, then the bosonic part of the classical action S scales as σ 2 if we shift the dilaton by
+− ln σ and scale the Ramond Ramond sector fields by σ, leaving fixed the string frame metric
+and other NSNS sector fields. This scaling law implicitly introduces the dilaton and the string
+scale (up to a constant multiplicative factor). This will be discussed in more detail in section
+4.
+     We now describe the set-up we shall be studying. We consider four kinds of theories:
+
+     1. Type IIA and IIB string theories with asymptotic geometry T 6 × R3,1 . These theories
+       have N = 8 supersymmetry.
+
+     2. Type IIA string theory with asymptotic geometry T 4 × T 2 × R3,1 , orbifolded by a Z2
+        transformation that acts as a translation along T 2 and a T-duality along all the circles
+       of T 4 . This theory has N = 6 supersymmetry in D = 4 [3].
+
+     3. Type IIA and IIB string theories with asymptotic geometry K3 × T 2 × R3,1 , or some
+       of its orbifolds where the orbifold group acts as translation along a circle of T 2 and a
+       transformation on K3 that preserves all the supersymmetries of the original theory. These
+       theories have N = 4 supersymmetry and are the type II duals of the CHL models [4].
+
+     4. Type IIA and IIB string theories with asymptotic geometry CY3 × R3,1 , where CY3 is a
+        Calabi-Yau threefold.
+
+In all of these theories we consider black holes that carry only RR charges. Hence they are
+associated with D-branes wrapped on various compact cycles. The string coupling gs does not
+flow in the background of these black holes and can be set to any constant value. In particular,
+by taking it to be small we can ensure that perturbation theory is trustable. We can then
+compute the one loop contribution to the index and check if it is independent of gs .
+     The index that we compute is the helicity supertrace [5, 6]
+                                        (−1)n/2
+                          Bn (q, β) =           T rq,⃗k=0 [(−1)F e−βH (2h)n ] ,             (1.1)
+                                          n!
+where T rq,⃗k=0 denotes that the trace is taken over all states at rest, carrying fixed electric
+and magnetic U(1) charges collectively denoted as q, and h is the third component of the
+
+                                                    3
+angular momentum in the rest frame. This counts, with appropriate sign, the number of
+BPS supermultiplets that break at most 2n supersymmetries. Therefore to count states that
+preserve four supersymmetries, we choose 2n = 28 for N = 8 supersymmetric theories, 2n = 20
+for N = 6 supersymmetric theories, 2n = 12 for N = 4 supersymmetric theories and 2n = 4
+for N = 2 supersymmetric theories. If eSBP S denotes this number, then Bn is related to SBP S
+via the relation
+                                  Bn (q, β) = eSBP S (q)−β MBP S (q) ,                         (1.2)
+
+where MBP S (q) is the mass of the BPS state, giving the eigenvalue of H at ⃗k = 0. Therefore
+we can compute SBP S using the relation
+
+                                SBP S = ln Bn (q, β) + β MBP S (q) .                           (1.3)
+
+   Bn can be computed in terms of gravitational path integral [7] with appropriate twisted
+boundary condition at infinity that takes into account the insertion of (−1)F into the trace in
+(1.1) [8–15] and an explicit insertion of (2h)n to account for the (2h)n factor in the trace [16–18].
+This path integral does not directly compute Bn , instead it includes trace over all the momen-
+tum states and also over states carrying different electric charges weighted by appropriate
+chemical potential. Nevertheless we can extract Bn and SBP S from this computation via ap-
+propriate inverse Laplace transform [17, 18].
+    During our analysis we shall make heavy use of the results of [18] on the results of gravi-
+tational path integral evaluation of SBP S . Ref. [18] analyzed SBP S for states that carry only
+NSNS electric and magnetic charges while here we are analyzing states that carry only RR
+charges. Hence the set up is different. Nevertheless the results of [18] are general enough to
+be adapted to the analysis of the current paper. For this reason we devote section 2 reviewing
+the main results of [18], but write it in a language that can be readily used in the analysis of
+the current paper.
+   In section 3 we use these results to compute the one loop correction to SBP S for the
+states of interest. The result that we find is the following. For N = 8, N = 6 and N = 4
+supersymmetric theories, the gs dependence of various contributions to SBP S cancel and we are
+left with a gs independent SBP S as predicted by supersymmetry. However, for type IIA/IIB
+theory compactified on a Calabi-Yau threefold, we get,
+
+                                          eSBP S ∝ gs±χ/12 ,                                   (1.4)
+
+
+
+                                                   4
+where the +/− sign holds for type IIB/IIA theories. This is in contradiction to the expected
+gs independence of SBP S that follows from supersymmetry. In section 5 we suggest possible
+reasons for this but do not arrive at a definite conclusion.1
+       In section 4 we explore what happens if we choose the cut-off scale to be some other scale.
+In particular we consider the case where the cut-off length scale is gsγ times the string scale, –
+e.g. γ = 1 would correspond to choosing the Planck scale as the cut-off scale. We find that
+while for N = 4 theories the result for SBP S remains independent of γ, for N = 8, N = 6
+and N = 2 theories the results for SBP S depends on γ and for any γ ̸= 0, SBP S acquires
+additional gs dependence contradicting the expectations from supersymmetry. This suggests
+that maintaining extended supersymmetry in the full quantum theory requires using the string
+scale as the ultraviolet cut-off scale.
+       We shall end the introduction by giving a general formula from which we can derive the
+results of [18] as well as all the results of this paper. Suppose the ultraviolet length cut-off
+is given by gsγ times the string length scale. Then the one loop logarithmic correction to the
+logarithm of the index is given by (see (2.10), (2.5) and (4.7))
+
+                                     c1 ln λS + c2 ln gs + c3 γ ln gs ,                                    (1.5)
+
+where                             
+                                  
+                                   −8 for N =8 theory ,
+                                   −4 for N =6 theory ,
+                             c1 =                                                                          (1.6)
+                                   0 for N =4 theories ,
+                                   1 (23 − n + n ) for N =2 theories
+                                  
+                                    6        V   H
+
+                                       c2 = nN S − 4,        c3 = −c1 ,                                    (1.7)
+
+wheer nN S denotes the number of U(1) gauge fields arising from the NSNS sector, and, in the
+N = 2 supersymmetric theory, nV is the number of vector multiplets and nH is the number of
+hypermultiplets. From the perspective of supergravity, the NSNS and RR sector gauge fields
+are distinguished by whether or not the gauge field kinetic term is multiplied by a factor of
+e−2ϕ where ϕ is the dilaton field.
+   1
+    As we shall discuss in section 5, for N = 2 theories with χ ̸= 0, there may be other reasons for the index to
+acquire dependence on the string coupling, or the path integral to receive additional contributions, but these
+reasons are absent in the N = 8, N = 6 and N = 4 theories.
+
+
+
+
+                                                        5
+2         Collection of useful results
+We shall begin by collecting some useful results, all of which can be found in [18]. All length
+and mass scales in this discussion will be specified in string units unless mentioned otherwise.
+        We consider black holes preserving four supersymmetries in four dimensional N = 8, 6, 4
+and 2 supersymmetric theories. Once we have chosen a duality frame to describe the theory,
+we can divide the total set of charges q into two sets: the electric charges denoted by Q and
+the magnetic charges denoted by P . For the RR sector gauge fields this division is somewhat
+arbitrary, and the final result will not depend on this choice. We adjust the asymptotic values
+of the scalars so that all the scalars remain (more or less) constant in the black hole geometry
+and curvature and other field strengths in the black hole background are controlled by one
+overall length scale, which we call λS when measured in the string scale.2 We also denote by
+SBP S the logarithm of the appropriate helicity trace index that counts the number of black hole
+microstates with sign and by MBP S the mass of the supersymmetric black hole of interest. Let
+Zn be the partition function computed using gravitational path integral with the insertion of
+(2h)n where h is the Noether charge measuring the third component of the angular momentum
+and 2n is the number of supersymmetries broken by the black hole. The boundary conditions
+on the fields are chosen so that the inverse temperature β given by the period of the Euclidean
+time circle is of order λS in string units, the chemical potential ω dual to the third component of
+the angular momentum has the value 2πi/β and the chemical potentials dual to various electric
+charges are such that the rotating black hole saddle that gives the dominant contribution to
+the path integral carries the desired values of charges for which we want to compute SBP S .
+Then we have the relation:
+
+                      SBP S (P, Q) = Sclassical + ∆ ln Zn
+                                                 3      β  1       ∂ 2 ln Zn
+                                   − 3 ln L + ln          − ln det           ,                            (2.1)
+                                                 2 MBP S   2       ∂νi ∂νj
+
+where ∆ ln Zn is the one loop correction to ln Zn , L is the size of the box (in string units) in
+which we place the whole system, Sclassical denotes the classical contribution to the entropy
+                                      H       (i)       (i)                                 H
+given by Wald’s formula [19] and νi = dτ Aτ where Aµ ’s are the U(1) gauge fields and
+    2
+     In the analysis of [18], λS was set by the overall scale λP of the NSNS sector magnetic charges and the
+string coupling gs was set by the square root of the ratio of the NSNS sector magnetic and electric charges. The
+black holes we shall consider will be different and hence these properties will no longer be valid. Nevertheless
+we can use the results of [18] written in terms of λS and gs , with the understanding the λS is the size of the
+black hole measured in the string scale and gs is the near horizon value of the string coupling.
+
+
+                                                       6
+denote integration over the Euclidean time circle parametrized by τ . The terms in the second
+line of (2.1) arise from having to change ensemble from variable electric charges and momentum
+to fixed charges and momentum. As in [18], we shall take the asymptotic metric to be β 2 ηµν
+so that τ has fixed period 1. In this coordinate system, if we scale all the charges by α, the
+metric scales as α2 .
+   If ϕ denotes the dilaton field and gs denotes the string coupling, given by the value of eϕ
+in the black hole background, then we have
+
+                                               ∂ 2 ln Zn
+                                         det             = gs−2nN S ,                                    (2.2)
+                                               ∂νi ∂νj
+
+where nN S is the number of U (1) gauge fields arising in the NSNS sector of the theory. As
+discussed in [18], the asymmetry between the NSNS and the RR sector arises due to the fact
+that the kinetic terms of the NSNS sector gauge fields carry a factor of e−2ϕ ∼ gs−2 but the
+kinetic terms of the RR sector gauge fields do not carry any such factor [20]. Formally, this
+follows from the scaling law described in the second paragraph of the introduction.
+       The Schwarzschild radius of the black hole is of order GN MBP S and the Newton’s constant
+GN is of order gs2 in string units. On the other hand β has been taken to be of the order of
+the Schwarzschild radius. Hence we have3
+                                                   β
+                                                           ∼ gs2 .                                       (2.3)
+                                                MBP S
+       The contribution to ∆ ln Zn involving logarithms of large arguments comes from various
+sources. First of all we have contribution from non-zero eigenvalues of the kinetic operator. In
+string theory where string scale provides the natural cut-off, this contribution takes the form
+
+                                                αN Z ln(λS ) ,                                           (2.4)
+
+where αN Z takes different values in different theories:
+                         
+                         
+                           n − 15 for N = 8 theory ,
+                          n − 11 for N = 6 theory ,
+                 αN Z =                                                                                  (2.5)
+                           n − 7 for N = 4 theories ,
+                          1 (11 − n + n ) − (5 − n) for N = 2 theories .
+                         
+                            6        V      H
+
+   3
+    If we had chosen to represent all lengths and mass in Planck units then β/MBP S will be of order unity but
+L in (2.1) will represent the size of the box measured in Planck scale. The combination appearing in (2.1) will
+remain unchanged.
+
+
+
+                                                       7
+Note that since 2n is the number of broken supersymmetries, we have n = 14, n = 10, n = 6
+and n = 2 respectively for the N = 8, N = 6, N = 4 and N = 2 theories but we have not
+substituted these values. For the N = 2 theories, nV and nH are respectively the numbers of
+vector and hypermultiplets. The result for the N = 6 theory was not given in [18] but we have
+derived it in appendix A.
+   Contribution to ∆ ln Zn from the three translational zero modes take the form:
+
+                                              ln(gs−3 L3 λ3S ) .                                      (2.6)
+
+Contribution to ∆ ln Zn from the two rotational zero modes take the form:
+                                                            2
+                                                 gs−1 λ2S        .                                    (2.7)
+
+Contribution to ∆ ln Zn from the 2n fermionic zero modes associated with broken supersym-
+metry take the form:
+                                                ln λ−n
+                                                       
+                                                    S    .                                            (2.8)
+
+Finally the contribution to ∆ ln Zn from the two Kalb-Ramond 2-form zero modes take the
+form
+                                                 ln(gs−2 ) .                                          (2.9)
+
+There are also possible zero modes of RR 2-form fields but it was shown in [18] they do not
+give any gs or λS dependent terms.4 In fact, we shall argue in section 4 that the zero modes
+of RR fields never contribute any background dependent term in the string (field) theory path
+integral.
+        Adding all the contributions, we get the following expression for the logarithmic correction
+to the index
+                           ∆SBP S = (αN Z + 7 − n) ln λS + (nN S − 4) ln gs .                        (2.10)
+
+
+3         Logarithmic corrections in pure D-brane system
+In our analysis we shall consider three classes of theories. The first one involves type IIA /
+IIB string theory compactified on a six dimensional torus. Since the two theories are related
+by T-duality, we can focus on the type IIA description. In this theory we can consider a
+    4
+    Note that the only p-form fields with normalizable zero modes in the Euclidean black hole background are
+the 2-form fields. So we do not need to worry about the zero modes of other RR p-form fields.
+
+
+                                                      8
+system carrying only D-brane charges, e.g. D6 wrapped on T 6 and D2-branes wrapped on
+the three orthogonal planes (45, 67 and 89), which turns into a black hole when gravitational
+backreaction is taken into account. We shall denote by λ the common scale of the D-brane
+charges, measured in integer units, carried by the black hole. The entropy of the black hole
+is known to scale as λ2 . Hence the horizon size, measured in the Planck scale, scales as λ.
+Another feature of these black holes is that the dilaton does not flow in this geometry and can
+be set to any constant value. One way to see this is to note that there is a consistent truncation
+of this theory to an N = 2 supersymmetric theory in which we project out all fields that are
+not invariant under simultaneous 2π/3 rotation in the 45, 67 and 89 planes. In this theory the
+dilaton is a field in the hypermultiplet and hence does not flow in the black hole background.
+The second theory we consider is the N = 6 theory, obtained by starting with type IIA string
+theory on T 4 × T 2 and taking a quotient of this by the Z2 orbifold group that acts as a shift
+along T 2 and as a T-duality along all the circles of T 4 . In this theory we can construct black
+holes carrying only D-brane charges by combination of D6-branes along T 4 × T 2 , D2-branes
+along T 2 and D2-branes along the two T 2 ’s inside T 4 , with their numbers adjusted so that the
+whole configuration is invariant under the orbifold group. The entropy scales as the square
+of the scale λ of the D-brane charges and the string coupling gs can take arbitrary value in
+this background. The third class of theories we consider are N = 4 supersymmetric theories,
+including type II theory of K3 × T 2 and its various orbifolds that involve a translation along
+a circle of T 2 and an action on K3 that preserves all the space-time supersymmetries of the
+original theory. In this theory also we can construct systems carrying only D-brane charges e.g.
+D6-branes wrapped on K3 × T 2 , and D2-branes wrapped on T 2 and 2-cycles of K3 that are
+preserved by the orbifold group action. For sufficiently generic charges, these configurations
+turn into black holes when gravitational backreaction is taken into account. The entropy still
+scales as λ2 , – the square of the scale of D-brane charges and the string coupling can still take
+arbitrary constant value gs in the background. The final systems we shall consider are type
+IIA and IIB string theories on Calabi-Yau threefolds. This also has system of D-branes that
+turn into black holes when gravitational backreaction is taken into account, with the entropy
+scaling as the square of the D-brane charge λ and the string coupling taking arbitrary value
+gs .
+       In all of these systems the horizon size of the black hole measured in Planck units is of
+order λ and the string coupling is gs . Therefore the horizon size measured in the string scale
+
+
+
+                                                 9
+is given by
+                                                    λS = gs λ .                                         (3.1)
+We shall take λS to be large and gs to be small. In this case both higher derivative and string
+loop corrections are under control and we can trust perturbation theory. Our goal will be to
+check if the one loop correction to the logarithm of the index, given in (2.10), is independent
+of gs . This is necessary for consistency, since gs is a free parameter and the index should not
+depend on it.
+       Substituting (3.1) into (2.10) we get5
+
+                        ∆SBP S = (αN Z + 7 − n) ln λ + (αN Z + 3 − n + nN S ) ln gs .                   (3.2)
+
+Now for N = 8 theory corresponding to type II on T 6 , we have altogether 12 NS sector gauge
+fields from the components of the metric and the Kalb-Ramond field along the six circles. For
+the N = 6 theory this number is eight, since all four NS sector gauge fields associated with the
+T 2 direction and half of the eight NS sector gauge fields associated with the T 4 direction survive
+the orbifold projection. For type II string theory on K3×T 2 , this number is four, originating
+from the components of the metric and the Kalb-Ramond field along the two circles. Finally,
+for type IIA and IIB on Calabi-Yau three folds, the number of NS sector gauge fields is zero
+since there are no circle directions. Thus we have
+                                         12 for N = 8 theory ,
+                                       
+                                       
+                                         8 for N = 6 theory ,
+                                       
+                                nN S =                                                 (3.3)
+                                        4 for N = 4 theories ,
+                                       
+                                         0 for N = 2 theories .
+Substituting this and the value of αN S from (2.5) into (3.2), we get
+              
+              
+                −8 ln λ for N = 8 theory ,
+               −4 ln λ for N = 6 theory ,
+   ∆SBP S =                                                                                             (3.4)
+                0 for N = 4 theories ,
+               1 (23 − n + n ) ln λ + 1 (−1 − n + n ) ln g for N = 2 theories .
+              
+                    6           V     H         6            V    H      s
+
+From this we see that the dependence on gs indeed disappears for the N = 8, N = 6 and
+N = 4 theories as desired. For the N = 2 theories the coefficient of ln gs is given by
+                                          1                    χ
+                                            (−1 − nV + nH ) = ± ,                                       (3.5)
+                                          6                    12
+   5
+    The ln gs terms coming from the path integral are closely related to the ones analyzed in [21, 22] except
+that here we have both an infrared cut-off provided by the black hole size and an ultraviolet cut-off provided
+by the string scale.
+
+
+                                                        10
+where χ is the Euler number of the Calabi-Yau manifold and the +/− signs are for type
+IIB/IIA theories. Thus we see that the gs dependence disappears when the underlying Calabi-
+Yau space has Euler number zero but not otherwise. We shall discuss this further in section 5
+but will not arrive at any concrete explanation.
+    We note in passing that if we had considered black holes carrying pure NSNS charges then
+in (2.10) λS would be given by the scale λP of the magnetic charges and gs will be fixed at
+p
+  λP /λQ where λQ is the scale of the electric charges [18]. Hence from (2.10) the logarithmic
+correction to the entropy of such black holes will be given by,
+                                                   λ
+                                
+                                 −8 ln λP + 4 ln λQP for N = 8 theory ,
+                         ′
+                      ∆SBP S = −4 ln λP + 2 ln λP for N = 6 theory ,                       (3.6)
+                                                  λQ
+                                  0 for N = 4 theories .
+There are no results for N = 2 theory since nN S = 0 for these theories. Also note that for the
+N = 4 theory the result differs from that in [18], but this is not surprising since we are in a
+different duality frame and large λQ /λP here does not correspond to large λQ /λP in [18]. In
+fact the results for N = 8 and N = 4 theories can be shown to be consistent with the known
+microscopic results for the index in these theories.
+
+
+4      Dependence on the ultraviolet cut-off
+The analysis described above assumes that the intrinsic ultraviolet cut-off of the theory is the
+string scale. This is the reason why in (2.4) the argument of the logarithm is the horizon size
+measured in the string scale. This input has also been used in evaluating the various zero mode
+contributions in (2.6), (2.7), (2.8) and (2.9). Our goal in this section will be to examine how
+the result changes when we use a different ultraviolet cut-off. In particular we shall consider
+the case where the ultraviolet length cut-off is of order gsγ times the string length scale.
+   As discussed in appendix B, when the ultraviolet cut-off is the string scale then the path
+integral over a string field component C (ignoring higher order terms in the action) takes the
+form                   Z Y              Z                      
+                                        1   4        µν
+                             dC(x) exp     d x C(x) G ∂µ ∂ν C(x) ,                         (4.1)
+                           x
+                                        2
+where Gµν is the inverse string metric. In this formula we have not displayed any tensor
+index that C might carry. All such tensor indices must be contracted with flat metric. Also
+    √
+any det G and dilaton / other scalar field dependent factors that might have been present
+
+
+                                               11
+originally have been absorbed into C. More detailed discussion on this and its relation to
+ultraviolet cut-off can be found in appendix B. A string field theory derivation of (4.1) can be
+found in [18].
+   Since λS is the overall size of the black hole in string metric, we see that the eigenvalues of
+G ∂µ ∂ν are of order 1/λ2S . Hence integration over each mode produces a factor of λS . This is
+ µν
+
+the reason why the argument of the logarithm (2.4) is λS . Since the choice of ultraviolet cut-off
+is correlated with the normalization of the path integral measure, the integral over the zero
+modes also depends on the choice of ultraviolet cut-off. This is implicit in the results given in
+(2.6), (2.7), (2.8) and (2.9), but we shall see this more explicitly below.
+    Now suppose that we want to change the ultraviolet cut-off length to gsγ times the string
+length. For example, if the cut-off had been set by the Planck length then we would have
+γ = 1. It follows from the discussion in appendix B that in (4.1) we need to replace the string
+metric Gµν by a new metric Gµν such that when measured in the metric Gµν the ultraviolet
+cut-off length is of order unity. This gives
+
+                                        Gµν = gs−2γ Gµν .                                    (4.2)
+
+Hence (4.1) should be replaced by
+                Z Y                  Z                                 
+                                     1   4            2γ µν
+                      dCnew (x) exp     d x Cnew (x) gs G ∂µ ∂ν Cnew (x) ,                   (4.3)
+                    x
+                                     2
+
+The eigenvalues of the kinetic operator are now given by gs2γ λ−2            −2
+                                                               S instead of λS . Hence λS is
+replaced by gs−γ λS . For half integer spin fields the original kinetic operator was Eaµ ∂µ where
+Eµa is the inverse vierbein constructed from the inverse string metric Gµν and the eigenvalues
+of the kinetic operator were of order λ−1                                    γ µ
+                                       S . Now the kinetic operator will be gs Ea ∂µ and the
+eigenvalues will be of order gsγ λ−1                                                  −γ
+                                  S . Hence again the net effect is to replace λS by gs λS . Hence
+the net non-zero mode contribution given in (2.4) changes to
+
+                                     αN Z (ln λS − γ ln gs ) .                               (4.4)
+
+   We now turn to the contribution of the zero modes. For this note that the action appearing
+in the exponent of (4.3) can be mapped to that in the exponent of (4.1) if we identify
+
+                                         Cnew = gs−γ C .                                     (4.5)
+
+However since the integration variable is still Cnew , we shall get an extra factor of gs−γ for
+each bosonic mode, including the zero modes. The non-zero mode integrals have already been
+
+                                                12
+analyzed in (4.4), so the main new result is that each bosonic zero mode integral will produce
+an extra factor of gs−γ . For fermionic zero modes there are two differences. First of all, gs−γ in
+                        −γ/2
+(4.5) is replaced by gs        since the kinetic term is multiplied by gsγ instead of gs2γ . Second, due
+to the grassmann odd nature of the fermions, each fermion zero mode integral will now produce
+              γ/2                −γ/2
+a factor of gs instead of gs . Taking into account the fact that we have altogether seven
+bosonic zero modes including translation, rotation and 2-form zero modes and 2n fermion zero
+modes, we get a net contribution of
+                                                  gs−7γ+nγ .                                              (4.6)
+
+Note that we have not included possible γ dependent contribution from the zero modes of the
+RR sector 2-form fields. We postpone this discussion till the end of this analysis. Combining
+(4.6) with the non-zero mode contribution (4.4) we see that the net extra contribution to ln Zn
+due to the change of cut-off scale is given by
+
+                                         (−αN Z − 7 + n) γ ln gs .                                        (4.7)
+
+Using (2.5) we can express this as6
+                      
+                       8 γ ln gs for N = 8 theory ,
+                      
+                       4 γ ln gs for N = 6 theory ,
+                                                                                                          (4.8)
+                       0 for N = 4 theories ,
+                       1 (n − n − 23) γ ln g for N = 2 theories .
+                      
+                        6    V     H           s
+
+
+This shows that while γ dependence cancels in the case of N = 4 theory, it takes non-zero
+value for N = 8, N = 6 and N = 2 theories. Hence a different choice of cut-off would spoil
+the desired property of the index, namely gs independence, for the N = 8 and N = 6 theories
+and N = 2 theories for χ = 0. We also note that by adjusting γ we cannot restore the desired
+property of the N = 2 theory for χ ̸= 0 since the coefficient of γ is not proportional to χ
+(unless we make γ itself dependent on χ which will be highly artificial).
+   Let us now turn to the possible contribution from RR sector 2-form zero modes. Such zero
+modes arise from pure gauge configurations with non-normalizable gauge parameters. However
+in the string field theory action and its low energy limit, the interacting part of the theory
+only involves RR field strengths and not RR gauge fields [25–28]. The latter arise from the
+(−3/2, −3/2) picture vertex operators which only enter the free part of the action. As a result
+   6
+    Note that the coefficient of γ ln gs is given by the full conformal anomaly of the theory including the zero
+mode contribution. Hence it can be computed using the full heat kernel [23] after replacing the NSNS sector
+axion by the 2-form field following [24].
+
+
+                                                      13
+the result of integration over the RR zero modes cannot be sensitive to the background dilaton
+or other fields and must give gs independent results. For this reason it safe to ignore the
+contribution from the integration over the RR zero modes.
+   It is instructive to consider the γ = 1 case that corresponds to choosing the Planck scale
+as the ultraviolet cut-off. In this case adding (4.7) to the gs dependent contribution in (3.2)
+we get the net gs dependent contribution:
+
+                                        (nN S − 4) ln gs .                                 (4.9)
+
+Both the terms in this expression can be traced to the charge quantization laws. For example
+the nN S term can be traced to the fact that the NSNS sector gauge fields that couple to the
+integer quantized charges have a non-canonical kinetic term with gs−2 multiplying it. The −4
+can be traced to a similar observation on the Kalb-Ramond 2-form that couples to the integer
+quantized charge namely the fundamental string. These cannot be removed by changing the
+normalization of the gauge fields and Bµν since gs−2 is the vacuum expectation value of the
+dilaton field e−2ϕ and absorbing ϕ dependent factors into the definition of the gauge fields
+will lead to non-standard gauge transformation laws and non-standard conservation laws for
+the charges they couple to. This fits in with the comment in the second paragraph of the
+introduction that the information on the string scale enters through the charge quantization
+laws.
+   Finally, let us note that in this analysis we have assumed that as we change the ultraviolet
+cut-off we only change the cut-off and nothing else. By relaxing this in a coordinated manner
+we could get gs independence for non-zero γ. For example, we could work in different duality
+frames in appropriate limits of the asymptotic values of moduli fields and in each of these
+frames the cut-off scale is different, although at the end the dependence of the asymptotic
+values of the moduli fields must disappear. As an example, we can study the strong coupling
+limit where we can use S-duality to argue that the effective cut-off will be given by the length
+of the dual string. This is gs2 in the original string units and hence corresponds to the case
+γ = 2. So we can use (4.7) to study this case. However, there are several other effects to be
+taken into account. The first effect is that the duality does not act simply on the Kalb-Ramond
+two form, it acts on the dual axion locally. So we remove the Kalb-Ramond 2-form zero modes
+from the analysis of γ dependence and use (4.7) for γ = 2 as
+
+                                   (−αN Z − 5 + n) 2 ln gs ,                              (4.10)
+
+
+                                               14
+where the −7 in (4.7) has changed to −5 since instead of seven bosonic zero modes we are
+accounting for 5 bosonic zero modes. But we now need to take into account the effect of the
+zero modes of the new Kalb-Ramond 2-form. The simplest way to do this is to use duality
+symmetry to replace the gs−2 in (2.9) by gs2 . This gives a net extra term in ln Zn of the form:
+
+                                              ln gs4 = 4 ln gs .                                        (4.11)
+
+Finally, in the strong coupling limit the roles of electric and magnetic charges get exchanged.
+As a result the factor of gs−2nN S in (2.2) is replaced by gs2nN S . Hence in (2.1) we get a net extra
+term
+                                        ln gs−2nN S = −2 nN S ln gs .                                   (4.12)
+
+Adding (4.10)-(4.12) we get
+
+                                     2 (−αN Z − 3 + n − nN S ) ln gs .                                  (4.13)
+
+Adding this to (3.2) has the net effect of changing the sign of the ln gs term. Since the coefficient
+of ln gs was zero before, it continues to remain zero.7
+
+
+5       Discussion
+In this paper we have shown that in N = 8, N = 6 and N = 4 supergravities in four space-time
+dimensions, the supersymmetric index of black holes carrying purely RR charges is independent
+of the string coupling as required by supersymmetry if the ultraviolet cut-off of the theory is
+taken to be of the order of the string scale. The same result holds for N = 2 supersymmetric
+string theories associated with type IIA or IIB string theories on Calabi-Yau manifolds of zero
+Euler number. On the other hand for N = 8, N = 6 and N = 2 theories this results fails
+if the ultraviolet cut-off is taken to be different from the string scale. This provides strong
+evidence that in order to make sense of supergravity theories with extended supersymmetry
+as quantum theories, we must embed them in superstring theory.
+   Clearly the most important open question is to understand the case of compactification of
+type IIA / IIB theory on Calabi-Yau manifolds of non-zero Euler number χ. In this case the
+index computed from the path integral over massless fields, instead of being independent of
+                                                   ±χ/12
+the string coupling gs , is proportional to gs             where the +/− sign holds for type IIB/IIA
+    7
+    Some of the cancellations would look less mysterious if we had used Planck units instead of string units to
+express various quantities, but the final result will remain unchanged.
+
+
+                                                      15
+compactification. We do not have an explanation for this discrepancy, but we shall end with
+a few observations. We divide these into two kinds: the first set will try to identify possible
+errors in the path integral calculation and the second set will try to identify possible errors in
+the microscopic calculation. Both sets are arranged in the order of increasing likelyhood.
+      We first consider possible sources of error in the macroscopic calculation.
+
+  1. We have not included the contribution from massive string states in our analysis. However
+     their effect can be taken into account as additional local terms in the effective action with
+        a regular power series expansion in gs and would not lead to terms proportional to ln gs .
+
+  2. When the Euler number of the Calabi-Yau threefold is non-zero, there are many new
+        terms in the effective action including a renormalization of the Einstein-Hilbert term [29].
+        However these corrections can be reinterpreted as correction to the hypermultiplet moduli
+        space metric [30–32] and does not seem to introduce any gs dependence of the index.
+        There are various other contexts in which the Euler number of the Calabi-Yau threefold
+        has appeared in the analysis of type II compactification (see e.g. [33, 34]), but none of
+        these seem to be directly related to the issue of gs dependence of Bn that we are finding.
+
+  3. If we consider the torus partition function of the world-sheet CFT with periodic boundary
+        conditions on the fermions along both circles of the torus, then the partition function
+        associated with the Calabi-Yau sigma model will be given by the Euler number χ of the
+        Calabi-Yau manifold. If we ignore the presence of RR flux background, then, since the
+        black hole space-time has non-zero Euler number, the partition function of the sigma
+        model with black hole target space will also be non-zero. On the other hand in this
+        sector we have bosonic zero modes from the βγ ghost sector and the integration over
+        these zero modes would diverge making the total partition function diverge.8 In the
+        Hamiltonian formulation this divergence can be traced to the infinite degeneracy of the
+        Ramond sector ground state in the −1/2 picture created by the zero mode of γ.. This
+        type of problem has already been observed in [35–37] in a different context. This problem
+        is absent for χ = 0 since the matter sector partition function vanishes and we can regulate
+        the ghost and the matter partition function by introducing a twisted boundary condition
+        and taking the twist parameter to zero at the end of the computation. It is also absent
+        in N = 4, N = 6 and N = 8 theories due to the presence of fermion zero modes in the
+        matter sector associated with the compact circle directions.
+  8
+      I wish to thank Mukund Rangamani for discussion on this.
+
+
+                                                    16
+     One can resolve this problem in string (field) theory by computing the one point function
+     of various fields, for which the appropriate insertion of picture changing operators pre-
+     vent the infinitely degenerate ground states in the −1/2 picture to propagate, and then
+     integrating this to find the partition function. Nevertheless the divergence in the original
+     partition function suggests that the scaling argument that we have used to determine the
+     gs dependence of the partition function may not quite be valid when χ is non-vanishing.
+     In particular if this effect generates an extra term in the effective action of the form
+     χ ϕ times the four dimensional Euler density with appropriate coefficient, then this can
+                                     ∓χ/12
+     generate a term of the form gs      in the partition function and cancel the unwanted
+     term. This clearly deserves a more detailed analysis, taking into account the effect of the
+     background Ramond Ramond fluxes.
+
+We now try to identify possible errors in the microscopic computation.
+
+  1. If there are no errors in the computation of Bn from string field theory path integral, then
+     we need to explore the possibility that at finite temperature, Bn receives contribution
+     other than that from single centered black holes which could explain its dependence on
+     gs . Indeed, it was noted in several papers [38–40] that at finite temperature, the index
+     Bn of the type we are considering can receive contribution not only from single centered
+     black hole but also scattering states involving multi-centered black holes. The latter
+     contribution is temperature dependent. However this contribution remains independent
+     of the hyper-multiplet moduli including the dilaton, and cannot explain the observed gs
+     dependence.
+
+  2. The analysis of [38–40] focussed on the contribution of multi-particle states where each of
+     the particles is a charged black hole. However in principle we could also have contribution
+     from multiparticle states where one of the particles is the original black hole and the
+     others are massless states belonging to the gravity multiplet, vector multiplet and the
+     hypermultiplet. The gravity multiplet and each vector multiplet contributes 2 to the
+     B2 index while the hypermultiplet contributes −2 to the B2 index. Therefore the total
+     contribution to B2 from the massless states will be given by 2(nV + 1 − nH ) = ∓χ as in
+     (3.5). If the contribution comes from states involving the original black hole and arbitrary
+     number of massless states of this type, then the contribution will naturally exponentiate,
+     producing a factor of the form ecχ for some constant c. While this remains a plausible
+
+
+                                              17
+      explanation, it remains to be seen if this can really be used to give a fully consistent
+                          ±χ/12
+      explanation of the gs     factor.
+      If this is the explanation of the gs dependence of Bn , then it would also explain why such
+      gs dependence did not appear for N = 8, N = 6 and N = 4 supersymmetric theories.
+      In these theories the generic multi-centered contribution to the index vanishes due to
+      additional fermion zero modes carried by individual centers [41–43], leaving behind at
+      most exponentially suppressed multi-centered contributions.
+
+It will also be interesting to explore whether the issues we encountered have any relation with
+the apparent difficulty in matching the microscopic and macroscopic results for the logarithmic
+terms in the five dimensional string theory [44]. We hope to return to a fully satisfactory
+resolution of these issues in the future.
+
+Acknowledgement: I wish to thank Muktajyoti Saha and P. Shanmugapriya for discussions
+and collaboration in [18] whose results were used in this paper. I also thank Sergey Alexan-
+drov, Boris Pioline and Mukund Rangamani for useful communications on possible origin of
+the gs dependence of the index in type II string theories compactified on Calabi-Yau man-
+ifolds of non-zero Euler number. This work was supported by the ICTS-Infosys Madhava
+Chair Professorship and Department of Atomic Energy, Government of India, under project
+no. RTI4019.
+
+
+A      Computations in the N = 6 supersymmetric theory
+In this appendix we shall derive the result (2.5) for N = 6 supersymmetric theory in four di-
+mensions. For this we shall use the result of [45] that computes the total logarithmic correction
+to the black hole index in N = 6 supersymmetric theory when all charges are large of order a,
+and string coupling is of order unity. This is given by
+
+                                            −4 ln a .                                      (A.1)
+
+This result was based on the results from the near horizon analysis, but as shown in [16]
+the same result can be obtained from the computation of the B10 index in the full space-
+time geometry. We now need to remove the zero mode contribution from this. (A.1) includes
+contribution from the three translation zero modes giving a net contribution 3 ln a, two rotation
+zero modes giving a net contribution of 4 ln a and 2n gravitino zero modes (here 2n = 20) giving
+
+                                               18
+a net contribution of −n ln a.9 Subtracting these from (A.1) we get the net non-zero mode
+contribution to the logarithmic correction to be
+
+                                 (−4 − 3 − 4 + n) ln a = (n − 11) ln a .                                 (A.2)
+
+Finally we use the fact that the non-zero mode contribution to the logarithmic correction
+should involve the size of the black hole measured in units of ultraviolat cut-off that we are
+taking to be the string scale. Hence a is replaced by λS and we get
+
+                                               (n − 11) ln λS .                                          (A.3)
+
+This reproduces (2.5).
+
+
+B      Ultraviolet cut-off and path integral measure
+It is generally stated that the one loop contribution to the effective action due to a bosonic
+field is given by the square root of the inverse of the determinant of the kinetic operator of
+the field. This statement needs some qualification. Let Ca1 ···an be a multi-component field,
+normalized so that its path integral measure is of the form
+                                       Y
+                                          dCa1 ···an (x) ,                                               (B.1)
+                                               x
+
+without any other factor. Here the ai ’s can be tensor indices or some internal indices. Let us
+further suppose that the Euclidean action takes the form
+                                 Z
+                               1
+                                   d4 x Ca1 ···an G µν ∂µ ∂ν Ca1 ···an .                                 (B.2)
+                               2
+where G µν is some inverse metric. Note in particular that there is no metric factor involved in
+contracting the indices of Ca1 ···an even if the ai ’s are tensor indices and there is also no factor
+   √
+of det G or any other scalar, e.g. the dilaton; all such factors have been absorbed into the
+definition of Ca1 ···an and G µν .10 In that case the path integral over each Ca1 ···an will indeed
+produce:                                                                
+                                   µν       −1/2          1        µν
+                            [det G ∂µ ∂ν ]         = exp − ln det G ∂µ ∂ν .                              (B.3)
+                                                          2
+   9
+    These can be read out from (2.6)-(2.8) with λS replaced by a and ignoring the other factors.
+  10
+    This makes the action looks non-invariant under general coordinate transformation, but in string field
+theory the invariance is restored by higher order terms in the action. Equivalently one could use an appropriate
+                                                                             −1/2
+ultra-local measure so that the result of integration gives [det G µν ∂µ ∂ν ]     .
+
+
+                                                      19
+  We now use the identity,
+                      Z ∞
+                          ds −sΛ
+                             e    = − ln(Λϵ) + constant,      for Λϵ << 1 .                 (B.4)
+                       ϵ   s
+Our interest will be in applying this formula to the case where Λ is an eigenvalue of the Laplace
+operator. The condition Λϵ << 1 tells us that the formula is valid only for Λ << 1/ϵ, i.e.
+ϵ acts as an ultraviolet cut-off. Since Λ has the dimension of the inverse length2 , ϵ has the
+dimension of length2 which can be thought of as the square of the ultraviolet length cut-off.
+Now, if Λ is directly the eigenvalue of the operator G µν ∂µ ∂ν , then we need to get − ln Λ on the
+right hand side of (B.4) in order to produce the term in the exponent on the right hand side of
+(B.3). Hence we must have ϵ ∼ 1, i.e. the ultraviolet cut-off measured in the metric Gµν should
+be of order unity. In this way the choice of the integration measure over the fields Ca1 ···an fixes
+the metric G µν , and this in turn fixes the choice of the ultraviolet cut-off.
+   We can consider the example of string theory. The one loop amplitude involves integration
+over the modular parameter τ = τ1 + iτ2 and we can identify τ2 as s. The lower cut-off on
+τ2 is of order unity. Λ is the eigenvalue of the L0 operators. For massless states L0 is given
+by Gµν ∂µ ∂ν up to a numerical factor where Gµν is the string metric. Comparing this with the
+previous analysis we see that the ultraviolet cut-off measured in the string metric is of order
+unity, which is indeed the correct conclusion.
+    Independently of this analysis one can show that the correct path integral variables Cµ1 ···µn
+of string field theory with measure given in (B.1) have kinetic term of the from given in (B.2)
+with G µν replaced by the inverse string metric Gµν [18].
+   An identical discussion holds for half-integer spin fields, with G µν ∂µ ∂ν replaced by Eaµ ∂ν ,
+where Eaµ is the inverse vierbein associated with the inverse metric G µν .
+
+
+References
+ [1] S. Ferrara, R. Kallosh and A. Strominger, “N=2 extremal black holes,” Phys. Rev. D 52
+     (1995), R5412-R5416 doi:10.1103/PhysRevD.52.R5412 [arXiv:hep-th/9508072 [hep-th]].
+
+ [2] A. Sen, “Black hole entropy function and the attractor mechanism in higher deriva-
+     tive gravity,” JHEP 09 (2005), 038 doi:10.1088/1126-6708/2005/09/038 [arXiv:hep-
+     th/0506177 [hep-th]].
+
+ [3] A. Sen and C. Vafa, “Dual pairs of type II string compactification,” Nucl. Phys. B 455
+     (1995), 165-187 doi:10.1016/0550-3213(95)00498-H [arXiv:hep-th/9508064 [hep-th]].
+
+                                                 20
+ [4] S. Chaudhuri, G. Hockney and J. D. Lykken, “Maximally supersymmetric string theories
+     in D < 10,” Phys. Rev. Lett. 75 (1995), 2264-2267 doi:10.1103/PhysRevLett.75.2264
+    [arXiv:hep-th/9505054 [hep-th]].
+
+ [5] C. Bachas and E. Kiritsis, “F(4) terms in N=4 string vacua,” Nucl. Phys. B Proc. Suppl.
+     55 (1997), 194-199 doi:10.1016/S0920-5632(97)00079-0 [arXiv:hep-th/9611205 [hep-th]].
+
+ [6] A. Gregori, E. Kiritsis, C. Kounnas, N. A. Obers, P. M. Petropoulos and B. Pioline, “R**2
+    corrections and nonperturbative dualities of N=4 string ground states,” Nucl. Phys. B 510
+    (1998), 423-476 doi:10.1016/S0550-3213(97)00635-4 [arXiv:hep-th/9708062 [hep-th]].
+
+ [7] G. W. Gibbons and S. W. Hawking, “Action Integrals and Partition Functions in Quantum
+     Gravity,” Phys. Rev. D 15 (1977), 2752-2756 doi:10.1103/PhysRevD.15.2752
+
+ [8] A. Cabo-Bizet, D. Cassani, D. Martelli and S. Murthy, “Microscopic origin of the
+    Bekenstein-Hawking entropy of supersymmetric AdS5 black holes,” JHEP 10 (2019), 062
+    doi:10.1007/JHEP10(2019)062 [arXiv:1810.11442 [hep-th]].
+
+ [9] L. V. Iliesiu, M. Kologlu and G. J. Turiaci, “Supersymmetric indices factorize,” JHEP 05
+    (2023), 032 doi:10.1007/JHEP05(2023)032 [arXiv:2107.09062 [hep-th]].
+
+[10] J. Boruch, L. V. Iliesiu, S. Murthy and G. J. Turiaci, “New forms of attraction: attractor
+    saddles for the black hole index,” JHEP 04 (2025), 087 doi:10.1007/JHEP04(2025)087
+    [arXiv:2310.07763 [hep-th]].
+
+[11] S. Hegde, A. Sen, P. Shanmugapriya and A. Virmani, “Supersymmetric index for half BPS
+    black holes in N=2 supergravity with higher curvature corrections,” JHEP 02 (2025), 131
+    doi:10.1007/JHEP02(2025)131 [arXiv:2411.08260 [hep-th]].
+
+[12] S. Adhikari, P. Dharanipragada, K. Goswami and A. Virmani, “Attractor saddle for 5D
+     black hole index,” JHEP 03 (2025), 180 doi:10.1007/JHEP03(2025)180 [arXiv:2411.12413
+    [hep-th]].
+
+[13] J. Boruch, R. Emparan, L. V. Iliesiu and S. Murthy, “The gravitational index of 5d
+     black holes and black strings,” JHEP 06 (2025), 145 doi:10.1007/JHEP06(2025)145
+    [arXiv:2501.17909 [hep-th]].
+
+
+
+                                              21
+[14] J. Boruch, R. Emparan, L. V. Iliesiu and S. Murthy, “Novel black saddles for 5d gravita-
+     tional indices and the index enigma,” [arXiv:2510.23699 [hep-th]].
+
+[15] S. Adhikari, A. Bhattacharjee and A. Virmani, “BPS solutions of 4d Euclidean
+    N = 2 supergravity with higher derivative interactions,” JHEP 03 (2026), 136
+    doi:10.1007/JHEP03(2026)136 [arXiv:2511.18771 [hep-th]].
+
+[16] A. H. Anupam, P. V. Athira, C. Chowdhury and A. Sen, “Logarithmic correction to BPS
+    black hole entropy from supersymmetric index at finite temperature,” JHEP 03 (2024),
+    095 doi:10.1007/JHEP03(2024)095 [arXiv:2306.07322 [hep-th]].
+
+[17] A. H. Anupam, C. Chowdhury and A. Sen, “Revisiting logarithmic correction to five
+     dimensional BPS black hole entropy,” JHEP 05 (2024), 070 doi:10.1007/JHEP05(2024)070
+    [arXiv:2308.00038 [hep-th]].
+
+[18] M. Saha, A. Sen and P. Shanmugapriya, “Logarithm of charge ratio in black hole entropy,”
+     [arXiv:2605.30417 [hep-th]].
+
+[19] R. M. Wald, “Black hole entropy is the Noether charge,” Phys. Rev. D 48 (1993) no.8,
+     R3427-R3431 doi:10.1103/PhysRevD.48.R3427 [arXiv:gr-qc/9307038 [gr-qc]].
+
+[20] J. Polchinski, “String theory. Vol. 2: Superstring theory and beyond,” Cambridge
+    University Press, 2007, ISBN 978-0-511-25228-0, 978-0-521-63304-8, 978-0-521-67228-3
+    doi:10.1017/CBO9780511618123
+
+[21] M. B. Green, J. G. Russo and P. Vanhove, “String theory dualities and supergravity
+    divergences,” JHEP 06 (2010), 075 doi:10.1007/JHEP06(2010)075 [arXiv:1002.3805 [hep-
+    th]].
+
+[22] B. Pioline, “String theory integrands and supergravity divergences,” JHEP 02 (2019), 148
+     doi:10.1007/JHEP02(2019)148 [arXiv:1810.11343 [hep-th]].
+
+[23] D. V. Vassilevich, “Heat kernel expansion: User’s manual,” Phys. Rept. 388 (2003), 279-
+    360 doi:10.1016/j.physrep.2003.09.002 [arXiv:hep-th/0306138 [hep-th]].
+
+[24] M. J. Duff and P. van Nieuwenhuizen, “Quantum Inequivalence of Different Field Repre-
+    sentations,” Phys. Lett. B 94 (1980), 179-182 doi:10.1016/0370-2693(80)90852-7
+
+
+                                             22
+[25] A. Sen, “BV Master Action for Heterotic and Type II String Field Theories,” JHEP 02
+     (2016), 087 doi:10.1007/JHEP02(2016)087 [arXiv:1508.05387 [hep-th]].
+
+[26] A. Sen, “Covariant Action for Type IIB Supergravity,” JHEP 07 (2016), 017
+    doi:10.1007/JHEP07(2016)017 [arXiv:1511.08220 [hep-th]].
+
+[27] A. Sen and B. Zwiebach, “String Field Theory: A Review,” [arXiv:2405.19421 [hep-th]].
+
+[28] R. A. Mamade and B. Zwiebach, “Type II RR string fields and exotic diffeomorphisms,”
+    JHEP 09 (2025), 063 doi:10.1007/JHEP09(2025)063 [arXiv:2506.00120 [hep-th]].
+
+[29] I. Antoniadis, S. Ferrara, R. Minasian and K. S. Narain, “R**4 couplings in M and type
+     II theories on Calabi-Yau spaces,” Nucl. Phys. B 507 (1997), 571-588 doi:10.1016/S0550-
+    3213(97)00572-5 [arXiv:hep-th/9707013 [hep-th]].
+
+[30] D. Robles-Llana, F. Saueressig and S. Vandoren, “String loop corrected hypermultiplet
+    moduli spaces,” JHEP 03 (2006), 081 doi:10.1088/1126-6708/2006/03/081 [arXiv:hep-
+    th/0602164 [hep-th]].
+
+[31] S. Alexandrov, D. Persson and B. Pioline, “On the topology of the hypermulti-
+    plet moduli space in type II/CY string vacua,” Phys. Rev. D 83 (2011), 026001
+    doi:10.1103/PhysRevD.83.026001 [arXiv:1009.3026 [hep-th]].
+
+[32] S. Alexandrov,   D. Persson and B. Pioline,           “Fivebrane instantons,   topologi-
+    cal wave functions and hypermultiplet moduli spaces,” JHEP 03 (2011), 111
+    doi:10.1007/JHEP03(2011)111 [arXiv:1010.5792 [hep-th]].
+
+[33] J. Gu, A. K. Kashani-Poor, A. Klemm and M. Marino, “Non-perturbative topologi-
+    cal string theory on compact Calabi-Yau 3-folds,” SciPost Phys. 16 (2024) no.3, 079
+    doi:10.21468/SciPostPhys.16.3.079 [arXiv:2305.19916 [hep-th]].
+
+[34] B. Pioline and T. Schimannek, “Revisiting the Quantum Geometry of Torus-fibered
+    Calabi-Yau Threefolds,” [arXiv:2510.23722 [hep-th]].
+
+[35] C. Ferko, S. Murthy and M. Rangamani, “Strings in AdS3 :               one-loop parti-
+    tion function and near-extremal BTZ thermodynamics,” JHEP 05 (2025), 010
+    doi:10.1007/JHEP05(2025)010 [arXiv:2408.14567 [hep-th]].
+
+
+                                            23
+[36] S. Murthy and M. Rangamani, “Strings and near-extremal black holes in the-
+     ories with large N = 4 superconformal symmetry,” JHEP 04 (2026), 142
+    doi:10.1007/JHEP04(2026)142 [arXiv:2505.14380 [hep-th]].
+
+[37] L. Eberhardt, M. Gaberdiel, S. Murthy and M. Rangamani, to appear.
+
+[38] S. Alexandrov, G. W. Moore, A. Neitzke and B. Pioline, “R3 Index for Four-
+    Dimensional N      =    2 Field Theories,” Phys. Rev. Lett. 114 (2015), 121601
+    doi:10.1103/PhysRevLett.114.121601 [arXiv:1406.2360 [hep-th]].
+
+[39] B.   Pioline,    “Wall-crossing   made      smooth,”    JHEP       04    (2015),   092
+    doi:10.1007/JHEP04(2015)092 [arXiv:1501.01643 [hep-th]].
+
+[40] S. Murthy and B. Pioline, “Mock modularity from black hole scattering states,” JHEP
+    12 (2018), 119 doi:10.1007/JHEP12(2018)119 [arXiv:1808.05606 [hep-th]].
+
+[41] A. Sen, “Walls of Marginal Stability and Dyon Spectrum in N=4 Supersymmetric
+    String Theories,” JHEP 05 (2007), 039 doi:10.1088/1126-6708/2007/05/039 [arXiv:hep-
+    th/0702141 [hep-th]].
+
+[42] A. Dabholkar, M. Guica, S. Murthy and S. Nampuri, “No entropy enigmas for N=4
+    dyons,” JHEP 06 (2010), 007 doi:10.1007/JHEP06(2010)007 [arXiv:0903.2481 [hep-th]].
+
+[43] A. Sen, “N=8 Dyon Partition Function and Walls of Marginal Stability,” JHEP 07 (2008),
+    118 doi:10.1088/1126-6708/2008/07/118 [arXiv:0803.1014 [hep-th]].
+
+[44] S. Alexandrov, A. Klemm and B. Pioline, “Large Order Enumerative Geometry, Black
+    Holes and Black Rings,” [arXiv:2605.19552 [hep-th]].
+
+[45] S. Ferrara and A. Marrani, “Generalized Mirror Symmetry and Quantum Black
+    Hole Entropy,” Phys. Lett. B 707 (2012), 173-177 doi:10.1016/j.physletb.2011.12.005
+    [arXiv:1109.0444 [hep-th]].
+
+
+
+
+                                            24
+
