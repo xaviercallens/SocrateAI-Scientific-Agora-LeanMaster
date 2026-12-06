@@ -28,7 +28,7 @@ Recorded 2026-12-06, before any evaluation of 𝔅(τ_S, g) (protocol §5.3–5.
 - The control P5 ("𝔅(τ_S, τ_S)·⟨(M²)²⟩ > 0") is run as written. Under D1 the corresponding positivity would be
   ⟨MM⟩𝔅(τ_S,τ_S) − ⟨M V[τ_S]⟩², which is ≥ 0 by Cauchy–Schwarz; neither version can fail except through a tooling bug.
 
-## D2 — Bookkeeping of s and c_y in 𝔅_P (notation only). Status: to be settled by S1.2.
+## D2 — Bookkeeping of s and c_y in 𝔅_P (notation only). Status: settled by S1.2 (stage 2): the (Δq, Δp) weighting below reproduces k_y exactly.
 
 - S1.6 writes 𝔅_P = Σ_m β_m[τ_S]β_m[g](sm/2)(ϵ/2)² and 𝔅 = 𝔅_Q + κ²𝔅_P with κ = c_y ℏ s and 𝔅_Q = Σ α α/(2sm). Taken
   literally the two halves differ by a factor s².
