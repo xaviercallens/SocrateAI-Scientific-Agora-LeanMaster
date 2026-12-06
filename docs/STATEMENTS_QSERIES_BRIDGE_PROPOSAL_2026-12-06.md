@@ -97,8 +97,26 @@ L'audit des axiomes doit rester à `{propext, Classical.choice, Quot.sound}`.
 - **Fichier :** `/mnt/disks/disk-socrateai-local-1/leanmaster/scratch/qseries_proposal_2026-12-06/QScratch.lean`, compilé par
   `lake env lean` depuis la racine du dépôt (Lean v4.34.0-rc2).
 - **Typage :** les trois énoncés de la forme A sont bien typés (`#check` : `Prop`), avec un code de sortie 0.
-- **Prouvabilité :** tentative en cours au moment de ce commit ; le résultat sera ajouté ici. Tant que ce paragraphe n'est pas
-  complété, la prouvabilité **n'est pas démontrée**.
+- **Prouvabilité : les trois énoncés de la forme A se prouvent.** Le fichier fait 129 lignes, sha256 `633dbf1b7fda5829…`. Les
+  lignes 1 à 25 (les énoncés) sont inchangées ; les preuves sont ajoutées à la suite. Il ne contient ni `sorry`, ni `axiom`, ni
+  `native_decide`, ni `decide +kernel`, ni `set_option`.
+  - **Code de sortie 0** avec `lake env lean -DmaxHeartbeats=1000000` (environ 8 s).
+  - `#print axioms` sur `p24ProductValues`, `p24ProductStable` et `p24NegativeControl` : `[propext, Classical.choice, Quot.sound]`.
+  - **Stratégie :**
+    - `(1 − X^r)⁻¹ = expand r (mk 1)`, puis `((1 − X^r)⁻¹)^24 = mk (k ↦ si r ∣ k alors choose (23 + k/r) 23 sinon 0)`, via
+      `invOneSubPow` et `coeff_expand` ;
+    - le produit tronqué vaut `mk (P M)`, où `P` est une convolution calculable sur ℕ, ce qui se montre par récurrence sur M ;
+    - les valeurs de `P 5` s'obtiennent par `decide` et sont confrontées à `p24_values` ;
+    - Q2 se démontre par `Nat.le_induction`, parce que les coefficients 1 à r − 1 du facteur r sont nuls.
+- **Producteur ≠ vérificateur :** un sous-agent a écrit les preuves ; je les ai recompilées moi-même, avec le même code de sortie 0
+  et la même sortie de `#print axioms`. Personne d'autre n'a relu les preuves.
+- **Remarques, à trancher au gel :**
+  - Q3 est un contrôle négatif faible : il découle de Q1 (le coefficient vaut 3200) et ne teste que 3200 ≠ 3201. Je propose
+    d'ajouter un contrôle qui teste l'exposant, par exemple « le coefficient de X³ dans ∏(1 − X^r)^{−23} n'est pas 3200 »
+    (la valeur attendue est p₂₃(3) = 2852 : calcul exact en Python, recoupé par la formule fermée C(k+2, 3) + k² + k, qui donne 2852 pour k = 23 et 3200 pour k = 24). Cet énoncé n'est pas encore écrit.
+  - Q2 est trivial pour n = 0 (le produit vide vaut 1). C'est sans gravité.
+  - Q1 relie le produit à `p24`, la définition par pli sur des listes ; ce théorème rend précisément `p24` digne de confiance
+    jusqu'à n = 5.
 - **Forme B :** non compilée, faute de toolchain v4.36. Ses énoncés sont recopiés à partir des noms lus dans les fichiers de la
   bibliothèque (`Defs.lean`, `JacobiTripleProduct/Basic.lean`, `Pentagonal.lean`, au commit ci-dessus).
 
