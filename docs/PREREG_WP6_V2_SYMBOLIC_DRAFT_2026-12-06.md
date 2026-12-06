@@ -1,6 +1,8 @@
 # WP6 v2 — Extraction symbolique du coefficient de N² de Chandrasekaran (annexe C.4), en fonction de J : pré-enregistrement (brouillon)
 
-**Statut : BROUILLON, NON GELÉ, AUCUNE EXÉCUTION.** Aucun calcul de c n'a été fait. Aucun tag n'existe ; le tag proposé
+**GELÉ le 2026-12-06 par Xavier (« ok PR18 »).** Toutes les valeurs marquées « proposition à valider par Xavier » sont adoptées telles quelles. Cela vaut pour les choix R0, R1, R2, R3 et R∞, pour la grille K = J/40 ∈ {8, 16, 32, 64}, pour les seuils (stabilisation à 10 %, K* ≤ 8, précision portée jusqu'à 120 chiffres) et pour le plafond de 16 heures CPU. L'option `python-flint` n'a pas été approuvée explicitement : l'exécution se fait avec `mpmath` et SymPy seuls. Le gel porte sur le commit tagué `prereg-wp6-v2`. Toute modification ultérieure demande un nouveau pré-enregistrement. Le nom du fichier garde « DRAFT » pour la traçabilité.
+
+*Statut initial :* **Statut : BROUILLON, NON GELÉ, AUCUNE EXÉCUTION.** Aucun calcul de c n'a été fait. Aucun tag n'existe ; le tag proposé
 (§6) n'est créé qu'après approbation de Xavier, sur le commit qui portera la version gelée. Toute valeur marquée
 « proposition à valider par Xavier » est un choix de l'agent.
 
