@@ -1,0 +1,568 @@
+# WP6 v3 — Extraction symbolique du coefficient de N² de la contraction (C.27), avec les termes croisés ⟨MV⟩ (correction D1) et une règle de queue réalisable (D7) : pré-enregistrement (brouillon)
+
+**Statut : BROUILLON, NON GELÉ.** Aucune évaluation des termes nouveaux de v3 (𝔪, 𝔠_Q, 𝔠_P, 𝔇, 𝒮 corrigé) n'a été faite,
+par personne, sur l'instance figée (§7). Aucun tag n'existe. Le tag proposé `prereg-wp6-v3` (§6) n'est posé que par Xavier,
+sur le commit qui portera la version gelée. Toute valeur marquée « proposition à valider par Xavier » est un choix de
+l'agent rédacteur.
+
+- **Décision d'origine (Xavier, 2026-12-06)** : laisser finir la grille v2, puis rédiger v3 en intégrant les écarts D1 et D7
+  du run v2. Xavier gèle lui-même.
+- **Ce document ne modifie pas v2.** Le protocole `prereg-wp6-v2` (commit `ce25793`, fichier
+  `docs/PREREG_WP6_V2_SYMBOLIC_DRAFT_2026-12-06.md`, sha256 `c12c9901…54051b`) reste celui du run v2. Le run v2 rapporte le
+  signe de 𝔅(τ_S, g), sans étiquette SUCCÈS/ÉCHEC (D1). v3 est un protocole distinct qui réutilise une partie des sorties v2
+  (§3.6).
+- Écarts repris du run v2 (branche `wp6/run-v2-2026-12-06`, `experiments/wp6_v2/DEVIATIONS.md`) :
+  - **D1**, confirmé par une vérification indépendante (`experiments/wp6_v2/d1_independent_check/`). L'étape v2 « b dans la
+    seule seconde polarisation ⇒ M¹ = 0 » est fausse : M¹ = ∫bQ¹ dr est un opérateur non nul.
+  - **D7** : la règle de queue v2, queue < 10⁻³⁰ |𝔅|, est hors d'atteinte dans le plafond CPU, parce que α_m[g] contient un
+    terme en Q(0) indépendant de m.
+- Sources : `papers/foundations/2611_34924v3.txt` (« l. » = lignes v3), PDF v3 sha256 `653b…466371`. Lignes clés :
+  - largeurs : l. 2045–2067, en particulier l. 2064–2066 ;
+  - (4.19c) : l. 2075 ;
+  - annexe C.4 : l. 5849–5985, dont la source quadratique (l. 5941–5948), (C.27) (l. 5954–5967), P4 (l. 5977) et
+    l'argument de signe (l. 5978–5985).
+- Tiers : A noyau Lean, L littérature épinglée, C raisonnement d'agent, X calcul avec encadrements par intervalles.
+
+## 1. Ce qui est extrait, et ce qui ne l'est pas
+
+**Quantité extraite : c^{(C.27)}(J)**, comme en v2. C'est le coefficient de N² dans la seule contraction de type (C.27) de
+a₂,N,L : (partie (C.27) de a₂,N,L) = −c^{(C.27)}(J) N² + O(N). Il est extrait pour les choix figés du §2, en fonction de J.
+Ce n'est pas c_{b,τ,L} sans la prémisse P4 (l. 5977), qui n'est toujours pas testée.
+
+### 1.1 Cible corrigée (Tier C, dérivation de l'agent ; à re-dériver indépendamment en S3.0)
+
+**Source quadratique** (l. 5944), avec M^α = ∫₀^D b Q^α dr et V^α[τ] = ∫ τ(r) ∂_r z^{α(1)}(1 − r) dr :
+A = (8πG_N)⁻¹ ∫_S (M¹V² − M²V¹) dA_S.
+
+**Somme à une boucle.** Les largeurs sont égales dans les deux polarisations pour n > 0 (l. 2064–2066), les polarisations
+sont indépendantes, et ⟨A⟩ = 0. On a alors (Tier C, confirmé par `d1_independent_check/m1check.py` dans un modèle de Fock
+tronqué) :
+
+  𝒮[τ] := ⟨(M¹V² − M²V¹)²⟩ = 2(⟨MM⟩⟨VV⟩ − |⟨MV⟩|²),
+
+où ⟨MV⟩ est la fonction à deux points *ordonnée*. Le facteur angulaire et (8πG_N)⁻² sont communs à tous les termes (§1.3).
+
+**Variation (C.27).** La contraction (C.27) remplace τ_S par τ_S + (k_y Σn/s) g, avec g = F_ϵ τ_S′ (l. 5965–5967). Elle agit
+dans V¹ et V², pas dans M. La variation de la somme à une boucle le long de δτ = g est donc :
+
+  δ𝒮 = 2[⟨MM⟩(⟨V δV⟩ + ⟨δV V⟩) − ⟨MV⟩⟨δV M⟩ − ⟨M δV⟩⟨VM⟩].
+
+**Mise en coordonnées (conventions v2 inchangées).**
+- Base radiale orthonormée retenue par S1.2 (v2) : φ̂₀ = √(1/D), φ̂_n = √(2/D) cos(ω_n r) pour n ≥ 1.
+- Largeurs : (Δq_n)² = 1/(2sn), (Δp_n)² = ℏ²sn/2. κ = c_y ℏ s.
+- Coefficients orthonormés (chapeau) :
+  - V[τ] = Σ_m [α̂_m[τ] q_m + (ϵc_y/2) β̂_m[τ] p_m], avec la convention de signe de `wp6_model.py` : le coefficient de p_m
+    est (ϵc_y/2)β_m ;
+  - M = Σ_n b̂_n q_n, sans aucun coefficient d'impulsion (M = ∫bQ).
+- Les α_m, β_m de v2 sont en base cos non normalisée. Le facteur 2/D est appliqué à l'assemblage
+  (`s1_6_driver.assemble`) : α̂α̂ = (2/D)αα, β̂β̂ = (2/D)ββ. Les b̂_n du stage 5 v2 sont déjà orthonormés.
+
+Quantités (toutes réelles ; le facteur s est sorti comme en D2) :
+
+| symbole | définition | sens | statut |
+|---|---|---|---|
+| 𝔅(a, b; κ) | 𝔅_Q + κ²𝔅_P, avec 𝔅_Q = Σ_m α̂_m[a]α̂_m[b]/(2m) et 𝔅_P = (ϵ/2)² Σ_m β̂_m[a]β̂_m[b] m/2 | s · ½⟨{V[a], V[b]}⟩ | **calculé en v2** pour (a, b) = (τ_S, g) et (τ_S, τ_S), **identique** à la quantité stockée par v2 |
+| 𝔪 | Σ_{n≥2} b̂_n²/(2n) | s⟨MM⟩ | **nouveau** (b̂₀ = b̂₁ = 0 exactement, v2 stage 5) |
+| 𝔠_Q[τ] | Σ_{n≥1} b̂_n α̂_n[τ]/(2n) | s · Re⟨M V[τ]⟩ | **nouveau** |
+| 𝔠_P[τ] | (ϵ/4) Σ_{n≥1} b̂_n β̂_n[τ] | s · Im⟨M V[τ]⟩ = κ 𝔠_P[τ] (partie commutateur, ½⟨[M, V]⟩) | **nouveau** |
+
+Avec ces notations (Tier C ; facteurs vérifiés par le producteur dans un modèle de Fock à coefficients aléatoires, §7 ; cela
+ne remplace pas S3.0) :
+
+  s²𝒮[τ_S]/2 = 𝔪 𝔅(τ_S, τ_S; κ) − 𝔠_Q[τ_S]² − κ² 𝔠_P[τ_S]²,
+
+  s²δ𝒮/4 = **𝔇(κ) := 𝔪 𝔅(τ_S, g; κ) − 𝔠_Q[τ_S] 𝔠_Q[g] − κ² 𝔠_P[τ_S] 𝔠_P[g].**
+
+Comme 𝔅, 𝔇 est affine en κ². Son signe sur [κ₀/4, 4κ₀] se décide donc aux deux bornes.
+
+### 1.2 Critère de signe (fixé avant tout calcul)
+
+La partie (C.27) de a₂,N,L vaut Π · (Σ_{n≤N} n) · δ𝒮, où Π > 0 est un produit de facteurs positifs indépendants de J et de κ
+(Tier C) :
+- k_y, dont la positivité a été vérifiée en S1.2 (v2) ;
+- le facteur angulaire, commun à tous les termes (§1.3) ;
+- (8πG_N)⁻² ;
+- le facteur 2 de la variation transportée (§1.4) ;
+- l'inverse de la normalisation Σ_j |b_j|²(Δp_j)² de R_{N,L} (l. 2061–2062) ;
+- les puissances de s.
+
+Avec Σ_{n≤N} n = N²/2 + O(N), il vient :
+
+  **c^{(C.27)}(J) = −(2Π/s²) · 𝔇(κ), donc signe c^{(C.27)}(J) = −signe 𝔇(κ).**
+
+- **« c^{(C.27)}(J) > 0 » (le signe de (4.19c)) ⟺ 𝔇(κ) certifié < 0.** « Certifié » est défini en R7 (§3.4).
+- c^{(C.27)}/J ∝ −𝔇/J avec une constante positive indépendante de J. Le critère de stabilisation porte donc sur 𝔇/J.
+- Le contrôle de positivité (ex-P5) devient : s²𝒮/2 certifié > 0 (§3.5, C2).
+- Si signe 𝔇 ≠ signe(𝔪𝔅(τ_S, g)) en un point, c'est rapporté (« inversion par le terme croisé »). **Le verdict suit 𝔇.**
+
+### 1.3 Réutilisé de v2, et nouveau
+
+| élément | origine | statut en v3 |
+|---|---|---|
+| application linéaire S1.1, forme réduite de V (S1.3), α₀[τ_S] = β₀[τ_S] = 0 | v2, stages 1 et 3 (contrôles passés) | réutilisé, Tier C vérifié par SymPy |
+| normalisation et k_y > 0 (S1.2) | v2, stage 2 | réutilisé |
+| dérivation de P3 et coefficients α[g], β[g] avec reste de Taylor < 10⁻⁴⁰ (S1.4) | v2, stage 4 | réutilisé |
+| 𝔅(τ_S, g; κ) et 𝔅(τ_S, τ_S; κ), c'est-à-dire la partie ⟨VδV⟩ + ⟨δV V⟩ = (2/s)𝔅(τ_S, g) | v2, stage 6 (encadrements stockés) | réutilisé comme **entrée**, sous les conditions du §3.6 |
+| b̂_n, n ≤ 3, exacts | v2, stage 5 | réutilisé ; généralisé à tout n (nouveau code) |
+| 𝔪 = s⟨MM⟩, avec M = ∫bQ | — | **nouveau** |
+| 𝔠_Q[τ_S], 𝔠_Q[g] : partie symétrique de ⟨MV⟩, ⟨MδV⟩ | — | **nouveau** |
+| 𝔠_P[τ_S], 𝔠_P[g] : partie commutateur, qui vient des coefficients d'impulsion de V (l. 5948) | — | **nouveau** |
+| facteur angulaire : identique pour ⟨MM⟩⟨VV⟩ et |⟨MV⟩|² | Tier C : chaque fonction à deux points, commutateur compris, porte le même noyau K_L(y, y′) = Σ_{ℓm} Y_{ℓm}(y)Y_{ℓm}(y′) | contrôlé (C8) |
+
+### 1.4 Points ouverts de D1, traités comme choix pré-déclarés
+
+1. **⟨MV⟩ s'annule-t-il ? Calculé, pas supposé.**
+   - 𝔠_Q[τ_S] et 𝔠_Q[g] apparient b, à support dans (D/2, 3D/4), avec V. Le noyau est
+     G(r, r′) = Σ_{n≥1} φ̂_n(r)φ̂_n(r′)/(2n) = −(1/2D)[ln|2 sin(π(r − r′)/2D)| + ln|2 sin(π(r + r′)/2D)|]. Il est non local,
+     donc aucune raison de support ne les annule (Tier C). Ils sont calculés.
+   - **Prédiction structurelle (Tier C, non évaluée) : 𝔠_P[τ_S] = 0 et 𝔠_P[g] = 0 exactement.**
+     - La partie impulsion de V[τ_S] est locale : densité ∝ ((1 − r)u)′ sur (δ/4, δ/2).
+     - La partie impulsion de V[g] est une densité locale sur supp g, plus une constante ∫g/(1 − r)² sur (δ/2, a). La
+       constante ne rencontre que le mode n = 0, et b̂₀ = ∫b φ̂₀ = 0.
+     - 𝔠_P porte Σ_n b̂_n β̂_n sans poids 1/n. Par Parseval, c'est donc ∫ b × (densité) = 0, les supports étant disjoints,
+       images miroir comprises.
+     - Si la prédiction tient, la partie commutateur de ⟨MV⟩ et de ⟨MδV⟩ est nulle, et le terme croisé ne dépend pas de κ.
+   - Les quatre sommes sont **calculées** quoi qu'il en soit, et 𝔇 est assemblé avec leurs encadrements, jamais avec un zéro
+     posé à la main. Un encadrement de 𝔠_P qui exclut 0 est rapporté (C5) et compte comme échec de contrôle (motif (e)),
+     sauf si S3.0 explique pourquoi la prédiction est fausse.
+2. **Largeurs du mode n = 0.**
+   - Le texte fixe l'égalité des largeurs pour n > 0 seulement. Pour n = 0, il tient s(Δq₀)² fixe, avec la même fonction
+     d'onde de coin (l. 2065–2067).
+   - **Choix pré-déclaré : s(Δq₀)² = 1/2 dans chaque polarisation, comme en v2. Le secteur n = 0 est supposé factorisé du
+     secteur n > 0** (lecture Tier C de l. 2065–2067).
+   - **Prédiction exacte (Tier C)** : tout terme n = 0 de 𝒮 et de 𝔇 porte un facteur nul.
+     - Ceux de ⟨MM⟩, ⟨MV⟩ et ⟨MδV⟩ portent b̂₀ = 0.
+     - Ceux de ⟨VV⟩ et ⟨VδV⟩ portent α₀[τ_S] = 0 ou β₀[τ_S] = 0, vérifiés exactement en v2 (stage 3).
+     - 𝒮 et 𝔇 ne dépendent donc pas des largeurs n = 0, même si elles diffèrent d'une polarisation à l'autre.
+   - Contrôle de sensibilité (C6) : s(Δq₀)² ∈ {1/8, 1/2, 2}, avec des largeurs n = 0 différentes dans les deux polarisations.
+     Les encadrements doivent être identiques bit à bit.
+3. **Facteur 2/v² et « zero near the other end ».**
+   - *Constante 2* : dans (C.24c), le poids v² de l'intégrale annule exactement le 1/v² de 2(−M², M¹)/v². Il reste la
+     constante positive 2, qui donne (8πG_N)⁻¹ = 2/(16πG_N) (Tier C).
+   - Le signe global de A est sans effet : A et δA y entrent au même ordre, et 𝔇 est bilinéaire en (A, δA) avec le même
+     signe.
+   - Ces deux facteurs n'affectent donc pas le signe (ils sont dans Π).
+   - *Profil en v* : ce n'est **pas** un facteur global. Si la variation transportée valait f(v)(−M², M¹) avec v²f(v)/2 non
+     constant sur le support de τ_S (v ∈ (1 − δ/2, 1 − δ/4)), τ_S serait remplacé par τ_S·v²f/2. Cela détruit en général la
+     forme (1 − r)²u′ et P6.
+   - Le profil 2/v² « near S » et le zéro « near the other end » restent donc la **prémisse P1 (Tier L)**. Le diagnostic
+     D1 v2 et la vérification indépendante ont confirmé le motif d'indices (−M², M¹) au premier ordre (symboles de
+     Christoffel), pas le profil radial. Une re-dérivation par transport (ex-S1.5) est une **décision de Xavier** (§9, n° 5).
+
+### 1.5 Table des prémisses (mise à jour)
+
+| # | étape de l'article | lignes | statut en v3 |
+|---|---|---|---|
+| P1 | 2(−M², M¹)/v² près de S, zéro près de l'autre bout | 5941–5944 | indices : confirmés (D1, Tier C). Profil et zéro lointain : **Tier L**, sauf si Xavier adopte S3.9 |
+| P1′ | source = M¹V² − M²V¹ avec **M¹ ≠ 0** | 5942–5944 | **corrigé** (D1) ; formule 𝒮 re-dérivée indépendamment en S3.0 |
+| P2 | (C.27), k_y > 0 | 5954–5964 | re-dérivé en v2 (S1.2), réutilisé |
+| P3 | τ_S ↦ τ_S + k_y F_ϵ τ_S′ Σn/s | 5965–5967 | re-dérivé en v2 (S1.4, Tier C) ; **re-dérivé à nouveau à l'aveugle en S3.0** (comble la lacune de contrôle n° 7 de PROGRESS v2 : aucun contrôle ne testait le signe de g) |
+| P3′ | « Pairing with the quadratic source therefore yields the variation of the one loop sum » (l'ordre de Weyl commute avec la contraction) | 5966–5967, 5896 | **Tier L, non testé** |
+| P4 | « Only (C.27) contributes to the quadratic power » | 5977 | Tier L, non testé |
+| P5′ | a₁,L > 0 | 2073 | contrôle : s²𝒮/2 certifié > 0 (C2) |
+| P6 | coefficient de Q(0) nul pour τ_S | 5946–5947 | vérifié exactement en v2 (stage 3) |
+| P8 | ordre de Weyl de toute la source | 1985, 5896 | Tier L |
+| P9 | application linéaire (Q, P) ↦ z | 5087–5108 | vérifiée en v2 (stage 1) |
+| P10 | insertion linéaire nulle | 2068 | Tier L |
+| P11 | argument de signe l. 5978–5985 | 5978–5985 | **c'est ce qui est testé**, avec le terme croisé que l'article ne mentionne pas |
+| P12 | factorisation du secteur n = 0 / coin | 2065–2067 | Tier C (lecture), §1.4.2 |
+
+## 2. Choix figés
+
+**Tous les choix de v2 §2 sont repris à l'identique** : ϵ, δ, ψ, u, J, ζ, b (seconde polarisation), second terme de τ,
+s(Δq₀)² = 1/2, base orthonormée, harmoniques, L, coin rigide, unités, κ₀ = 16π²/ϵ² et balayage κ ∈ [κ₀/4, 4κ₀], jeux
+R0–R4 et R∞. **La grille est reprise sans changement** :
+- K ∈ {1/4, 1/2, 1, 2, 4, 8, 16, 32, 64}, J = 40K en R0 ;
+- G_haut = {8, 16, 32, 64} ;
+- R1 (ϵ = 1/8) et R2 (δ = D/8, ψ asymétrique, J = 64K) sur G_haut ;
+- R3 = balayage κ en chaque point ;
+- R4 : L = 2, structurel ;
+- R∞ : bosse C^∞, K ∈ {8, 16, 32}, non certifié.
+
+Raison de ne rien changer : D1 et D7 ne touchent ni l'instance ni la grille. Changer la grille après avoir vu les signes de
+𝔅 sur K ≤ 8 (§7) ajouterait un degré de liberté a posteriori.
+
+Ajouts propres à v3 (proposition à valider par Xavier) :
+
+| entrée | choix | raison |
+|---|---|---|
+| b de la 1ʳᵉ polarisation | 0 (inchangé) ; **M¹ = ∫bQ¹ est quand même non nul** (D1) | lecture correcte de l. 5942–5944 |
+| largeurs n = 0 | s(Δq₀)² = 1/2 dans chaque polarisation ; sensibilité C6 | §1.4.2 |
+| précision | 60 chiffres de base, 200 pour \|m − J\| ≤ 8 et m ≤ 8 (D5), montée unique à 120 si un encadrement contient 0 | comme le run v2 |
+| règle de queue | **R7** (§3.4), qui remplace S1.6 « < 10⁻³⁰ \|𝔅\| » | D7 |
+
+## 3. Procédure
+
+Outils : SymPy 1.14.0 (exact), `mpmath.iv` (intervalles), Python 3.10 de `~/venv`. **Pas de `python-flint`.** CPU
+seulement, un cœur, `nice -n 19`. Code dans `experiments/wp6_v3/`. Il importe le code v2 sans le modifier (§3.6).
+
+### 3.0 S3.0 — Re-dérivation indépendante de la formule (producteur ≠ vérificateur), AVANT toute évaluation
+
+- **Vérificateur** : un agent distinct du rédacteur de ce document et de l'agent D1.
+  - Accès : le texte de l'article (l. 2040–2075, 5080–5110, 5841–5985) et une fiche de conventions (base orthonormée, largeurs
+    (Δq_n)² = 1/(2sn) et (Δp_n)² = ℏ²sn/2, κ = c_yℏs, énoncé de S1.1).
+  - **Interdits** : `experiments/`, `docs/PREREG_WP6*`, `docs/WP6_*`, `docs/wp6_v3_sizing/`.
+- **Livrables :**
+  - (a) ⟨AA⟩ en fonctions à deux points ordonnées ;
+  - (b) le coefficient de N² de la partie (C.27) de a₂,N,L, en fonction des sommes 𝔪, 𝔅_Q, 𝔅_P, 𝔠_Q, 𝔠_P (que la fiche
+    définit seulement comme sommes de coefficients) ou de ses propres sommes, **avec la correspondance de signe** ;
+  - (c) le coefficient de la partie commutateur ;
+  - (d) **une re-dérivation de P3**, signe de F_ϵ et de d⁽²⁾ compris ;
+  - (e) la liste des termes qui s'annulent identiquement, s'il y en a, avec leur raison ;
+  - (f) un contrôle numérique dans un modèle de Fock tronqué à au moins 2 modes.
+- **Concordance** :
+  - même expression que §1.1–1.2, à un facteur > 0 près, indépendant de J, de κ et de l'instance ;
+  - même correspondance de signe ;
+  - même signe de g.
+- **Discordance : arrêt.** Aucune évaluation des termes nouveaux. Verdict DÉSACCORD DE FORMULE (§4), rapport à Xavier. Un
+  changement de formule demande `prereg-wp6-v4`.
+- S3.0 n'évalue aucune quantité de l'instance. Il peut donc être fait **avant le gel** (recommandé, décision n° 1).
+
+### 3.1 Étapes de calcul
+
+- **S3.1 — b̂_n pour tout n.**
+  - Forme close exacte de b̂_n = ∫ b φ̂_n, n symbolique, pour le ζ de R0 (et pour R1, dont D change).
+  - b s'annule à l'ordre 3 aux deux bords de supp ζ (mesuré, §7). D'où |b̂_n| ≤ C_b/n⁴, avec C_b lu sur la forme close.
+  - Contrôle : la forme close redonne les b̂₀…b̂₃ exacts du stage 5 v2.
+- **S3.2 — 𝔪** = Σ_{n≥2} b̂_n²/(2n), en somme de modes : queue ≤ C_b²/(2·7·T⁷). Une valeur par jeu ; 𝔪 ne dépend pas de J.
+  - Pas de forme en espace des positions : le noyau G est log-singulier sur la diagonale.
+- **S3.3 — 𝔠_Q[τ_S], 𝔠_P[τ_S], 𝔠_Q[g], 𝔠_P[g]** en chaque point de grille.
+  - Sommes de modes sur n ≤ M, avec les coefficients α̂, β̂ de v2 (mêmes évaluateurs, mêmes 200 chiffres près de la résonance
+    et pour n ≤ 8).
+  - Queues rigoureuses selon R7.
+- **S3.4 — 𝔅(τ_S, g; κ) et 𝔅(τ_S, τ_S; κ).**
+  - Repris des encadrements v2 quand ils existent et satisfont R7.4 (§3.6).
+  - Sinon, calculés avec la machinerie v2 et la règle R7.
+- **S3.5 — Assemblage.**
+  - Encadrements de 𝔇(κ) et de s²𝒮/2 à κ ∈ {κ₀/4, κ₀, 4κ₀}, par arithmétique d'intervalles.
+  - Signe sur [κ₀/4, 4κ₀], décidé par les bornes (affinité en κ²).
+- **S3.6 — Sorties secondaires**, descriptives, **sans verdict** :
+  - la décomposition (𝔪𝔅, 𝔠_Q𝔠_Q, κ²𝔠_P𝔠_P) ;
+  - le rapport ρ(K, κ) = (𝔠_Q[τ_S]𝔠_Q[g] + κ²𝔠_P[τ_S]𝔠_P[g]) / (𝔪𝔅(τ_S, g; κ)) ;
+  - |⟨MV⟩| en unités de √(⟨MM⟩⟨VV⟩).
+  - Attente Tier C, non vérifiée, qui ne compte pas : le terme croisé est O(λ⁻²) contre O(λ) pour 𝔪𝔅, donc |ρ| décroît avec
+    J. La raison : la partie non oscillante de u est ψ/λ, et G est lisse sur les supports.
+- **S3.7 — R∞.**
+  - Mêmes quantités par quadrature mpmath non certifiée (Tier X à erreur estimée), y compris b̂_n pour la bosse ζ.
+  - L'erreur estimée doit être < |valeur| pour que le signe compte.
+- **S3.8 — R4.** Structurel : facteur 81 = (L + 1)⁴ commun aux deux familles de termes (C8).
+- **S3.9 (optionnelle, sur décision de Xavier).** Transport (C.24a) au premier ordre sur la solution sans cisaillement.
+  - Exigence : variation transportée = 2(−M², M¹)/v² sur le support de τ_S, et 0 sur celui du second terme de τ.
+  - Sinon, P1 reste Tier L. Une contradiction donne DÉSACCORD STRUCTUREL (§4).
+
+### 3.2 Pourquoi R7 remplace la règle de queue de v2 (D7)
+
+- La règle v2 (S1.6) demandait une queue < 10⁻³⁰ |𝔅|. Elle supposait que tout coefficient décroît comme C_k/|m − J|^k.
+- α_m[g] contient le terme (ϵ/2) φ_m(0) ∫ g/(1 − r)² dr, qui ne dépend pas de m (la pièce Q(0) de S1.1, non nulle pour g).
+  La borne de queue en valeurs absolues de 𝔅_Q(τ_S, g) ne décroît alors qu'en T⁻⁷ environ.
+- Mesuré en v2 : au bout de 45 CPU-min par point (M ≈ 8·10⁴), rapport queue/|𝔅| de 6·10⁻²⁸ à 10⁻³¹ selon K et κ. La règle
+  n'est pas atteinte, alors que **chaque encadrement exclut 0 avec une marge de 27 ordres de grandeur**.
+- Un seuil absolu de 10⁻³⁰ n'a pas de lien avec ce qu'on décide, à savoir le signe et la stabilisation de 𝔇/J à 10 %. R7 lie
+  la précision demandée à la décision.
+
+### 3.3 Traitement de la famille non décroissante (Q(0)) et des sommes pondérées par b
+
+- **Méthode principale : sommes de modes avec bornes de queue rigoureuses en valeurs absolues** (machinerie v2,
+  `wp6lib.tail_sum_bound`, exposants lus sur les formes closes comme en D4).
+  - La famille c₀φ_m(0) est bornée par son module exact.
+  - Avec R7, c'est réalisable. Historique v2 : rapport queue/|𝔅| ≈ 2·10⁻¹³ dès M ≈ 2000, ≈ 70 CPU-s.
+- **Méthode en espace des positions** (outil de contrôle obligatoire, et accélérateur facultatif) :
+  - Famille c₀ : Σ_m α̂_m[τ_S] φ̂_m(0)/(2m) = V_Q[τ_S](K₀), avec K₀(r) = G(r, 0) = −(1/D) ln|2 sin(πr/2D)|.
+  - 𝔠_Q[τ_S] = ⟨b, G ρ_{τ_S}⟩ et 𝔠_Q[g] = ⟨b, G ρ̃_g⟩. Dans 𝔠_Q[g], la partie constante de la densité de V[g] sur
+    (δ/2, a) ne rencontre que n = 0 et disparaît. ρ̃_g est donc à support dans [0, δ/2], plus le terme ponctuel Q(0). Ce
+    point est Tier C et vérifié par C7.
+  - Sur les supports séparés, G est analytique. ln|2 sin x| est développé autour du centre du support, avec une borne de reste
+    géométrique de type Cauchy ≤ 10⁻⁴⁰. Rapports demi-largeur / distance à la singularité mesurés (§7) : 1/3 pour supp τ_S
+    (R0), 0,2 pour supp b. Les intégrales restantes sont des polynômes × {1, cos λr, sin λr} en forme close, comme en S1.4.
+- **Repli** : sommation d'Abel (sommation par parties sur les familles oscillantes en m, borne explicite
+  |Σ_{m>M} f(m) e^{imθ}| ≤ f(M + 1)/|sin(θ/2)| pour f positive décroissante), si le reste de Taylor ne peut être certifié.
+  Son usage est rapporté.
+
+### 3.4 Règle R7 (remplace S1.6 pour v3 ; numérique, fixée avant données)
+
+- **R7.1 — Encadrement.** Chaque quantité X est encadrée par X ∈ [x̂ − E_X, x̂ + E_X]. Cela concerne 𝔪, 𝔠_Q[τ_S], 𝔠_Q[g],
+  𝔠_P[τ_S], 𝔠_P[g], et 𝔅_Q, 𝔅_P pour (τ_S, g) et (τ_S, τ_S). E_X est la somme de :
+  - le rayon d'intervalle de la somme partielle ;
+  - la borne de queue rigoureuse ;
+  - les restes de Taylor (S1.4, et §3.3 si la méthode en positions est utilisée).
+- **R7.2 — Propagation.** 𝔇(κ) et s²𝒮/2 sont encadrés par arithmétique d'intervalles à partir des X. On note E_𝔇 le rayon,
+  𝔇̂ le centre, et μ = E_𝔇/|𝔇̂| la marge relative.
+- **R7.3 — Signe certifié** en un point (jeu, K) : l'encadrement de 𝔇 exclut 0 à κ = κ₀/4 **et** à κ = 4κ₀ (μ < 1 aux deux
+  bornes), avec le même signe. μ est rapporté à κ₀/4, κ₀ et 4κ₀.
+- **R7.4 — Précision quantitative**, exigée aux points de G_haut pour le test de stabilisation et pour ρ : μ ≤ 10⁻⁶ à κ₀ et
+  aux deux bornes.
+  - Raison : la stabilisation teste des variations relatives de 10 %. 10⁻⁶ laisse 5 ordres de grandeur de marge.
+- **R7.5 — Calendrier.**
+  - M = J + T, avec T₀ = 2000, puis multiplication par 1,6 jusqu'à ce que R7.3 (et R7.4 sur G_haut) soit satisfaite.
+  - Allocation : 45 CPU-min par point, inchangée.
+  - Si l'encadrement contient encore 0 : une montée unique à 120 chiffres.
+  - La méthode en positions peut remplacer la somme de modes pour la famille c₀ et pour 𝔠_Q si R7.4 n'est pas atteinte dans
+    l'allocation. L'usage est rapporté.
+- **R7.6 — Statut de l'ancienne règle.** La règle v2 « < 10⁻³⁰ |𝔅| » est **retirée pour v3**. Ses résultats (« non atteinte,
+  rapport X ») restent rapportés dans le run v2. Ils ne sont pas réinterprétés.
+
+### 3.5 Contrôles (au moins un positif et un négatif ; tout échec ⇒ INDÉTERMINÉ (e), outillage)
+
+- **C1 — Positif, ⟨MV⟩ forcé à 0, régression v2.**
+  - Le pipeline v3 est exécuté avec 𝔠_Q ≡ 𝔠_P ≡ 0 imposés dans l'assemblage. Il doit rendre exactement 𝔇 = 𝔪 · 𝔅(τ_S, g; κ),
+    c'est-à-dire δ𝒮 = 2⟨MM⟩ · (⟨VδV⟩ + ⟨δV V⟩) = (4/s²) 𝔪 𝔅. Autrement dit : la quantité v2, multipliée par 2⟨MM⟩, puis par
+    2 pour ⟨VδV⟩ + ⟨δV V⟩ = (2/s)𝔅.
+  - L'encadrement de 𝔅 recalculé par v3 (calendrier R7) doit **intersecter** l'encadrement stocké par v2, à K = 1/4 et à
+    K = 8, pour (τ_S, g) et (τ_S, τ_S).
+- **C2 — Positif, Robertson–Schrödinger.** s²𝒮/2 = 𝔪𝔅(τ_S, τ_S; κ) − 𝔠_Q[τ_S]² − κ²𝔠_P[τ_S]² doit être certifié > 0 en
+  chaque point, aux deux bornes de κ. Remplace P5.
+  - **Presque tautologique** : c'est Cauchy–Schwarz sur l'état. Ne détecte qu'une erreur d'outillage.
+- **C3 — Positif, signe connu.** On fournit à l'assemblage les coefficients de τ_S à la place de ceux de g. La variation le
+  long de δτ = τ_S (dilatation) vaut 2𝒮. On attend donc 𝔇 = s²𝒮/2, avec le même encadrement que C2, donc > 0.
+  - Teste le chemin d'assemblage, pas la génération des coefficients de g.
+- **C4 — Négatif, linéarité.** g → −g doit donner exactement −𝔇 (négation d'intervalle) ; g ≡ 0 doit donner exactement 0
+  (contrôle v2 reconduit).
+  - Vrai par linéarité ; ne détecte qu'une erreur de comptabilité des signes.
+- **C5 — Commutateur et structure des modes.**
+  - (i) Exact : les coefficients d'impulsion de M sont identiquement nuls.
+  - (ii) Le modèle de Fock à coefficients aléatoires du §7 est ré-exécuté comme contrôle d'outil : s·Im⟨MV⟩ = κ𝔠_P,
+    s²δ𝒮/4 = 𝔇, à 10⁻⁸ près.
+  - (iii) Prédictions 𝔠_P[τ_S] = 0 et 𝔠_P[g] = 0 (§1.4.1) : les encadrements calculés doivent contenir 0.
+    - Contrôle exact associé : ∫b dr = 0, et les densités d'impulsion de V[τ_S] et V[g] hors de la constante sont à support
+      dans [0, δ/2] ∪ [2D − δ/2, 2D], disjoint de supp b.
+- **C6 — Insensibilité au mode n = 0.** s(Δq₀)² ∈ {1/8, 1/2, 2}, et largeurs n = 0 inégales entre polarisations : les
+  encadrements de 𝔇 et de 𝒮 doivent être identiques bit à bit. Fait à K = 1/4 et K = 8.
+- **C7 — Noyau (D7).**
+  - Identité plantée Σ_{m≥1} cos(mθ)/m = −ln|2 sin(θ/2)| à θ ∈ {1, 2/3}, par la machinerie Taylor + reste, comparée à une
+    somme de modes avec queue.
+  - À K = 1/4 et K = 8 : famille c₀, 𝔠_Q[τ_S] et 𝔠_Q[g], chacun par les deux méthodes. Les encadrements doivent
+    s'intersecter.
+- **C8 — Angulaire.** Sommes harmoniques explicites, L = 0 et L = 2. Le rapport doit valoir 81 à la fois pour ⟨MM⟩⟨VV⟩ et
+  pour |⟨MV⟩|² (commutateur compris).
+- **C9 — Reconduit de v2.** b̂₀ = b̂₁ = 0 exactement, b̂₂ ≠ 0 certifié, d'où 𝔪 > 0 certifié.
+
+### 3.6 Réutilisation des sorties v2 (entrées de v3)
+
+- **Code** (importé, non modifié) : `wp6lib.py`, `wp6_model.py`, `s1_6_driver.py`, et le calcul de b̂_n de
+  `stage5_controls.py`.
+  - Justification : il a passé les contrôles pré-enregistrés v2 des stages 1 à 5.
+    - Application linéaire : résidus 0.
+    - Sommes plantées : encadrements corrects.
+    - k_y reproduit exactement.
+    - Forme réduite = forme directe.
+    - Reste de Taylor < 10⁻⁴⁰.
+    - g ≡ 0 → 0.
+  - Le code nouveau (S3.1–S3.5, méthode en positions) est séparé et testé par C1–C9.
+- **Données** : les encadrements v2 de 𝔅_Q et 𝔅_P, pour (τ_S, g) et (τ_S, τ_S), aux points R0, R1 et R2 terminés.
+  - Justification :
+    - même définition, vérifiée par la lecture de `s1_6_driver.assemble` (§1.1) ;
+    - encadrements rigoureux, queue comprise, calculés sous un protocole gelé dont v3 ne change ni l'instance ni la grille ;
+    - leur marge (≤ 6·10⁻²⁸) satisfait R7.4 avec 21 ordres de grandeur d'avance.
+  - Conditions :
+    - C1 passe ;
+    - le commit et le sha256 de chaque `results/R*_grid.json` utilisé sont enregistrés ;
+    - un point v2 que D6 ou un incident a touché n'est pas réutilisé.
+  - Les points absents de v2 (plafond, ou R∞ jamais exécuté) sont calculés en v3.
+- **Option** (décision n° 2) : tout recalculer sous R7, sans réutiliser les données v2. Coût estimé : 2 à 4 CPU-min par point
+  au lieu de 45, non mesuré.
+
+### 3.7 Ampleur et CPU (Tier C, non mesuré sauf mention)
+
+| poste | estimation | base |
+|---|---|---|
+| S3.0 (agent indépendant) | 3–6 h d'agent, 0 CPU d'instance | dérivation + Fock |
+| S3.1–S3.2 (b̂_n, 𝔪) | secondes par jeu | forme close polynomiale ; b̂₀…b̂₃ déjà faits en 47 s (stage 5 v2, **mesuré**) |
+| S3.3 (4 sommes croisées par point) | 1–3 CPU-min par point (M ≈ 2000–5000, ≈ 32 ms par mode pour les 4 coefficients, **mesuré** en D7 v2) | 17 points certifiés, soit ≈ 0,5–1 h |
+| S3.4 (𝔅 manquants) | 2–4 CPU-min par point sous R7 (historique v2 : M = 2640 en 89 s, **mesuré**) | selon ce que v2 aura terminé |
+| contrôles C1–C9 | ≈ 0,5 h | C1 recalcule 𝔅 en 2 points |
+| R∞ | ≈ 2 h (estimation v2 reprise ; jamais exécuté) | quadrature non certifiée |
+| **total** | **≈ 2–5 CPU-h ; plafond 16 h** | |
+
+- **Plafond : 16 h CPU, un cœur, `nice -n 19`, `mpmath` + SymPy seuls, pas de `python-flint`.** Le registre est
+  `experiments/wp6_v3/CPU_LEDGER.md`. La question de savoir si ce plafond est séparé de celui de v2 est la décision n° 4.
+- **Démarrage** : pas avant la fin, ou l'arrêt décidé par Xavier, du runner v2 détaché (un seul cœur ; une autre session
+  utilise la machine).
+
+## 4. Issues pré-enregistrées (proposition à valider par Xavier)
+
+« Certifié » au sens de R7.3. Les verdicts portent sur des points de grille. Préalable commun à SUCCÈS et ÉCHEC : S3.0
+concordant et tous les contrôles C1–C9 passés.
+
+**SUCCÈS (instance).** Toutes les conditions suivantes :
+- dans R0, 𝔇 certifié < 0 sur tout [κ₀/4, 4κ₀] (donc c^{(C.27)} > 0) en chaque point de grille K ≥ K*, avec K* ≤ 8 ;
+  K* est rapporté ;
+- R1 et R2 : 𝔇 certifié < 0 sur tout [κ₀/4, 4κ₀] en chaque K ∈ G_haut ;
+- R∞ : 𝔇 < 0 aux trois points, avec une erreur estimée < |𝔇| (non certifié, Tier X à erreur estimée).
+
+**ÉCHEC — sur l'instance figée.** Dans R0 :
+- 𝔇(κ₀) certifié > 0 (c^{(C.27)} < 0) en chaque K ∈ G_haut, avec μ ≤ 10⁻⁶ (R7.4) ;
+- et 𝔇/J stabilisé : variations relatives successives ≤ 10 % sur G_haut.
+
+Cela contredit la pente annoncée à l. 5984 pour cette instance hors famille. Si en plus 𝔪𝔅(τ_S, g) < 0 en ces points,
+l'échec est étiqueté **« inversion par le terme croisé »** : l'argument de l'article omet ⟨MV⟩ et c'est ce terme qui
+renverse le signe.
+
+**ÉCHEC — dans la famille.** La condition précédente, et en plus R∞ donne 𝔇 > 0 aux trois points (erreur estimée < |𝔇|).
+C'est une contradiction apparente avec l. 5978–5985, sous P1, P1′, P3, P3′, P8, P10 et P12, pas sous P4. Elle est soumise à
+Xavier avant toute restitution (WP7).
+
+**DÉSACCORD DE FORMULE.** S3.0 discordant (§3.0). Arrêt avant toute évaluation des termes nouveaux, et `prereg-wp6-v4`
+requis.
+
+**DÉSACCORD STRUCTUREL (verdict secondaire).** S3.9, si elle est faite, contredit P1. Rapporté à part. Ne décide pas du signe.
+
+**INDÉTERMINÉ**, motif obligatoire :
+- (a) un encadrement de 𝔇 contient 0 en un point de G_haut, après l'allocation et la montée à 120 chiffres ; ou bien R7.4 n'est
+  pas atteinte en un point de G_haut alors qu'elle est nécessaire au test d'ÉCHEC ;
+- (b) signes mélangés sur G_haut, ou signe constant > 0 sans stabilisation : ni SUCCÈS ni ÉCHEC ;
+- (c) **dépendance aux choix** : le signe de 𝔇 en R0 diffère de celui de R1, de R2 ou d'une borne de κ sur G_haut. C'est en
+  soi un résultat, rapporté comme tel ;
+- (d) plafond CPU atteint avant G_haut ;
+- (e) outillage : un contrôle C1–C9 échoue, y compris un encadrement de 𝔠_P qui exclut 0 sans explication de S3.0.
+
+Raison de l'asymétrie entre SUCCÈS et ÉCHEC, reprise de v2 et de l'audit §0 : l'article n'affirme le signe que « for
+sufficiently large fixed J ». Un 𝔇 > 0 non stabilisé peut être pré-asymptotique. K* ≤ 8 et 10 % sont repris de v2 sans
+changement.
+
+## 5. Règle d'arrêt
+
+1. Ordre :
+   1. S3.0 ;
+   2. contrôles d'outil C5 (i, ii), C7 (identité plantée) et C8 ;
+   3. S3.1–S3.2 et C9 pour chaque jeu ;
+   4. R0 par K croissant (S3.3–S3.5, C2 en chaque point ; C1, C3, C4, C6 et C7 complet à K = 1/4 et K = 8) ;
+   5. R1 et R2 sur G_haut (R3 inclus en chaque point) ;
+   6. R4 ;
+   7. R∞.
+2. Arrêt dès que : S3.0 est discordant ; un contrôle échoue ; le plafond CPU est atteint (verdict sur les K terminés, motif
+   (d) si G_haut est incomplet) ; ou toute la grille est faite.
+3. **Aucune évaluation de 𝔪, 𝔠_Q, 𝔠_P, 𝔇 ou 𝒮 corrigé sur l'instance figée avant le tag `prereg-wp6-v3`.** S3.0 et le
+   modèle de Fock à coefficients aléatoires ne sont pas des évaluations de l'instance.
+4. Après la première évaluation d'une de ces quantités, rien ne change : ni choix, ni grille, ni seuil, ni règle R7. Tout
+   changement passe par `prereg-wp6-v4`, et les résultats v3 restent rapportés.
+5. Toute évaluation hors ordre est divulguée dans `experiments/wp6_v3/DEVIATIONS.md` *avant* l'étape qu'elle touche, comme
+   D6 en v2.
+
+## 6. Ce qui sera commité, tag
+
+Dans `experiments/wp6_v3/` (proposé) :
+- les scripts, avec leurs sha256 ;
+- les formes closes de b̂_n (`srepr`, sha256) ;
+- `config.json` : les choix du §2 et la règle R7 ;
+- la liste des sorties v2 réutilisées, avec commit et sha256 ;
+- `results/<jeu>_grid.json` : par point, les encadrements de 𝔪, des 𝔠, de 𝔅, de 𝔇 et de s²𝒮/2 à trois valeurs de κ, μ, M,
+  la méthode utilisée pour chaque famille, la précision et le CPU ;
+- `CPU_LEDGER.md`, `ENV.txt`, `DEVIATIONS.md`, le rapport S3.0 et le verdict.
+
+Aucune graine (`seed = 0` noté ; le modèle de Fock du contrôle C5 utilise `default_rng(0)`).
+
+**Tag proposé : `prereg-wp6-v3`** (annoté), sur le commit qui fait passer ce document à GELÉ. **Non créé**, et posé par
+Xavier seulement. Ce brouillon est poussé sur la branche `wp6/prereg-v3-draft-2026-12-06`, en PR *draft*. Pas de merge.
+
+## 7. Travail fait avant rédaction, et ce qui était visible (divulgation)
+
+### 7.1 Résultats v2 vus par le rédacteur
+
+Le rédacteur de v3 a vu les résultats partiels v2 suivants avant d'écrire ce document. Lecture de
+`~/LeanMaster-wt-wp6run/experiments/wp6_v2/results/R0_grid.json` vers 14:20 UTC le 2026-12-06, et de la fin de
+`grid.log`.
+
+| point | source vue | ce qui était visible |
+|---|---|---|
+| R0, K = 1/4 (J = 10) | `R0_grid.json` | 𝔅(τ_S, g)(κ₀) ≈ −9,254·10⁻⁶³ ; 𝔅_Q(τ_S, g) ≈ −1,03·10⁻⁶⁷ et 𝔅_P(τ_S, g) ≈ −1,45·10⁻⁶⁹ (unités du fichier), tous deux < 0 ; signe − sur [κ₀/4, 4κ₀] ; 𝔅(τ_S, τ_S) > 0 ; queue/\|𝔅\| ≤ 6,0·10⁻²⁸ |
+| R0, K = 1/2 (J = 20) | `R0_grid.json` | 𝔅(κ₀)/J ≈ −1,365·10⁻⁶³ ; 𝔅_Q, 𝔅_P < 0 ; signe − sur la plage ; 𝔅_tt > 0 ; rapport ≤ 1,7·10⁻²⁸ |
+| R0, K = 1 (J = 40) | `R0_grid.json` | 𝔅(κ₀)/J ≈ −3,242·10⁻⁶⁵ ; même structure de signes ; rapport ≤ 1,9·10⁻²⁸ |
+| R0, K = 2 (J = 80) | `R0_grid.json` | 𝔅(κ₀)/J ≈ −1,433·10⁻⁶⁴ ; même structure ; rapport ≤ 3,2·10⁻²⁹ |
+| R0, K = 4 (J = 160) | `R0_grid.json` | 𝔅(κ₀)/J ≈ −6,108·10⁻⁶⁵ ; même structure ; rapport ≤ 8,4·10⁻³⁰ |
+| R0, K = 8 (J = 320) | **`grid.log` seulement** | 𝔅(κ₀) ≈ −1,6127·10⁻⁶², signe − sur la plage, contrôle P5 v2 passé ; rapport 1,2·10⁻³⁰ ; règle v2 non atteinte |
+| R0, K = 16 (J = 640) | `grid.log`, deux lignes de progression | rapports queue/\|𝔅\| à M = 2640 et 3840 seulement ; **ni valeur ni signe affichés** |
+| J = 640, T = 200 (D6 v2) | `DEVIATIONS.md` v2 | encadrement partiel de SP_tg négatif |
+| b̂₀ = b̂₁ = 0 ; b̂₂ ≈ 2,0303·10⁻¹⁴ | `PROGRESS.md` v2 | valeurs (b̂₃ calculé par v2, pas lu par le rédacteur) |
+
+Remarques :
+- La valeur de K = 8 n'était pas encore dans `R0_grid.json` au moment de la lecture. Le fichier a été réécrit à 14:21:05 UTC.
+  À 14:30:32 UTC, son sha256 était `49ffdcbe4ffcb0984349e6eb0b21df11d79f877ca6618254f994e9f7755fb054`. Le rédacteur ne l'a
+  pas rouvert ensuite.
+- Le runner v2 était encore actif (point K = 16 en cours, puis R1 et R2).
+- **Conséquence pour la lecture de v3.** Avec 𝔪 > 0 (garanti par C9), le terme principal 𝔪𝔅(τ_S, g) de 𝔇 est déjà connu
+  négatif en K ≤ 8 de R0. Si le terme croisé est petit, comme l'attend le Tier C (S3.6), un SUCCÈS sur K ≤ 8 est largement
+  anticipé. Le contenu informatif de v3 se trouve donc :
+  - dans le terme croisé, partout ;
+  - dans R0 à K ∈ {16, 32, 64}, où aucun signe n'a été vu ;
+  - dans R1, R2 et R∞, où rien n'a été vu.
+  La décision n° 6 propose d'en tirer une conséquence.
+- Les valeurs de 𝔅/J vues sur K ≤ 8 ne sont pas monotones (≈ −9·10⁻⁶⁴ à −3·10⁻⁶⁵). Aucune stabilisation n'y est lisible. Ce
+  n'est pas un critère : la stabilisation ne porte que sur G_haut.
+
+### 7.2 Ce que personne n'a évalué
+
+**Les termes nouveaux de v3 n'ont été évalués par personne sur l'instance figée** : 𝔪 (somme), 𝔠_Q[τ_S], 𝔠_Q[g],
+𝔠_P[τ_S], 𝔠_P[g], 𝔇, et 𝒮 corrigé.
+- Les ingrédients existent dans le run v2 : b̂_n pour n ≤ 3, et α, β pour τ_S et g. Mais aucun produit croisé b̂·α̂ ou b̂·β̂
+  n'a été formé.
+- Le contrôle D1 indépendant (`m1check.py`) et la vérification du §7.3 utilisent des **coefficients aléatoires de jouet**,
+  pas ceux de l'instance.
+- Les prédictions 𝔠_P = 0 et l'insensibilité au mode n = 0 sont des raisonnements Tier C, non calculés.
+
+### 7.3 Vérifications du rédacteur (ne comptent pas comme tests, ne remplacent pas S3.0)
+
+Script `docs/wp6_v3_sizing/sizing.py` (sha256 `093650ed…3c1120`), sortie `docs/wp6_v3_sizing/OUTPUTS.txt`. Lancé avec
+`nice -n 19 ~/venv/bin/python -I` : 35 CPU-s, un cœur.
+1. **Modèle de Fock à 2 modes, coefficients aléatoires** (`default_rng(0)`), s = 3, κ = 2,4. Résultats : s⟨MM⟩ = 𝔪,
+   s·Re⟨MV⟩ = 𝔠_Q, s·Im⟨MV⟩ = κ𝔠_P, s⟨VV⟩ = 𝔅(τ, τ; κ), s·Re⟨VδV⟩ = 𝔅(τ, g; κ), s²δ𝒮/4 = 𝔇 et s²𝒮/2 ≥ 0.
+   - Écarts ≤ 10⁻¹³. La variation a été calculée par différence finie centrée.
+   - Cela vérifie les facteurs (ϵ/4, 1/(2n), κ) des définitions du §1.1 dans les conventions v2.
+2. b = ∂_r(∂_r² + ω₁²)ζ (ζ de R0) s'annule à l'ordre 3 en D/2 et en 3D/4, d'où |b̂_n| = O(n⁻⁴).
+3. Identité plantée Σ cos(mθ)/m = −ln|2 sin(θ/2)| vérifiée à 20 chiffres pour θ = 1 et 2/3. Rapports demi-largeur /
+   distance à la singularité de ln|2 sin x| : 1/3 (supp τ_S, R0) et 0,2 (supp b).
+
+## 8. Ce que ce protocole ne montre pas
+
+- **Rien sur la gravité quantique**, ni sur l'état ω, l'entropie ou le coefficient logarithmique de l'article.
+- **Rien sur c_{b,τ,L}** tant que P4 n'est pas testée. Les autres contractions quartiques et la source cubique sont hors
+  champ.
+- **Rien sur P3′** : on suppose, avec l'article, que « Weyl-ordonner puis contracter » donne la variation de la somme à une
+  boucle.
+- **Rien sur le profil 2/v² ni sur le zéro « near the other end »** sans S3.9 (P1, Tier L).
+- **Rien pour tout J** : seulement aux points de grille, avec des encadrements Tier X.
+- **Rien sur les fonctions lisses en général** :
+  - R0–R2 sont hors famille (ψ et ζ de classe finie, coin rigide) ;
+  - R∞ est dans la famille pour ψ et ζ, mais non certifié ;
+  - le coin est traité par le mandataire κ ;
+  - le secteur n = 0 est supposé factorisé (P12).
+- **Pas d'indépendance vis-à-vis des données v2 sur K ≤ 8** (§7.1). Seuls le terme croisé, G_haut à K ≥ 16, R1, R2 et R∞
+  sont vierges.
+- **Rien sur le commentaire de Mogni** (arXiv 2611.40520), non épinglé et non lu.
+- Un SUCCÈS confirmerait le signe annoncé pour une instance, terme croisé compris. Il ne valide pas la construction. Un ÉCHEC
+  sur l'instance figée ne réfute pas l'article.
+
+Tiers :
+
+| affirmation | tier |
+|---|---|
+| citations et lignes | L |
+| formule 𝒮 = 2(⟨MM⟩⟨VV⟩ − \|⟨MV⟩\|²), variation, correspondance de signe, prédictions 𝔠_P = 0 et insensibilité n = 0, facteur angulaire commun | C (à re-dériver en S3.0) |
+| facteurs de conventions du §1.1 | C, vérifiés dans un modèle de Fock à coefficients aléatoires (§7.3), même agent |
+| encadrements futurs de 𝔇 et signe de c^{(C.27)} | X (intervalles) ; R∞ : X à erreur estimée |
+| identification c^{(C.27)} = c_{b,τ,L} | L (P4), non testée |
+
+## 9. Décisions demandées à Xavier
+
+1. **S3.0 avant ou après le gel ?** Recommandé : avant. S3.0 n'évalue rien sur l'instance. Une discordance corrigerait alors
+   v3 au lieu d'exiger v4.
+2. **Réutiliser les encadrements v2 de 𝔅 comme entrées** (§3.6, proposé), ou tout recalculer sous R7 (≈ 1–2 CPU-h de plus,
+   non mesuré) ?
+3. **Seuils de R7** : signe certifié = encadrement excluant 0 aux deux bornes de κ ; précision quantitative μ ≤ 10⁻⁶ sur
+   G_haut ; T₀ = 2000, ×1,6 ; allocation de 45 CPU-min par point. À confirmer, ou à modifier.
+4. **Budget CPU** : 16 h propres à v3, ou un plafond commun avec les 16 h de v2 ? Démarrer seulement à la fin du runner v2,
+   R∞ v2 compris, ou arrêter R∞ v2 pour libérer le cœur ?
+5. **S3.9** (re-dérivation du transport, profil 2/v² et zéro lointain) : l'inclure, ou garder P1 en Tier L ? Ajouter un test
+   de sensibilité au profil, par exemple τ_S·w avec w ∈ {v², v⁻²} ? Ce test casse P6, donc demande une décision.
+6. **Données vues sur K ≤ 8** : garder K* ≤ 8 (proposé, inchangé depuis v2), ou n'appuyer le SUCCÈS que sur G_haut à K ≥ 16
+   et rapporter K ≤ 8 de façon descriptive ?
+7. **R∞** : les termes croisés par quadrature non certifiée vous conviennent-ils ? Faut-il garder R∞ comme condition du
+   SUCCÈS si le R∞ de v2 n'est jamais exécuté ?
+8. **Sorties secondaires** (ρ, |⟨MV⟩|) : purement descriptives (proposé), ou faut-il un critère, par exemple « |ρ| décroît
+   sur G_haut » ?
+9. **Prémisse P12** (factorisation du secteur n = 0 et du coin) : l'acceptez-vous comme lecture Tier C de l. 2065–2067 ?
+10. **Étiquette « inversion par le terme croisé »** : la soumettre, comme tout ÉCHEC, avant toute restitution (WP7) ?
+11. **Nom et emplacement** : le fichier garde « DRAFT » dans son nom ; tag `prereg-wp6-v3` ; répertoire
+    `experiments/wp6_v3/`.
+
+---
+Generated-by: Claude (Opus 5.5) | Verified-by: — | Reviewed-by: Xavier (en attente du gel)
