@@ -1,5 +1,12 @@
 # WP6 — Réplication numérique de l'annexe C.4 de Chandrasekaran sous doublement de N : pré-enregistrement (brouillon)
 
+> **Note datée du 2026-12-06 : étape 0 faite, rien d'autre.** Xavier a choisi « Audit étape 0 seulement ». Résultat dans
+> `docs/WP6_STEP0_AUDIT_2026-12-06.md` : a₂,N,L est « reconstructible sous choix arbitraires », mais les critères (A) et (B)
+> ci-dessous n'ont pas d'ÉCHEC atteignable (pas de seuil pour J, l. 5985 ; pas de vitesse pour o_L(N²), l. 2075). Deux
+> points restent non décidés pour la règle du §3.1 : l'effet de la fonction d'onde de coin et celui du second terme de τ sur
+> l'exposant. Les deux dérivations Tier C de ce brouillon (Fϵ(r) et c_y ℏ s) sont vérifiées par SymPy (audit, §4). Le texte
+> ci-dessous n'est pas modifié ; il reste NON GELÉ.
+
 **Statut : BROUILLON, NON GELÉ, AUCUNE EXÉCUTION.** Aucun code n'est écrit, aucun calcul n'a été lancé, aucun tag n'existe.
 La règle du plan de travail (`docs/RAPPORT_CLAUDE_CODE_2026-12.md`, §0, l. 11, et `CLAUDE.md`) est : « Pré-enregistrement
 sous tag git avant toute expérience numérique ». Le tag proposé au §5 n'est créé qu'après approbation de ce texte par Xavier,
