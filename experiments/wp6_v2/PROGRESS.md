@@ -10,8 +10,8 @@ Open protocol issues: `DEVIATIONS.md` (D1 blocks the S1.7 mapping to c and any S
 | # | stage | status | output |
 |---|---|---|---|
 | 0 | setup: config.json, ENV.txt, ledger, DEVIATIONS (D1–D4) | done | this commit |
-| 1a | S1.1 linear map re-run (tool control) | todo | |
-| 1b | planted sums Σ1/m⁴, Σcos(mθ)/m² through the tail machinery (positive control) | todo | |
+| 1a | S1.1 linear map re-run (tool control) | **done, PASS**: PDE, hypotenuse value and momentum residuals 0; axis formula residual 0 on the modes ω_n (the formula's Q(0) is Q(a) = Q(0) by symmetry) | `stage1_tool_controls.py`, `results/stage1_tool_controls.json` |
+| 1b | planted sums Σ1/m⁴, Σcos(mθ)/m² through the tail machinery (positive control) | **done, PASS**: enclosures (M = 2000, `wp6lib.tail_sum_bound`) contain π⁴/90 and the Bernoulli values at θ = 1, 2/3, 5, and exclude shifted values | same |
 | 2 | S1.2 ⟨d⁽²⁾⟩ and normalisation (k_y) | todo | |
 | 3 | S1.3 V¹ reduced form check, α_m(J), β_m(J) closed forms (R0), structure α₀ = β₀ = 0 | todo | |
 | 4 | S1.4 g = F_ϵ τ_S′ coefficients with Taylor remainder; P3 derivation | todo | |
@@ -23,4 +23,4 @@ Open protocol issues: `DEVIATIONS.md` (D1 blocks the S1.7 mapping to c and any S
 
 ## Next step
 
-Stage 1a.
+Stage 2 (S1.2).
