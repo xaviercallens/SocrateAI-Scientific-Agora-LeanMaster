@@ -352,7 +352,8 @@ seulement, un cœur, `nice -n 19`. Code dans `experiments/wp6_v3/`. Il importe l
   - Justification :
     - même définition, vérifiée par la lecture de `s1_6_driver.assemble` (§1.1) ;
     - encadrements rigoureux, queue comprise, calculés sous un protocole gelé dont v3 ne change ni l'instance ni la grille ;
-    - leur marge (≤ 6·10⁻²⁸) satisfait R7.4 avec 21 ordres de grandeur d'avance.
+    - leur rayon relatif (≤ 6·10⁻²⁸ |𝔅|) contribue à E_𝔇 au plus 6·10⁻²⁸ |𝔪𝔅|. C'est négligeable devant R7.4 (qui porte
+      sur μ de 𝔇) sauf si 𝔇 s'annule par compensation jusqu'à ≈ 10⁻²¹ |𝔪𝔅| ; dans ce cas 𝔅 est recalculé.
   - Conditions :
     - C1 passe ;
     - le commit et le sha256 de chaque `results/R*_grid.json` utilisé sont enregistrés ;
@@ -413,7 +414,27 @@ requis.
 - (c) **dépendance aux choix** : le signe de 𝔇 en R0 diffère de celui de R1, de R2 ou d'une borne de κ sur G_haut. C'est en
   soi un résultat, rapporté comme tel ;
 - (d) plafond CPU atteint avant G_haut ;
-- (e) outillage : un contrôle C1–C9 échoue, y compris un encadrement de 𝔠_P qui exclut 0 sans explication de S3.0.
+- (e) outillage : un contrôle C1–C9 échoue, y compris un encadrement de 𝔠_P qui exclut 0 sans explication de S3.0 ;
+- (f) R∞ manquant : R0, R1 et R2 remplissent les conditions du SUCCÈS, mais R∞ n'est pas calculé (plafond) ou son erreur
+  estimée est ≥ |𝔇| en un de ses trois points. Le résultat R0–R2 est rapporté tel quel, comme « hors famille seulement » ;
+- (g) non couvert : tout cas qu'aucune autre étiquette ne couvre, par exemple R0–R2 négatifs partout sauf en un point
+  K < 8 de R0, ce qui donne K* > 8.
+
+**Préséance (proposition à valider par Xavier).** Chaque issue reçoit exactement une étiquette : la première de la liste
+suivante dont les conditions sont remplies.
+1. DÉSACCORD DE FORMULE ;
+2. INDÉTERMINÉ (e), outillage ;
+3. INDÉTERMINÉ (d), plafond CPU atteint avant que R0, R1 et R2 soient complets sur G_haut ;
+4. INDÉTERMINÉ (c), dépendance aux choix (R0 contre R1 ou R2, ou une borne de κ, sur G_haut). Elle prime sur l'ÉCHEC, qui
+   n'est testé qu'à κ₀ ;
+5. ÉCHEC dans la famille ;
+6. ÉCHEC sur l'instance figée ;
+7. SUCCÈS ;
+8. INDÉTERMINÉ (f), R∞ manquant ;
+9. INDÉTERMINÉ (a), puis (b) ;
+10. INDÉTERMINÉ (g), non couvert.
+
+DÉSACCORD STRUCTUREL est un verdict secondaire. Il s'ajoute à l'étiquette retenue sans la remplacer.
 
 Raison de l'asymétrie entre SUCCÈS et ÉCHEC, reprise de v2 et de l'audit §0 : l'article n'affirme le signe que « for
 sufficiently large fixed J ». Un 𝔇 > 0 non stabilisé peut être pré-asymptotique. K* ≤ 8 et 10 % sont repris de v2 sans
@@ -486,7 +507,8 @@ Remarques :
   - dans R0 à K ∈ {16, 32, 64}, où aucun signe n'a été vu ;
   - dans R1, R2 et R∞, où rien n'a été vu.
   La décision n° 6 propose d'en tirer une conséquence.
-- Les valeurs de 𝔅/J vues sur K ≤ 8 ne sont pas monotones (≈ −9·10⁻⁶⁴ à −3·10⁻⁶⁵). Aucune stabilisation n'y est lisible. Ce
+- Les valeurs de 𝔅(κ₀)/J vues sur K ≤ 8 ne sont pas monotones : elles vont d'environ −1,4·10⁻⁶³ (K = 1/2) à
+  −3,2·10⁻⁶⁵ (K = 1) ; K = 8 donne ≈ −5,0·10⁻⁶⁵. Aucune stabilisation n'y est lisible. Ce
   n'est pas un critère : la stabilisation ne porte que sur G_haut.
 
 ### 7.2 Ce que personne n'a évalué
@@ -501,7 +523,7 @@ Remarques :
 
 ### 7.3 Vérifications du rédacteur (ne comptent pas comme tests, ne remplacent pas S3.0)
 
-Script `docs/wp6_v3_sizing/sizing.py` (sha256 `093650ed…3c1120`), sortie `docs/wp6_v3_sizing/OUTPUTS.txt`. Lancé avec
+Script `docs/wp6_v3_sizing/sizing.py` (sha256 `093650edde20e9b70b4ef817cc3be26bdd17792475083efbc3706873652b1120`), sortie `docs/wp6_v3_sizing/OUTPUTS.txt`. Lancé avec
 `nice -n 19 ~/venv/bin/python -I` : 35 CPU-s, un cœur.
 1. **Modèle de Fock à 2 modes, coefficients aléatoires** (`default_rng(0)`), s = 3, κ = 2,4. Résultats : s⟨MM⟩ = 𝔪,
    s·Re⟨MV⟩ = 𝔠_Q, s·Im⟨MV⟩ = κ𝔠_P, s⟨VV⟩ = 𝔅(τ, τ; κ), s·Re⟨VδV⟩ = 𝔅(τ, g; κ), s²δ𝒮/4 = 𝔇 et s²𝒮/2 ≥ 0.
@@ -561,7 +583,8 @@ Tiers :
    sur G_haut » ?
 9. **Prémisse P12** (factorisation du secteur n = 0 et du coin) : l'acceptez-vous comme lecture Tier C de l. 2065–2067 ?
 10. **Étiquette « inversion par le terme croisé »** : la soumettre, comme tout ÉCHEC, avant toute restitution (WP7) ?
-11. **Nom et emplacement** : le fichier garde « DRAFT » dans son nom ; tag `prereg-wp6-v3` ; répertoire
+11. **Préséance des verdicts** (§4) : l'ordre proposé et les catégories (f) et (g) vous conviennent-ils ?
+12. **Nom et emplacement** : le fichier garde « DRAFT » dans son nom ; tag `prereg-wp6-v3` ; répertoire
     `experiments/wp6_v3/`.
 
 ---
