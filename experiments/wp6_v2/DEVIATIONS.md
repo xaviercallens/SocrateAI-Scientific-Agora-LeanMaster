@@ -57,3 +57,14 @@ S1.6 prescribes 200 digits for |m − J| ≤ 8. The same loss of digits occurs f
 λ-free part of the integrand): at 60 digits the enclosure of α_m[g] at m = 1 is valid but has relative width ≈ 5e-8
 (stage 4 cross-check). The run therefore also uses 200 digits for m ≤ 8. Every value stays an interval enclosure; only
 widths change.
+
+## D6 — Out-of-order partial evaluations of 𝔅(τ_S, g) in a timing test (disclosure).
+
+At about 09:00 UTC on 2026-12-06, the stage-5 controls had all passed but were not yet committed. A timing script then
+(`/tmp/wp6_t3.py`, not kept) computed partial sums of 𝔅(τ_S, g) at J = 10 and J = 640 with T = 200, out of the K order
+of §5.1.
+- At J = 10 both SQ_tg and SP_tg enclosures contained 0, because the tail dominated.
+- At J = 640 the SP_tg enclosure already excluded 0: it was negative, [−8.5e-68, −3.2e-68] unnormalised.
+- No choice, grid point or threshold was changed afterwards (§5.3).
+- The only later decisions are execution decisions on tails and CPU (D7). They are written below, before the first
+  grid run.

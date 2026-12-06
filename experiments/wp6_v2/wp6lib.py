@@ -298,3 +298,124 @@ def tail_sum_bound(terms, J, M):
 def enclose(center, rad):
     """interval center +- rad (rad >= 0 upper bound)"""
     return iv.mpf([center.a - rad, center.b + rad])
+
+
+def sympy_to_iv(e):
+    """rigorous interval value of a closed SymPy number built from rationals, pi, sqrt, sin, cos, log, exp, +, *, ^int"""
+    import sympy as sp
+    if e.is_Integer:
+        return iv.mpf(int(e))
+    if e.is_Rational:
+        return iv.mpf(int(e.p)) / int(e.q)
+    if e is sp.pi:
+        return iv.pi
+    if isinstance(e, sp.Add):
+        s = iv.mpf(0)
+        for a in e.args:
+            s += sympy_to_iv(a)
+        return s
+    if isinstance(e, sp.Mul):
+        s = iv.mpf(1)
+        for a in e.args:
+            s *= sympy_to_iv(a)
+        return s
+    if isinstance(e, sp.Pow):
+        b, x = e.args
+        if x.is_Integer:
+            bb = sympy_to_iv(b)
+            return bb ** int(x) if int(x) >= 0 else 1 / bb ** (-int(x))
+        if x == sp.Rational(1, 2):
+            return iv.sqrt(sympy_to_iv(b))
+        if x == -sp.Rational(1, 2):
+            return 1 / iv.sqrt(sympy_to_iv(b))
+    fmap = {sp.sin: iv.sin, sp.cos: iv.cos, sp.log: iv.log, sp.exp: iv.exp}
+    if e.func in fmap:
+        return fmap[e.func](sympy_to_iv(e.args[0]))
+    raise ValueError(f'sympy_to_iv: unsupported {e.func}')
+
+
+class MultiEval:
+    """Faster evaluation of several ClosedForms on the same [lo, hi] at the same mode m (shared trig, shared powers).
+    Same closed form as Evaluator.value, rearranged:  int p e^{i nu r} = [e^{i nu r} S]_lo^hi,
+    S = sum_j (-1)^j p^(j) (i nu)^-(j+1) = y * sum_k w^k H_k(i t),  y = 1/(i nu) = -i t, t = 1/nu,
+    H_k(z) = sum_j c_jk z^j (Horner).  Result = 2 Re(sum over canonical classes) + zero class."""
+
+    def __init__(self, cfs, lam_iv, Le_iv, Dfac_iv, J):
+        self.n = len(cfs)
+        self.J, self.lam, self.Dfac = J, lam_iv, Dfac_iv
+        self.lo, self.hi = ivq(cfs[0].lo), ivq(cfs[0].hi)
+        self.classes = sorted({ab for cf in cfs for ab, _, _ in cf.classes})
+        self.zero = [Evaluator._spec(cf.zero_class, lam_iv, Le_iv) for cf in cfs]
+        # data[i][ab] = (res_spec, {e: (vmin, {k: [(cr, ci) or None for j = vmin..deg]})})
+        self.data = []
+        for cf in cfs:
+            dd = {}
+            for ab, D, res in cf.classes:
+                ends = {}
+                for e, ders in D.items():
+                    specs = [Evaluator._spec(v, lam_iv, Le_iv) for v in ders]
+                    nz = [j for j, s in enumerate(specs) if s]
+                    if not nz:
+                        continue
+                    v0, deg = nz[0], nz[-1]
+                    ks = sorted({k for s in specs for k in s})
+                    per_k = {k: [specs[j].get(k) for j in range(v0, deg + 1)] for k in ks}
+                    ends[e] = (v0, per_k)
+                dd[ab] = (Evaluator._spec(res, lam_iv, Le_iv), ends)
+            self.data.append(dd)
+        self.e_of = {cfs[0].lo: self.lo, cfs[0].hi: self.hi}
+        self.sgn = {cfs[0].lo: -1, cfs[0].hi: 1}
+
+    def values(self, m):
+        wv = self.Dfac * m
+        wp = {}
+        def wpow(k):
+            if k not in wp:
+                wp[k] = wv ** k if k >= 0 else 1 / wv ** (-k)
+            return wp[k]
+        out = []
+        for i in range(self.n):
+            out.append(Evaluator._lval(self.zero[i], wv)[0] if self.zero[i] else iv.mpf(0))
+        acc = [iv.mpf(0)] * self.n
+        for (a, b) in self.classes:
+            if a * m + b * self.J == 0:
+                for i in range(self.n):
+                    if (a, b) in self.data[i]:
+                        acc[i] += Evaluator._lval(self.data[i][(a, b)][0], wv)[0]
+                continue
+            nu = a * wv + b * self.lam
+            t = 1 / nu
+            cs = {}
+            for e, eiv in self.e_of.items():
+                cs[e] = (iv.cos(nu * eiv), iv.sin(nu * eiv))
+            tpow = {}
+            for i in range(self.n):
+                if (a, b) not in self.data[i]:
+                    continue
+                for e, (v0, per_k) in self.data[i][(a, b)][1].items():
+                    Sr = Si = iv.mpf(0)
+                    for k, coeffs in per_k.items():
+                        Hr = Hi = iv.mpf(0)
+                        for c in reversed(coeffs):         # Horner in z = i t: (Hr + i Hi) z = -Hi t + i Hr t
+                            Hr, Hi = -Hi * t, Hr * t
+                            if c is not None:
+                                Hr += c[0]; Hi += c[1]
+                        f = wpow(k)
+                        Sr += Hr * f; Si += Hi * f
+                    # multiply by z^v0 = (i t)^v0
+                    if v0 not in tpow:
+                        tpow[v0] = t ** v0
+                    tv = tpow[v0]
+                    ph = v0 % 4                            # i^v0
+                    if ph == 1:
+                        Sr, Si = -Si, Sr
+                    elif ph == 2:
+                        Sr, Si = -Sr, -Si
+                    elif ph == 3:
+                        Sr, Si = Si, -Sr
+                    Sr, Si = Sr * tv, Si * tv
+                    # S = y * (Sr + i Si), y = -i t  ->  (t Si) + i (-t Sr)
+                    Sr, Si = t * Si, -t * Sr
+                    c_, s_ = cs[e]
+                    acc[i] += self.sgn[e] * (c_ * Sr - s_ * Si)
+        return [out[i] + 2 * acc[i] for i in range(self.n)]
