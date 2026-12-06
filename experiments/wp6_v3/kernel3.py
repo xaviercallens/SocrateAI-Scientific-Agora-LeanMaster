@@ -51,7 +51,7 @@ def cauchy_bounds(z0, h, N, Rfrac=mpmath.mpf('0.9')):
     assert zlo.a > 0 and zhi.b < iv.pi.a
     smin = min(iv.sin(zlo).a, iv.sin(zhi).a)
     assert smin > 0
-    MF = max(abs(iv.log(2 * iv.cosh(Rr))).b, abs(iv.log(2 * iv.mpf(smin))).b) + iv.pi.b / 2
+    MF = max(abs(iv.log(iv.exp(Rr) + iv.exp(-Rr))).b, abs(iv.log(2 * iv.mpf(smin))).b) + iv.pi.b / 2
     qq = iv.mpf(h) / Rr
     assert qq.b < 1, ('h >= R', h, Rr)
     val = iv.mpf(MF) * qq ** (N + 1) / (1 - qq)
