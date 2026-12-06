@@ -1,0 +1,151 @@
+{
+ "C5i": {
+  "M": "Integral(Q(r)*b(r), (r, 0, D))",
+  "dM_dP_integrand": "0",
+  "note": "M = int_0^D b Q dr (l. 5942): no P; in the code M enters only through bh_n (position), and the commutator part of <MV> is bh_n x (momentum coefficient of V) only"
+ },
+ "C5i_pass": true,
+ "C5ii": {
+  "m": {
+   "fock": 0.012266967974400168,
+   "code": 0.01226696797440017,
+   "abs_diff": 1.734723475976807e-18
+  },
+  "cQ_t": {
+   "fock": 0.03679578680778943,
+   "code": 0.03679578680778943,
+   "abs_diff": 0.0
+  },
+  "k cP_t": {
+   "fock": -0.017267744102420123,
+   "code": -0.017267744102420126,
+   "abs_diff": 3.469446951953614e-18
+  },
+  "B_tt": {
+   "fock": 0.23250155826165567,
+   "code": 0.23250155826165567,
+   "abs_diff": 0.0
+  },
+  "B_tg": {
+   "fock": 0.41817511893765563,
+   "code": 0.41817511893765563,
+   "abs_diff": 0.0
+  },
+  "D": {
+   "fock": 0.0034680959191493743,
+   "code": 0.003468095919067903,
+   "abs_diff": 8.147128804925075e-14
+  },
+  "S2": {
+   "fock": 0.0011999842560029097,
+   "code": 0.0011999842560029101,
+   "abs_diff": 4.336808689942018e-19
+  }
+ },
+ "C5ii_pass": true,
+ "C5iii": {
+  "R0": {
+   "int_b": "0",
+   "sin_over_w_identity_residual": "0",
+   "momentum_density_support": [
+    "0",
+    "3/80"
+   ],
+   "mirror_image": [
+    "57/80",
+    "3/4"
+   ],
+   "supp_b": [
+    "3/16",
+    "9/32"
+   ],
+   "disjoint": true
+  },
+  "R1": {
+   "int_b": "0",
+   "sin_over_w_identity_residual": "0",
+   "momentum_density_support": [
+    "0",
+    "7/160"
+   ],
+   "mirror_image": [
+    "133/160",
+    "7/8"
+   ],
+   "supp_b": [
+    "7/32",
+    "21/64"
+   ],
+   "disjoint": true
+  },
+  "R2": {
+   "int_b": "0",
+   "sin_over_w_identity_residual": "0",
+   "momentum_density_support": [
+    "0",
+    "3/128"
+   ],
+   "mirror_image": [
+    "93/128",
+    "3/4"
+   ],
+   "supp_b": [
+    "3/16",
+    "9/32"
+   ],
+   "disjoint": true
+  },
+  "derivation": "beta_m[tau] = int tau [(sin(w r)/w)/(1-r)^2 + cos(w r)/(1-r)] dr; with sin(w r)/w = int_0^r cos(w x) dx and Fubini, beta_m[tau] = int_0^{delta/2} cos(w x) [(H_inf - H(x)) + tau(x)/(1-x)] dx, H(x) = int_{delta/4}^{min(x, delta/2)} tau/(1-r)^2: density supported in [0, delta/2] (mirror [2D - delta/2, 2D] on [0, a = 2D]); tau = tau_S or g, both supported in [delta/4, delta/2]. Together with bh_0 = 0 (C9) and int b = 0, Parseval gives the Tier C prediction cP = 0 (reported in C5(iv), not a pass control)."
+ },
+ "C5iii_pass": true,
+ "C7_planted": [
+  {
+   "theta": "1",
+   "N": 47,
+   "q": "0.12121",
+   "taylor_enclosure": [
+    "0.0420195058253689617257983840379",
+    "0.0420195058253689617257983840379"
+   ],
+   "mode_sum_enclosure": [
+    "0.0420112433327525289924335656265",
+    "0.0420321015248909031824203407094"
+   ],
+   "intersect": true,
+   "shifted_by_1e-4_excluded": true
+  },
+  {
+   "theta": "2/3",
+   "N": 57,
+   "q": "0.17391",
+   "taylor_enclosure": [
+    "0.424052701660668666454525495279",
+    "0.424052701660668666454525495279"
+   ],
+   "mode_sum_enclosure": [
+    "0.424029994910513554815912919209",
+    "0.424060557600245901347384887013"
+   ],
+   "intersect": true,
+   "shifted_by_1e-4_excluded": true
+  }
+ ],
+ "C7_planted_pass": true,
+ "C8": {
+  "B_0^2": "1/(4*pi)",
+  "B_2^2": "9/(4*pi)",
+  "A(0)": [
+   "1",
+   "1"
+  ],
+  "A(2)": [
+   "9",
+   "9"
+  ],
+  "ratio_MM_VV": "81",
+  "ratio_absMV2": "81",
+  "note": "near-tautological (orthonormality + addition theorem); catches only a bookkeeping error"
+ },
+ "C8_pass": true,
+ "all_pass": true
+}
