@@ -41,5 +41,22 @@ c^{(C.27)}(10) > 0, which is the sign stated in (4.19c). This is one grid point,
 3. When R0–R2 are done, or the cap is reached, run stage 7: `stage7_assemble.py` builds `results/results.json` and the
    summary. Per D1 it reports the sign of 𝔅 only and attaches no SUCCÈS/ÉCHEC label.
 4. Then run R∞ (`stage9_rinf.py`; uncertified mpmath quadrature, K ∈ {8, 16, 32}) within the remaining CPU budget.
-5. Owner decisions pending: D1 (M¹ reading; cross term ⟨M V[τ_S]⟩⟨M V[g]⟩ for v3) and D7 (tail rule; Abel or
+5. R∞ still needs its own ⟨(M²)²⟩ control before its sums: b_n ≠ 0 for some n ≥ 2 with the C^∞ ζ. This has not
+   been done. `stage9_rinf.py` has only been smoke-tested on one α[τ_S] coefficient and has never produced a 𝔅 value.
+   R4 is structural only (factor 81, sign = R0 sign); it was not computed.
+6. While the runner is alive:
+   - Do not edit `run_grid.sh`; bash reads it as it runs.
+   - Only append to `CPU_LEDGER.md`; the runner appends to it too.
+   - The cap check runs only at the start of each point, so the ~2.5 h R∞ reserve has to be respected by hand.
+   - Projected CPU when R0–R2 finish: about 13.2 h, if every point uses its full 45 min.
+   - Runner PIDs at handback: run_grid.sh 1259478, python 1259501
+1279367. Started ~09:35 UTC; expected end about 22:30 UTC
+     on 2026-12-06.
+7. Control gap: no pre-registered control independently tests the sign of g = F_ϵτ_S′.
+   - The quadrature cross-check reuses the same formula.
+   - g ≡ 0 only excludes spurious terms.
+   - P5 and the second-term control are positivity or zero checks.
+   The sign of 𝔅(τ_S, g) relative to the paper therefore rests on the P3 derivation (d_y = r + d⁽²⁾, F_ϵ > 0), which is
+   Tier C.
+8. Owner decisions pending: D1 (M¹ reading; cross term ⟨M V[τ_S]⟩⟨M V[g]⟩ for v3) and D7 (tail rule; Abel or
    kernel tail methods for v3).
