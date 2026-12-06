@@ -106,3 +106,7 @@ g = F_ϵτ_S′; it vanishes only for τ_S (P6).
 code and arguably a change of method:
 - Abel or summation-by-parts tail bounds for the c₀ family, which oscillates in m.
 - A position-space closed form for Cov(Q(0), V[τ_S]), using the kernel −(1/D) ln|2 sin(πr/2D)|.
+
+## D8: R∞ of v2 is not run (owner decision, 2026-12-06). Status: DECIDED.
+
+Xavier decided on 2026-12-06 that the v2 grid finishes R0–R2 but that v2's R∞ (`stage9_rinf.py`, uncertified quadrature) is not run. The reason is that v3 (`prereg-wp6-v3`, draft PR LeanMaster #19) recomputes R∞ with the ⟨MV⟩ cross terms of D1. v3 gets its own 16 h CPU budget and starts after the v2 runner ends. The v2 verdict stays SUSPENDED (D1).
