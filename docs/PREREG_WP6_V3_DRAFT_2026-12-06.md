@@ -1,6 +1,23 @@
 # WP6 v3 — Extraction symbolique du coefficient de N² de la contraction (C.27), avec les termes croisés ⟨MV⟩ (correction D1) et une règle de queue réalisable (D7) : pré-enregistrement (brouillon)
 
-**Statut : PRÊT POUR LE GEL (en attente de la lecture de Xavier).** Non gelé. Aucune évaluation des termes nouveaux de v3
+**Note de gel (2026-12-06, 15:23 UTC) : GELÉ par Xavier** (« Geler maintenant + scellé v2 K≥16 »). Le tag
+`prereg-wp6-v3` est posé sur le commit de fusion de cette PR (#19). À partir de ce gel, le texte ne change plus ; tout écart
+du run v3 va dans `experiments/wp6_v3/DEVIATIONS.md`.
+
+**Scellé des résultats v2 à K ≥ 16 (décision de Xavier).** Personne (le coordinateur ou un agent) ne lit les résultats v2
+à K ≥ 16 en R0, ni aucun résultat R1/R2, avant ce tag. Les fichiers du run v2 au moment du gel :
+- `experiments/wp6_v2/results/R0_grid.json` (branche `wp6/run-v2-2026-12-06`, non commité à ce stade), dernière écriture
+  15:06:05 UTC, sha256 `d408ebf2f981394c46ad347a8d6b9559145d03ab3de82f597da77c7eeeb1b1f0`. Le hash a été calculé sans ouvrir le fichier.
+  Le contenu lu le plus récemment par quelqu'un date de 14:20 UTC (agent rédacteur, K ≤ 8, voir §7.1). Les entrées K ≥ 16
+  écrites ensuite n'ont été lues par personne.
+- Aucun fichier `R1_grid.json` ni `R2_grid.json` n'existait au moment du gel.
+- Le journal `grid.log` a été consulté avant le gel, uniquement sous forme de lignes de progression (« J=… M=… worst
+  tail/|B| = … »). Ce sont des rapports de queue en valeur absolue : ils ne donnent ni valeur ni signe de 𝔅. La dernière
+  ligne vue était à J = 640, vers 14:37 UTC.
+
+Statut antérieur, conservé pour l'historique : PRÊT POUR LE GEL (en attente de la lecture de Xavier).
+
+~~**Statut : PRÊT POUR LE GEL (en attente de la lecture de Xavier).** Non gelé.~~ Aucune évaluation des termes nouveaux de v3
 (𝔪, 𝔠_Q, 𝔠_P, 𝔇, 𝒮 corrigé) n'a été faite, par personne, sur l'instance figée (§7). Aucun tag n'existe. Le tag proposé
 `prereg-wp6-v3` (§6) n'est posé que par Xavier, sur le commit qui portera la version gelée. Les choix de l'agent rédacteur
 ont été adoptés par Xavier le 2026-12-06 (section suivante et §9).
