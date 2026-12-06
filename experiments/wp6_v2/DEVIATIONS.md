@@ -5,6 +5,8 @@ choice, the grid, a threshold or a verdict definition; anything that would needs
 
 ## D1 — The step "b only in the second polarization ⇒ M¹ = 0" (protocol §1) appears wrong. Status: OPEN, blocks S1.7.
 
+**Update 2026-12-06: CONFIRMED by an independent check** (`d1_independent_check/README.md`). The check also finds that v2 misses a factor 2 and a commutator cross term. Owner decision: let the v2 grid finish, then draft `prereg-wp6-v3`.
+
 Recorded 2026-12-06, before any evaluation of 𝔅(τ_S, g) (protocol §5.3–5.4).
 
 - Text (p. 87 of the v3 PDF, l. 5941–5944): "Transporting the first variation of the prescribed polarization in (C.24)
