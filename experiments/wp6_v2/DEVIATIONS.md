@@ -50,3 +50,10 @@ S1.6 states |α_m| ≤ C_k/|m − J|^k. The exponent actually used is read off t
 carried to completion: the boundary terms vanish to the order at which the integrand vanishes at the endpoints). For
 α[g], β[g] (built from τ_S′, hence ψ″) this order is lower than for α[τ_S]. If T must grow because of it, that is logged
 in PROGRESS.md and CPU_LEDGER.md.
+
+## D5 — 200 digits also for m ≤ 8 (execution detail, precision only).
+
+S1.6 prescribes 200 digits for |m − J| ≤ 8. The same loss of digits occurs for small m (frequency ω_m small against the
+λ-free part of the integrand): at 60 digits the enclosure of α_m[g] at m = 1 is valid but has relative width ≈ 5e-8
+(stage 4 cross-check). The run therefore also uses 200 digits for m ≤ 8. Every value stays an interval enclosure; only
+widths change.

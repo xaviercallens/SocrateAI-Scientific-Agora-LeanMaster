@@ -14,7 +14,7 @@ Open protocol issues: `DEVIATIONS.md` (D1 blocks the S1.7 mapping to c and any S
 | 1b | planted sums Σ1/m⁴, Σcos(mθ)/m² through the tail machinery (positive control) | **done, PASS**: enclosures (M = 2000, `wp6lib.tail_sum_bound`) contain π⁴/90 and the Bernoulli values at θ = 1, 2/3, 5, and exclude shifted values | same |
 | 2 | S1.2 ⟨d⁽²⁾⟩ and normalisation (k_y) | **done, PASS**: in the orthonormal basis √(2/D)cos(ω_n r), self-dual, with (Δq_n)² = 1/(2sn), (Δp_n)² = ℏ²sn/2, the non-oscillating coefficient of n, integrated against ¼min(r,x)(1−x), equals (k_y/s)F_ϵ(r) exactly (difference 0, ratio 1, ϵ symbolic). Unnormalised cos gives ratio (1−ϵ)/4 (rejected). Basis retained: orthonormal. k_y > 0 (product of positive factors). Addition theorem Σ_m Z_lm² = (2l+1)/4π verified for l ≤ 2. D2 settled. | `stage2_s1_2_normalisation.py`, `results/stage2_s1_2.json` |
 | 3 | S1.3 V¹ reduced form check, α_m(J), β_m(J) closed forms (R0), structure α₀ = β₀ = 0 | **done, PASS**: reduced form = direct form exactly for generic Q, P (residual 0 after the boundary term u·(ϵQ(0)/2 + ∫G), u = 0 at both ends exactly); Q(0) coefficient of V[τ_S] = 0 exactly; mode 0: α₀ integrand ≡ 0, β₀ integrand = (ϵu)′ → 0; closed forms (J, m symbolic; m = J by exact polynomial integral) built in the ring QQ(i)[r, ω, 1/ω, λ, 1/λ, ln ϵ]; tool cross-check vs 50-digit quadrature (rel. diff ≤ 1e-20) and direct vs reduced overlap at J = 10, 40, 160. Exact data on BIGDATA with sha256 in the json. | `stage3_s1_3_V1.py`, `wp6lib.py`, `wp6_model.py`, `results/stage3_s1_3.json` |
-| 4 | S1.4 g = F_ϵ τ_S′ coefficients with Taylor remainder; P3 derivation | todo | |
+| 4 | S1.4 g = F_ϵ τ_S′ coefficients with Taylor remainder; P3 derivation | **done, PASS**: P3 re-derived (d_y = r + d⁽²⁾ from (4.17c) at first order in Ξ; Fubini step exact for test integrands; τ(d_y) = τ_S + τ_S′d⁽²⁾); F_ϵ closed form re-checked (F(0) = 0, F′ matches the definition); Taylor polynomials of F/(1−r)² and F/(1−r) at order N = 30 equal SymPy series exactly; remainder sup on [0, δ/2] ≤ 2.8e-43 and 2.7e-45 (< 1e-40); closed forms α[g], β[g] (r-degree 48) and the Q(0) coefficient c₀[g] = (ϵ/2)∫g/(1−r)² (nonzero, m-independent) built; quadrature cross-check rel. diff ≤ 1e-21 using 200 digits near resonance (at 60 digits the enclosures at |m − J| = 1 or m = 1 are valid but wide, rel. width up to 2e-4) | `stage4_s1_4_variation.py`, `results/stage4_s1_4.json` |
 | 5 | controls before extraction: ⟨(M²)²⟩ > 0 (b_n ≠ 0, n ≥ 2), P5 𝔅(τ_S,τ_S) > 0, g ≡ 0 → 0, second τ term → 0, (L+1)⁴ | todo | |
 | 6 | S1.6 R0 by increasing K: 1/4 … 64 | todo | |
 | 7 | S1.7 assembly (sign of 𝔅 only; mapping to c conditional, D1) | todo | |
@@ -23,4 +23,4 @@ Open protocol issues: `DEVIATIONS.md` (D1 blocks the S1.7 mapping to c and any S
 
 ## Next step
 
-Stage 4 (S1.4) for R0.
+Stage 5 (controls before extraction), then stage 6 (S1.6 driver on R0).
