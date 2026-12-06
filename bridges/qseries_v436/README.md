@@ -1,5 +1,7 @@
 # Pont q-séries v4.36 (`bridges/qseries_v436/`)
 
+> Note datée du 2026-12-06 : la bibliothèque s'appelait d'abord `QSeriesBridge` ; renommée `QSeriesBridgeV436` pour ne pas la confondre avec le module `QSeriesBridge/` de LeanMaster (forme A gelée, Lean v4.34, sans dépendance à cette bibliothèque), qui obtient les mêmes six coefficients par une route indépendante.
+
 Petit projet Lake **séparé** (sa propre chaîne d'outils, son propre `lakefile.toml`), qui dépend de la
 bibliothèque de q-séries `AxiomMath/RogersRamanujan` (arXiv 2607.01544) et y vérifie un énoncé « pont ».
 Décision du propriétaire, 2026-12-06 : « projet pont ; on verra la question ouverte de licence après ».
@@ -7,7 +9,7 @@ Décision du propriétaire, 2026-12-06 : « projet pont ; on verra la question o
 Ce répertoire **ne fait pas partie** de la construction de LeanMaster : le `lakefile.lean` de LeanMaster ne
 le référence pas (ses bibliothèques ont des racines explicites), et LeanMaster reste sur Lean v4.34.0-rc2.
 
-Ne pas confondre avec la bibliothèque `QSeriesBridge` de la branche LeanMaster
+Ne pas confondre avec la bibliothèque `QSeriesBridgeV436` de la branche LeanMaster
 `docs/qseries-bridge-proposal-2026-12-06` (Lean v4.34.0-rc2, à l'intérieur de LeanMaster, sans dépendance à
 `RogersRamanujan`) : même nom de module racine, projets distincts, aucune construction ne voit les deux.
 
@@ -37,7 +39,7 @@ Le dépôt `AxiomMath/RogersRamanujan` n'a **aucune licence** (pas de fichier `L
 
 ## Contenu
 
-`QSeriesBridge/Bridge.lean` :
+`QSeriesBridgeV436/Bridge.lean` :
 
 1. `#check` de `jacobi_triple_product` et de `hasSum_qPochhammerInf_self_powerSeries` (cités, non réénoncés),
    plus un `example` qui applique le théorème pentagonal de la bibliothèque au terme `(X; X)_∞` de ce fichier :
@@ -79,7 +81,7 @@ Depuis ce répertoire (ou depuis la copie de travail sur le disque de données,
 ```bash
 elan toolchain install leanprover/lean4:v4.36.0   # si besoin
 lake exe cache get                                # oléans de Mathlib, ne pas compiler Mathlib
-nice -n 19 env LEAN_NUM_THREADS=2 lake build QSeriesBridge
+nice -n 19 env LEAN_NUM_THREADS=2 lake build QSeriesBridgeV436
 ```
 
 Le premier `lake build` compile la bibliothèque `RogersRamanujan` (92 fichiers ; environ 2 min 40 s sur 2

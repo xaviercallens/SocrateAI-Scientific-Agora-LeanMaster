@@ -19,7 +19,7 @@ la même que dans `hasSum_qPochhammerInf_self_powerSeries`.
 open PowerSeries
 open scoped QTheory PowerSeries.DiscreteTopology
 
-namespace QSeriesBridge
+namespace QSeriesBridgeV436
 
 /-! ## 1. Les énoncés de la bibliothèque se résolvent -/
 
@@ -145,17 +145,17 @@ theorem p24_infinite_product : ∀ n, n ≤ 5 →
   coeff_bInv_pow24_of_congr _ isUnit_qPochhammerInf
     (trans6 X_pow_six_dvd_qPochhammerInf_sub X_pow_six_dvd_qPochhammer_six_sub)
 
-end QSeriesBridge
+end QSeriesBridgeV436
 
 /-! ## 4. Audit des axiomes -/
 
-#print axioms QSeriesBridge.trans6
-#print axioms QSeriesBridge.mul_congr6
-#print axioms QSeriesBridge.X_pow_six_dvd_qPochhammer_sub
-#print axioms QSeriesBridge.X_pow_six_dvd_qPochhammerInf_sub
-#print axioms QSeriesBridge.X_pow_six_dvd_qPochhammer_six_sub
-#print axioms QSeriesBridge.pow24_mul_Q24
-#print axioms QSeriesBridge.coeff_bInv_pow24_of_congr
-#print axioms QSeriesBridge.p24_infinite_product
+#print axioms QSeriesBridgeV436.trans6
+#print axioms QSeriesBridgeV436.mul_congr6
+#print axioms QSeriesBridgeV436.X_pow_six_dvd_qPochhammer_sub
+#print axioms QSeriesBridgeV436.X_pow_six_dvd_qPochhammerInf_sub
+#print axioms QSeriesBridgeV436.X_pow_six_dvd_qPochhammer_six_sub
+#print axioms QSeriesBridgeV436.pow24_mul_Q24
+#print axioms QSeriesBridgeV436.coeff_bInv_pow24_of_congr
+#print axioms QSeriesBridgeV436.p24_infinite_product
 #print axioms jacobi_triple_product
 #print axioms hasSum_qPochhammerInf_self_powerSeries
