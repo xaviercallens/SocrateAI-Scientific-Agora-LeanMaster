@@ -1,0 +1,1 @@
+import QSeriesBridge.Bridge

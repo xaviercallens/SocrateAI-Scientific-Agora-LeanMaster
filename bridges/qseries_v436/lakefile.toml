@@ -1,0 +1,25 @@
+name = "QSeriesBridge"
+version = "0.1.0"
+defaultTargets = ["QSeriesBridge"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Mathlib pinned to the exact commit used by the RogersRamanujan manifest
+# (tag v4.36.0), so that `lake exe cache get` applies.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# AxiomMath/RogersRamanujan: NO licence file. Referenced as a Lake git
+# dependency only; none of its source is copied into this project.
+[[require]]
+name = "RogersRamanujan"
+git = "https://github.com/AxiomMath/RogersRamanujan"
+rev = "dd2ad2fe532b84a189812a30e3d3aec15a87eb60"
+
+[[lean_lib]]
+name = "QSeriesBridge"
