@@ -36,3 +36,4 @@ Columns: step | UTC | CPU seconds (self + children, getrusage) | cumulative CPU 
 | tool test t3 (per-mode timing; partial B(tau_S,g) at J=10, 640, T=200; see D6) | 2026-12-06 09:01 | 130.0 | 0.2957 | tool test, wall-time upper estimate |
 | tool test t4 (MultiEval vs Evaluator) | 2026-12-06 09:05 | 60.0 | 0.3123 | tool test, wall-time upper estimate |
 | tool test t5 (tail bound vs T table, J=10, 640, 2560; no sums) | 2026-12-06 09:13 | 600.0 | 0.4790 | tool test, wall-time upper estimate |
+| tool tests: R-inf smoke tests (tau_S coefficient only, no B(tau_S,g)) | 2026-12-06 09:54 | 40.0 | 0.4901 | tool test, wall-time upper estimate |
