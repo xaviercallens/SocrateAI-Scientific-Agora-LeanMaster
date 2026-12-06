@@ -74,9 +74,21 @@ Cette transcription est une lecture d'agent (Tier C) d'un texte Tier L ; elle do
 
 **C.4 est une annexe de démonstration analytique. Elle ne contient aucun calcul numérique, aucun tableau, aucune figure et
 aucune valeur de N.** Toutes ses conclusions sont des bornes ou des comportements asymptotiques dont les constantes ne sont
-jamais fixées (C0, C1, Cϵ, c, C, cb,τ,L, et les O_L(·), o_L(·)). Les mots « numeric », « table », « simulat » n'apparaissent
-dans aucune des trois versions (recherche dans les trois `.txt`). Conséquence directe : **il n'y a pas de « valeur de
+jamais fixées (C0, C1, Cϵ, c, C, cb,τ,L, et les O_L(·), o_L(·)). Conséquence directe : **il n'y a pas de « valeur de
 l'article » à reproduire.** Une « réplication sous doublement de N » ne peut porter que sur une *loi d'échelle* en N.
+
+Recherche complète (sans troncature) de `numeric|simulat|\btable\b|\bplot` dans les trois `.txt` : v1 aucune occurrence ;
+v2 l. 6603 (« The numerical factor is independent of the coefficients vj », annexe F) et l. 6911 (titre d'une référence) ;
+v3 l. 7290 et l. 7592 (les mêmes), plus l. 4655 (§7.5, S-matrice : « we can solve the null constraints of Appendix B
+numerically on a grid », suivi de « We leave this calculation to future work », l. 4661). Aucune n'est dans C.4.
+
+**Seule figure de l'article qui trace une quantité contre une coupure** : Figure 21 (v3 l. 2417–2435, v2 l. 2418–2436, §4.6).
+Elle compare (a) en gravité le rapport de lapse N(ϵ, y)/N(v, y) = e^{−Ξy(v)} et (b) les croissances g²b⁴Λ⁹_UV (champ
+scalaire) et e²b⁴Λ⁵_UV (QED) de (F.24) : « We normalize each curve at the reference momentum cutoff and both axes are
+logarithmic » (v3 l. 2434–2435). Lecture d'agent (Tier C) : courbes de lois de puissance normalisées, schématiques ; elle ne
+montre ni le terme à deux boucles a2,N,L ni la coupure radiale N, et elle est hors de C.4. Il est seulement *possible* que le
+mémo ait eu en tête autre chose que (4.19c) en écrivant « réplication numérique » ; le mémo étant absent, on ne peut pas le
+savoir.
 
 ### 2.2 Les deux résultats de C.4 et leur usage dans le texte principal
 
@@ -132,7 +144,8 @@ one for |d − (1 − ϵ)| < δ/2 and equals one thereafter. These profiles are 
   v3 l. 5920) : **absentes du texte**.
 - Forme explicite des sources quadratique, cubique et quartique au-delà de ce qui est cité au §2.2 : renvois à (A.43)–(A.48)
   et (C.20) ; la reconstruction complète de a2,N,L à partir du texte n'a **pas** été tentée dans ce brouillon (voir §3.1, étape 0).
-- Toute valeur numérique, tout code, toute donnée : **absents du texte**.
+- Toute valeur numérique, tout code, toute donnée pour C.4 ou (4.19) : **absents du texte** (la Figure 21 trace des lois de
+  puissance normalisées hors C.4, voir §2.1).
 
 ## 3. Protocole de réplication proposé (proposition à valider par Xavier)
 
@@ -180,7 +193,7 @@ périmètre de `prereg-wp6-v1`**, à reprendre dans un pré-enregistrement sépa
 | ζ, u, ψ | fonctions plateau C^∞ standard (exp(−1/(1 − t²)) recentrée), supports exactement ceux du texte | le texte n'impose que régularité et support |
 | J | J ∈ {8, 16} | « large but fixed » (l. 5978) ; deux valeurs pour voir si le signe dépend de J |
 | s | traitement symbolique de l'ordre 1/s² (coefficient extrait exactement), pas de valeur de s | (4.19a) est un développement en 1/s |
-| GN, ℏ, A, ϱS | unités ℏ = 1, ϱS = 1 ; GN n'entre que par s et cy, fixés par le choix d'unités, à consigner | le texte ne fixe rien |
+| GN, ℏ, A, ϱS | unités ℏ = 1 ; A et ϱS : valeurs à fixer au gel (proposition : ϱS = 1, A = 4π, à condition que l'étape 0 confirme la relation entre A et ϱS dans le texte) | le texte ne fixe rien. Calcul d'agent (Tier C, à vérifier) : avec cy = 16πGN/(ϵ²ϱS²) (l. 5879) et s = A/(4GNℏ) (l. 2065), cy ℏ s = 4πA/(ϵ²ϱS²), donc GN s'élimine de k_y et a2,N,L dépend de A et ϱS |
 
 ### 3.3 Arithmétique et logiciel
 
@@ -208,9 +221,11 @@ périmètre de `prereg-wp6-v1`**, à reprendre dans un pré-enregistrement sépa
 
 - **Contrôle positif** : remplacer la contraction par un poids planté exactement égal à n (resp. n²) ; le pipeline doit
   rendre N(N + 1)/2 exactement en rationnels et p̂ → 2 (resp. 3) aux tolérances du §4.
-- **Contrôle négatif** : annuler l'insertion τS′ (u ≡ 0 dans la partie quartique). Le texte dit que le terme en N² vient de
-  cette insertion (l. 5965–5967 et 5977) ; le pipeline ne doit alors **pas** trouver p̂ ≈ 2 (attendu : p̂ ≤ 1 + 0,2 au
-  triplet principal). Second contrôle négatif : poids planté 1/n (croissance en log N), p̂ doit tendre vers 0.
+- **Contrôle négatif** : supprimer seulement la contraction (C.27) qui multiplie τS′ dans la source quartique, en gardant
+  la source quadratique (mettre u ≡ 0 tuerait aussi la source quadratique, donc a2 ≡ 0 et p̂ = log₂(0/0) indéfini). Le texte
+  dit que le terme en N² vient de cette contraction (v3 l. 5965–5967 et 5977) ; attendu : |a2,N,L|/N² → 0 le long de la
+  grille (décroissance monotone sur les trois derniers doublements), et non une valeur de p̂. Second contrôle négatif :
+  poids planté 1/n (croissance en log N), p̂ doit tendre vers 0.
 - Si un contrôle échoue, aucun résultat P2 n'est rapporté ; verdict « non concluant (outillage) ».
 
 ## 4. Issues pré-enregistrées (proposition à valider par Xavier)
