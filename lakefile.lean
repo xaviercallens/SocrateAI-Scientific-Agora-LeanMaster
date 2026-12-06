@@ -59,6 +59,13 @@ lean_lib «DualScaleStream2» where
 lean_lib «DualScaleP0» where
   roots := #[`DualScaleP0]
 
+-- === P1 #7 of the owner's work plan: q-series bridge (form A, Mathlib only) ===
+-- Statements frozen by the owner on 2026-12-06 in `QSeriesBridge/Statements.lean`; agents add proofs and controls only.
+-- Not a default_target; build with `lake build QSeriesBridge`.
+
+lean_lib «QSeriesBridge» where
+  roots := #[`QSeriesBridge]
+
 -- === Stream 3: micro/macro dual-scale cosmology pilot ===
 -- Separate `lean_lib` so a Stream 3 failure never turns Streams 1/2 red; imports neither.
 -- Not a default_target until it builds clean; build with `lake build DualScaleCosmology`.
