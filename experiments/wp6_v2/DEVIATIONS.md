@@ -68,3 +68,39 @@ of §5.1.
 - No choice, grid point or threshold was changed afterwards (§5.3).
 - The only later decisions are execution decisions on tails and CPU (D7). They are written below, before the first
   grid run.
+
+## D7 — The S1.6 tail rule (tail < 10⁻³⁰ |𝔅|) is not reachable within the CPU cap. Execution rule fixed before any grid run.
+
+Recorded 2026-12-06 ~09:30 UTC, before the first stage-6 grid run. The only 𝔅(τ_S, g) values seen before this are the
+timing-test partial sums of D6.
+
+**Cause.** The protocol's tail plan (S1.6) assumed that every mode coefficient decays like C_k/|m − J|^k. That holds for
+α_m[τ_S], β_m[τ_S] and β_m[g]. It does not hold for α_m[g], which carries the m-independent term
+(ϵ/2)φ_m(0)∫g/(1 − r)² dr. This is the Q(0) piece of the S1.1 map: the formula's Q(a) equals Q(0). It is nonzero for
+g = F_ϵτ_S′; it vanishes only for τ_S (P6).
+- With absolute-value tail bounds, the SQ_tg tail therefore falls only like T⁻⁷. Example at J = 640: 1.3e-88 at
+  T = 10⁴, 5.7e-92 at T = 3·10⁴, 1.2e-95 at T = 10⁵, in unnormalised units.
+- The other three tails fall like T⁻¹³ or faster.
+- Applying the literal rule to 𝔅 = 𝔅_Q + κ²𝔅_P (the P part dominates on the κ range) needs T ≈ 5·10⁴–10⁵ per point,
+  against the protocol's estimate of T ≈ 10³.
+- With the measured cost of 32 ms per mode for all four coefficients (shared-trig evaluator, one core), that is
+  30–60 CPU-min per point. The 17 certified points of R0, R1 and R2 then need 9–17 CPU-h, at or above the 16 h cap.
+
+**Execution rule, fixed now:**
+1. The rule is applied literally on 𝔅, not separately on SQ and SP. The tail on 𝔅(κ) is
+   (2/D)[tail_SQ + κ²(ϵ/2)² tail_SP], and it must be < 10⁻³⁰ |𝔅(κ)| at κ ∈ {κ₀/4, κ₀, 4κ₀}, for both the (τ_S, g)
+   pair and the (τ_S, τ_S) pair. 𝔅 is affine in κ², so the two ends decide the sign over the range.
+2. T starts at 2000 and grows by ×1.6 until the rule holds or the point's CPU allotment is used up.
+3. **Allotment: 45 CPU-min per certified point.** Budget arithmetic: 16 h − 0.48 h used − 2 h reserved for R∞ = 13.5 h,
+   divided by 17 points (R0: 9, R1: 4, R2: 4).
+4. Order as frozen (§5.1): R0 by increasing K, then R1 (G_haut), then R2 (G_haut).
+5. At each point the result records whether the rule was met (`tail_rule_met`) and the achieved ratio tail/|𝔅|.
+   - A sign counts as "certified in the sense of §4" when the enclosure, tail included, excludes 0.
+   - When the rule is not met, the report says "T-rule of S1.6 not met, ratio X". It does not say that S1.6 was executed
+     as pre-registered.
+6. If the cap ends the run, that is motive (d) of §4 under §5.2.
+
+**Not done this session (options for the owner or for `prereg-wp6-v3`).** Each would remove the problem, but each is new
+code and arguably a change of method:
+- Abel or summation-by-parts tail bounds for the c₀ family, which oscillates in m.
+- A position-space closed form for Cov(Q(0), V[τ_S]), using the kernel −(1/D) ln|2 sin(πr/2D)|.

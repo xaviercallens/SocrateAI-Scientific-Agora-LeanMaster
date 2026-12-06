@@ -254,7 +254,7 @@ class Evaluator:
             for e, ders in Ds.items():
                 for j, sp in enumerate(ders):
                     for k, (x, y) in sp.items():
-                        C = 2 * (mag(x) + mag(y)) * mag(Dinv ** (j + 1))
+                        C = (2 * (iv.mpf(mag(x)) + iv.mpf(mag(y))) * Dinv ** (j + 1)).b   # rigorous upper bound
                         terms.append((C, k, j + 1))
         return normalise_terms(terms, self.Dfac)
 
@@ -277,8 +277,17 @@ def normalise_terms(terms, Dfac):
     return out
 
 
+def merge_terms(ts):
+    """sum the constants of terms with equal (k, p), rounding upwards"""
+    acc = {}
+    for c, k, p in ts:
+        acc[(k, p)] = acc.get((k, p), iv.mpf(0)) + iv.mpf(c)
+    return [(v.b, k, p) for (k, p), v in acc.items()]
+
+
 def mul_terms(t1, t2):
-    return [(c1 * c2, k1 + k2, p1 + p2) for (c1, k1, p1) in t1 for (c2, k2, p2) in t2]
+    t1, t2 = merge_terms(t1), merge_terms(t2)
+    return merge_terms([((iv.mpf(c1) * iv.mpf(c2)).b, k1 + k2, p1 + p2) for (c1, k1, p1) in t1 for (c2, k2, p2) in t2])
 
 
 def tail_sum_bound(terms, J, M):

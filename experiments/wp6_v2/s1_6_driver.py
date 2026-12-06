@@ -159,3 +159,112 @@ def assemble(inst, res, dps):
 
 def ivs(x):
     return [mpmath.nstr(x.a, 20), mpmath.nstr(x.b, 20)]
+
+
+# ------------------------------------------------------------------ grid driver (stage 6): MultiEval + literal tail rule (D7)
+from wp6lib import MultiEval, merge_terms
+
+
+class ModeBatch:
+    """alpha_m[tau_S], beta_m[tau_S], alpha_m[g], beta_m[g] at one J, with shared trig (MultiEval).
+    alpha_m[g] includes the m-independent Q(0) constant c0[g] and, like beta_m[g], the Taylor-remainder error."""
+
+    def __init__(self, cfs, inst, J, dps, N):
+        self.J, self.inst, self.dps = J, inst, dps
+        self.ea, self.eb, ec0, self.einfo = g_error_models(inst, J, N, dps)
+        order = [cfs['alpha_tau'], cfs['beta_tau'], cfs['alpha_g'], cfs['beta_g']]
+        self.me, self.c0, self.Dfac = {}, {}, {}
+        for d in sorted({dps, 200}):
+            iv.dps = d
+            D = inst.D
+            Dfac = iv.pi * D.denominator / D.numerator
+            Le = iv.log(iv.mpf(inst.eps.numerator) / inst.eps.denominator)
+            self.me[d] = MultiEval(order, Dfac * J, Le, Dfac, J)
+            self.c0[d] = enclose(Evaluator(cfs['q0_g'], Dfac * J, Le, Dfac, J).value(1), ec0)
+            self.Dfac[d] = Dfac
+        iv.dps = dps
+        # tail terms (old Evaluator path, base precision)
+        self.tails = {}
+        for name, cf in (('at', cfs['alpha_tau']), ('bt', cfs['beta_tau']), ('ag', cfs['alpha_g']), ('bg', cfs['beta_g'])):
+            iv.dps = dps
+            E = Evaluator(cf, self.Dfac[dps] * J, iv.log(iv.mpf(inst.eps.numerator) / inst.eps.denominator), self.Dfac[dps], J)
+            ts = E.tail_terms(J)
+            if name == 'ag':
+                ts.append((mag(self.c0[dps]), 0, 0))
+            err = self.ea if name == 'ag' else (self.eb if name == 'bg' else {})
+            for k, C in err.items():
+                Ck = (iv.mpf(C) * (self.Dfac[dps] ** k if k >= 0 else 1 / self.Dfac[dps] ** (-k))).b
+                ts.append((Ck, k, 0) if k >= 0 else (Ck, 0, -k))
+            self.tails[name] = merge_terms(ts)
+
+    def values(self, m):
+        d = 200 if (abs(m - self.J) <= 8 or m <= 8) else self.dps
+        iv.dps = d
+        at, bt, ag, bg = self.me[d].values(m)
+        ag = ag + self.c0[d]
+        wv = self.Dfac[d] * m
+        for errs, idx in ((self.ea, 2), (self.eb, 3)):
+            e = iv.mpf(0)
+            for k, C in errs.items():
+                e += iv.mpf(C) * (wv ** k if k >= 0 else 1 / wv ** (-k))
+            if idx == 2:
+                ag = enclose(ag, e.b)
+            else:
+                bg = enclose(bg, e.b)
+        iv.dps = self.dps
+        return at, bt, ag, bg
+
+
+def certified_sums_v2(batch, inst, J, dps, cpu_allot_s, T0=2000, rel_target=mpmath.mpf('1e-30'), log=print):
+    """Partial sums to M = J + T; T grows x1.6 until the literal S1.6 rule holds:
+       tail on B(kappa) = (2/D)[tail_SQ + kappa^2 (eps/2)^2 tail_SP] < 1e-30 |B(kappa)| at kappa in {kappa0/4, kappa0, 4 kappa0},
+       for the (tau_S, g) pair and the (tau_S, tau_S) pair; or until the CPU allotment of this point is used (D7)."""
+    iv.dps = dps
+    acc = {k: iv.mpf(0) for k in ('SQ_tg', 'SP_tg', 'SQ_tt', 'SP_tt')}
+    half = lambda ts, dk, dp: [(c / 2, k + dk, p + dp) for c, k, p in ts]
+    tl_terms = {'SQ_tt': half(mul_terms(batch.tails['at'], batch.tails['at']), 0, 1),
+                'SP_tt': half(mul_terms(batch.tails['bt'], batch.tails['bt']), 1, 0),
+                'SQ_tg': half(mul_terms(batch.tails['at'], batch.tails['ag']), 0, 1),
+                'SP_tg': half(mul_terms(batch.tails['bt'], batch.tails['bg']), 1, 0)}
+    D = iv.mpf(inst.D.numerator) / inst.D.denominator
+    e = iv.mpf(inst.eps.numerator) / inst.eps.denominator
+    k0 = 16 * iv.pi ** 2 / e ** 2
+    kap = {'k0/4': k0 / 4, 'k0': k0, '4k0': 4 * k0}
+    c0 = time.process_time()
+    m, T = 0, T0
+    hist = []
+    while True:
+        M = J + T
+        while m < M:
+            m += 1
+            at, bt, ag, bg = batch.values(m)
+            acc['SQ_tt'] += at * at / (2 * m)
+            acc['SP_tt'] += bt * bt * m / 2
+            acc['SQ_tg'] += at * ag / (2 * m)
+            acc['SP_tg'] += bt * bg * m / 2
+        tl = {k: tail_sum_bound(v, J, M) for k, v in tl_terms.items()}
+        ratios = {}
+        for pair in ('tg', 'tt'):
+            for kn, kv in kap.items():
+                w = kv ** 2 * (e / 2) ** 2
+                B = (2 / D) * (acc['SQ_' + pair] + w * acc['SP_' + pair])
+                tB = ((2 / D) * (tl['SQ_' + pair] + w * tl['SP_' + pair])).b
+                lowmag = min(abs(B.a), abs(B.b)) if (B.a > 0 or B.b < 0) else mpmath.mpf(0)
+                ratios[f'{pair}@{kn}'] = (tB / lowmag) if lowmag > 0 else mpmath.inf
+        worst = max(ratios.values())
+        used = time.process_time() - c0
+        hist.append({'M': M, 'cpu_s': round(used, 1), 'worst_tail_ratio': mpmath.nstr(worst, 3)})
+        log(f'  J={J} M={M} worst tail/|B| = {mpmath.nstr(worst, 3)}  cpu {used:.0f}s')
+        if worst < rel_target:
+            met = True
+            break
+        per_m = used / m
+        remaining_m = int((cpu_allot_s - used) / per_m) if per_m > 0 else 0
+        if remaining_m < 50:
+            met = False
+            break
+        T = min(int(T * 1.6), (m + remaining_m) - J)
+    res = {k: enclose(acc[k], tl[k]) for k in acc}
+    return res, {'M': M, 'T': M - J, 'tails': {k: str(v) for k, v in tl.items()}, 'tail_rule_met': met,
+                 'tail_ratios': {k: mpmath.nstr(v, 5) for k, v in ratios.items()}, 'history': hist,
+                 'partial': {k: [str(v.a), str(v.b)] for k, v in acc.items()}}
