@@ -1,5 +1,5 @@
 {
- "_comment": "Owner's decision D-1 (2026-12-05, 'Liste d'exclusion explicite'): exceptions to the rule 'pas d'axiom' (docs/RAPPORT_CLAUDE_CODE_2026-12.md section 0). Only planted negative controls for auditors (R4) and vendored third-party code that is not built (R5) are excluded. Any other `axiom` declaration in a listed repository is a violation; checked by tools/check_axiom_exclusions.py. Source: docs/AXIOM_INVENTORY_2026-12-05.md. Changing this list needs an owner decision.",
+ "_comment": "Owner's decision D-1 (2026-12-05, 'Liste d'exclusion explicite'): exceptions to the rule 'pas d'axiom' (docs/RAPPORT_CLAUDE_CODE_2026-12.md section 0). Excluded: planted negative controls for auditors (R4), vendored third-party code that is not built (R5), and retracted files out of the build (R6, Simulator only, decided 2026-12-05). Any other `axiom` declaration in a listed repository is a violation; checked by tools/check_axiom_exclusions.py. Source: docs/AXIOM_INVENTORY_2026-12-05.md. Changing this list needs an owner decision.",
  "decided": "2026-12-05",
  "repositories": {
   "S1": {
@@ -205,8 +205,171 @@
   },
   "Simulator": {
    "github": "xaviercallens/SocrateAI-Scientific-DualScaleSimulator",
-   "excluded": [],
-   "_note": "No exclusion decided. The 27 axioms of proofs/BuscherRules.lean and proofs/LeanscratchDB/HoloAlg.lean are retracted and out of the build after Simulator PR #19 (F6, 2026-12-05) but still present, so the checker reports them until the owner decides: delete the files, or exclude them as retracted."
+   "excluded": [
+    {
+     "id": "SIM-01",
+     "path": "proofs/BuscherRules.lean",
+     "name": "inv_inv",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-02",
+     "path": "proofs/BuscherRules.lean",
+     "name": "buscher_cross_inv",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-03",
+     "path": "proofs/BuscherRules.lean",
+     "name": "buscher_gmunu_inv",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-04",
+     "path": "proofs/BuscherRules.lean",
+     "name": "buscher_Bmunu_inv",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-05",
+     "path": "proofs/BuscherRules.lean",
+     "name": "Phi_inv",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-06",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "K3",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-07",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "T2",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-08",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "K3xT2",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-09",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "Db",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-10",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "FM_transform",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-11",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "M",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-12",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "H_Flux",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-13",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "pi_star",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-14",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "TwistedKTheory",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-15",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "twisted_k_theory_iso_fn",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-16",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "sum_sixteen_const",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-17",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "sum_sixteen_zero",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-18",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "Hom",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-19",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "K_Zero",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-20",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "k_add",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-21",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "K_class",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-22",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "grothendieck_relation",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-23",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "K3",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-24",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "int_tr_F_wedge_F",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-25",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "int_omega_wedge_omega_bar",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-26",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "pi_sq",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    },
+    {
+     "id": "SIM-27",
+     "path": "proofs/LeanscratchDB/HoloAlg.lean",
+     "name": "atiyah_singer_k3",
+     "reason": "retracted, out of the build (R6): F6 of 2026-12-05, Simulator PR #19; kept with a dated header because published papers and audits cite the path"
+    }
+   ],
+   "_note": "R6 decided by the owner on 2026-12-05 (\"Garder, exclus comme retractes\"): the two files are out of the build since Simulator PR #19 (ba0c0ec) and keep their retraction header."
   },
   "LeanFlow": {
    "github": "xaviercallens/SocrateAI-Scientific-Agora-LeanFlow",
