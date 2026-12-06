@@ -1,0 +1,18 @@
+# Outputs of the WP6 v2 pre-tag sizing scripts (2026-12-06), run with: nice -n 19 ~/venv/bin/python -I <script> [k]
+# python 3.10.12, sympy 1.14.0; sizing and tool checks only, no sum over modes, no assembly of B or c
+## linear_map_check.py
+PDE residual = 0
+Z - Q on hypotenuse = 0
+(d_r+d_l)Z - c_y P on hypotenuse = Piecewise((0, (omega > 0) | (omega < 0)), (-c_y*p*cos(omega*r) + c_y*p + 2*q*cos(omega*r)/epsilon - 2*q/epsilon, True))
+## second_order_sizing.py
+source T*S: terms = 34  (contains 1/T factors: True )
+after xi-integral: terms = 88 (3.1 s)
+one 1/Tp term integrates to special functions: ['Ci', 'Si', 'cos', 'sin'] (3.6 s)
+## term_count.py 2 / 4 / 8
+k=2: alpha_m(J) 148 terms (6 frequencies), beta_m(J) 48 terms (6 frequencies); 3.8 s
+k=4: alpha_m(J) 220 terms (6 frequencies), beta_m(J) 72 terms (6 frequencies); 8.1 s
+k=8: alpha_m(J) 364 terms (6 frequencies), beta_m(J) 120 terms (6 frequencies); 22.4 s
+## sha256
+c4978aa0fde5bcb01c7cc2ef93e10a96896c1af074e34be1b455e8032135fe7e  linear_map_check.py
+3de7708cdb779394209104d1c9977153d26b97a1b8d0f3fe533190b161b694ac  second_order_sizing.py
+db551a4628b0425f02108f6df8387d71cbf98c9fd2ab1473573bbefadcc6cc83  term_count.py
