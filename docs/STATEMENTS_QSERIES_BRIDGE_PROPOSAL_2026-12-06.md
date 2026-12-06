@@ -1,6 +1,8 @@
 # Pont q-séries (P1 #7) : énoncés proposés au gel, 6 décembre 2026
 
-**Statut : PROPOSÉ, NON GELÉ.** Le plan de travail (`docs/RAPPORT_CLAUDE_CODE_2026-12.md`, §2 point 7 et prompt « Agent
+*Note datée du 2026-12-06 : la forme A a été **GELÉE** par Xavier (« Geler + contrôle sur l'exposant »), dans le module `QSeriesBridge/` ; voir son README. La forme B reste une proposition.*
+
+**Statut initial : PROPOSÉ, NON GELÉ.** Le plan de travail (`docs/RAPPORT_CLAUDE_CODE_2026-12.md`, §2 point 7 et prompt « Agent
 Q-séries » au §3) demande d'importer la bibliothèque de q-séries épinglée, puis de réécrire le produit qui donne 1, 24, 324, 3200 sous
 forme de théorème, avec un contrôle négatif. On vise le Tier A pour l'arithmétique seulement ; rien n'est dit sur les trous noirs.
 Ce document propose des énoncés à Xavier. Aucun n'entre dans la bibliothèque avant son gel, et aucune preuve n'est commitée ici.
