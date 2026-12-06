@@ -21,6 +21,15 @@ Open protocol issues: `DEVIATIONS.md` (D1 blocks the S1.7 mapping to c and any S
 | 8 | R1, R2 (G_haut, same runner), R3 (κ range: in every grid point), R4 (factor 81, structural) | queued in `run_grid.sh` | `results/R1_grid.json`, `results/R2_grid.json` |
 | 9 | R∞ (uncertified quadrature) | todo | |
 
+## Results so far (Tier X: interval enclosures; mapping to c conditional on M¹ = 0, disputed by D1)
+
+| set | K | J | 𝔅(τ_S, g)(κ₀), normalised up to the factor 1/s | sign on [κ₀/4, 4κ₀] (R3) | P5 | M | T-rule (D7) | CPU |
+|---|---|---|---|---|---|---|---|---|
+| R0 | 1/4 | 10 | [−9.25424298917671503871e-63, −9.25424298917671503871e-63] (enclosure width ≈ 7e-82) | − (𝔅_Q < 0 and 𝔅_P < 0 separately) | pass | 80 984 | not met: worst tail/|𝔅| = 6.0e-28 (at κ₀/4) | 45 min |
+
+Read: 𝔅(τ_S, g) is certified negative at K = 1/4, tail included, on the whole κ range. *If* M¹ = 0 (D1), this means
+c^{(C.27)}(10) > 0, which is the sign stated in (4.19c). This is one grid point, not a verdict.
+
 ## Next step
 
 1. Check whether the grid runner is alive: `pgrep -af stage6_grid`; progress: `tail -f /mnt/disks/disk-socrateai-local-1/leanmaster/wp6_v2/grid.log`.
