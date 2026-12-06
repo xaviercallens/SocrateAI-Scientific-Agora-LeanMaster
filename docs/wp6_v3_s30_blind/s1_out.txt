@@ -1,0 +1,19 @@
+F_eps(r) = -r*log(-epsilon) + r*log(r - 1) - r - log(r - 1) + I*pi
+dF/dr = log((1 - r)/epsilon)  (= -ln(eps) + ln(1-r) >= 0 for r <= 1-eps)
+per-mode coefficient of min(r,x)/(1-x): B_L2*epsilon**2*n*(c_y**2*hbar**2*s**2 + omega_1**2)/(16*D*s)
+c_y hbar s = 4*pi*A/(epsilon**2*rho_S**2)
+a2 (d2-contraction part) = B_tg*N*k*(N + 1)
+parallel-transport first variation of H^a at z=0: [Q2*b, -Q1*b]   (compare 2(-M2, M1)/v^2, l.5943)
+g(0)_ab dz^a dH^b = -Q1*b*dz2 + Q2*b*dz1
+PASS  kernel_min(s**3 + 2*s)
+PASS  kernel_min(exp(s))
+PASS  kernel_min(s*sin(3*s))
+PASS  F_closed_form
+PASS  F(0)=0
+PASS  dF/dr>=0 numerically
+PASS  delta_h
+PASS  k_y_match
+PASS  cy_hbar_s_G_free
+PASS  a2_leading = k*B(tau,g)
+PASS  c = -(k/2) d a1
+PASS  transport_antisymmetric
