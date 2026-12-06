@@ -60,3 +60,11 @@ c^{(C.27)}(10) > 0, which is the sign stated in (4.19c). This is one grid point,
    Tier C.
 8. Owner decisions pending: D1 (M¹ reading; cross term ⟨M V[τ_S]⟩⟨M V[g]⟩ for v3) and D7 (tail rule; Abel or
    kernel tail methods for v3).
+
+## 2026-12-06 21:02 UTC: grid finished; stage 7 assembled (coordinator)
+
+- The R0 (K = 1/4 … 64), R1 and R2 (K = 8 … 64) grids are complete. Following D8, no R∞ was run. Results are in `results/R*_grid.json`, and `stage7_assemble.py` (exit 0) wrote them to `results/results.json`.
+- In every grid point of R0, R1 and R2, 𝔅(τ_S, g) is certified < 0 on [κ₀/4, 4κ₀], and P5 holds. 𝔅/J stabilises: the relative variation is 3.4 % from K = 8 to 16 (R0, R1) and 4.4 % (R2), and smaller beyond.
+- The S1.6 tail rule (D7) is met at some points only; see `T-rule` in the stage-7 output.
+- **Verdict: SUSPENDED (D1).** D1 has been confirmed independently. No SUCCÈS/ÉCHEC label is attached. The corrected question is taken up by `prereg-wp6-v3` (LeanMaster #19, frozen 2026-12-06), which reuses these 𝔅 enclosures as inputs, checked by control C1.
+- Tier X (certified interval enclosures of a Tier C formula). Nothing here bears on quantum gravity.
