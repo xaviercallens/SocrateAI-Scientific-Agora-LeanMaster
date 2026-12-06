@@ -117,7 +117,7 @@ def check_real(tp):
 def ring_eval_r(p, x):
     """substitute r = x (Fraction) exactly"""
     x = Fraction(x)
-    return p.evaluate(r, QQ_I(QQ(x.numerator, x.denominator), 0)) if p.degree(r) >= 0 else p
+    return p.subs(r, QQ_I(QQ(x.numerator, x.denominator), 0)) if p != 0 else p
 
 
 class ClosedForm:
