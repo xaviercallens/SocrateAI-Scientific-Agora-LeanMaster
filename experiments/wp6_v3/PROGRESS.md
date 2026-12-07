@@ -12,3 +12,9 @@ CPU: `CPU_LEDGER.md` (cap 16 h). Deviations and readings: `DEVIATIONS.md`.
 | # | stage | status | output |
 |---|---|---|---|
 | 0 | setup: config.json, ENV.txt, ledger, DEVIATIONS V3-D1…D10 | done | this commit |
+
+## 2026-12-07: run complete
+- Grid R0/R1/R2: K ≤ 64 done after V3-D14/V3-D15 (4d1d31d).
+- R∞ tool check (ae1c8df), then R∞ K = 8, 16, 32.
+- Assembly gives **SUCCÈS (instance)** with the mention V3-D14/V3-D15.
+- CPU used: 3.54 h of 16 h. Summary: `RESULTS.md`.
