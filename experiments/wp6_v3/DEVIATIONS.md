@@ -131,3 +131,52 @@ as the sums themselves at T = 2000. The cross sums therefore use the term-by-ter
 |b̂_m| ≤ Σ_j √(2/D)(π/D)³ C_j m^{−(p_j − k_j − 3)} ≤ Σ_j … (m − J)^{−(p_j − k_j − 3)} (each exponent ≥ 4), i.e.
 `BHat.tail_terms_bh()`. It is still rigorous and still "read on the closed form"; only the tail bound sharpens. 𝔪 keeps the
 literal S3.2 formula C_b²/(2·7·T⁷) (T = 20000; μ_𝔪 ≈ 2.8·10⁻⁸ in R0, 2.8·10⁻⁸ in R1).
+
+## V3-D12 — Resume after the stall: code review fixes. Recorded 2026-12-07 ≈ 02:25 UTC, before any evaluation of 𝔠_Q, 𝔠_P, 𝔇 or 𝒮 corrected.
+
+The first run agent stalled after 22:20 UTC on 2026-12-06; the coordinator saved its uncommitted files unreviewed as WIP
+commit `975b083`. A second run agent reviewed `v3lib.py` and `stage3_grid.py` against the frozen protocol before running
+them. Nothing below changes a choice, the grid, a threshold, R7 or a verdict definition; the fixes are code-level.
+
+1. **C3 could fail spuriously.** `assemble3` computed s²𝒮/2 with dependency-aware squares (`x ** 2`) but 𝔇 with products
+   (`x * y`). With g's coefficients replaced by τ_S's, C3 requires a bit-identical result (V3-D7). For an interval x that
+   contains 0 (the Tier C prediction for 𝔠_P[τ_S], §1.4.1), mpmath gives x ** 2 = [0, max] but x * x = [ab, max]: the two
+   differ, and C3 would have failed for a reason that is not a tool error. Fix: s²𝒮/2 is computed with plain products in
+   the same operation order as 𝔇 (x * x is a rigorous, at most slightly wider, enclosure of x²). The C6 general assembly
+   uses the same products. This can only widen the enclosure of s²𝒮/2 (C2 is harder to pass, not easier).
+2. **The 120-digit rise did not reach b̂_n.** `BHat` was built once at 60 digits, so a rise to 120 digits (R7.5) would
+   have left b̂_n (n > 8) at 60 digits. Fix: one `BHat` per working precision.
+3. **Gate V3-D8 strengthened.** The gate now also requires `stage1_tool_controls.json` all-pass and C9 passed (R0 and the
+   current set), in addition to the controls at R0 K = 1/4 and 8 and C2 at every R0 point K ≤ 8.
+
+Reviewed and kept as written (checked against §1.1 and v2's `s1_6_driver`): the hat normalisations (√(2/D) per
+α, β; ϵ/4 in 𝔠_P; (2/D)(ϵ/2)² in 𝔅_P), the tail-term lists (1/m ≤ 1/(m − J) for m > J), the R7 schedule and stopping
+rule, C1 (bit-wise 𝔪𝔅 with 𝔠 ≡ 0, and intersection with v2 at K = 1/4 and 8), C4 (coefficient-level negation and zero
+family with zero tails), C6 (unequal n = 0 widths; the general one-loop formula was re-derived by this agent:
+s²𝒮/2 = (𝔪₁𝔅₂ + 𝔪₂𝔅₁)/2 − c₁c₂ − κ²p², and its variation), C7 (`kernel3`, tool-tested under V3-D9).
+
+## V3-D13 — Audit of the two late entries V3-D11 and the V3-D5.4 addendum. Recorded 2026-12-07 ≈ 02:25 UTC.
+
+Evidence used: file modification times in the worktree (UTC), the CPU ledger, and the contents of `results/` and of
+`/mnt/disks/disk-socrateai-local-1/leanmaster/wp6_v3/`.
+
+- Times: `results/stage2_bhat_m.json` and `stage2.log` 22:19:58; `stage5_rinf.py` 22:14:32; `stage6_assemble.py`
+  22:15:23; `DEVIATIONS.md`, `v3lib.py`, `stage3_grid.py` 22:20:43 (last write). Both entries quote stage-2 numbers
+  (C_b of R1, μ_𝔪), so they were written between ≈ 22:16 and 22:20:43 UTC. Their headers say "≈ 22:25 UTC": that time
+  is wrong by about 5 minutes (the real time is earlier). No consequence for the ordering.
+- Nothing after stage 2 was evaluated before the stall: the ledger has no stage-3 or R∞ entry, `results/` holds only
+  `tooltests.json`, `stage1_tool_controls.json` and `stage2_bhat_m.json`, and the big-data directory only the two b̂
+  closed forms and `stage2.log`. So **both entries precede every evaluation of 𝔠_Q, 𝔠_P, 𝔇, 𝒮 corrected and R∞**.
+- **V3-D11 (R∞ engine).** Written after the draft `stage5_rinf.py` existed (22:14:32) but before any R∞ run. It fixes an
+  estimator that §S3.7 leaves open (§S3.7 asks only for "erreur estimée < |valeur|"). Its κ reading (𝔇 < 0 at κ₀/4, κ₀
+  and 4κ₀) is the stricter one. **Consistent with the frozen protocol.** Note: the engine is a copy of v2's
+  `stage9_rinf.py`, which v2 never ran (v2 D8); it is untested until V3-D11's own R0 K = 1/4 tool check.
+- **V3-D5.4 addendum (b̂ tail in the cross sums).** Written after 𝔪 had been evaluated (stage 2), so it falls under §5.4
+  ("après la première évaluation … rien ne change : ni choix, ni grille, ni seuil, ni règle R7"). It changes none of
+  these: R7.1 asks for "la borne de queue rigoureuse" without fixing its form; the C_b/n⁴ form is prescribed only for 𝔪
+  (S3.2), which keeps it. The addendum replaces a run reading (V3-D5.4) by a sharper bound read from the same closed form.
+  Checked by this agent: |b̂_m| = √(2/D)(π/D)³ m|1 − m²||Z_m| ≤ √(2/D)(π/D)³ m³ Σ_j C_j m^{k_j − p_j}
+  (`Evaluator.tail_terms(0)` bounds |Z_m| for every m ≥ 1, classes a = 1), and m^{−q} ≤ (m − J)^{−q} for m > J, q ≥ 4.
+  It is rigorous. It changes enclosure widths only, never a centre, so it cannot move a sign; it was motivated by C_b
+  (a bound constant), not by the value of 𝔪. **Consistent with the frozen protocol**, with one formal remark: it is a
+  change of a run reading made after 𝔪's evaluation, disclosed here.

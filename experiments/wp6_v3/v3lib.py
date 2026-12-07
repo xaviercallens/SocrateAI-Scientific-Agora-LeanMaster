@@ -158,7 +158,10 @@ def assemble3(H, kap):
         crossQ = H['cQ_t'] * H['cQ_g']
         crossP = k2 * (H['cP_t'] * H['cP_g'])
         Dk = mB - crossQ - crossP
-        S2 = H['m'] * Btt - H['cQ_t'] ** 2 - k2 * H['cP_t'] ** 2
+        # plain products (not dependency-aware squares): same operation sequence as D, so that C3 (g's coefficients
+        # replaced by tS's) is bit-identical to S2 even when cP_t contains 0 (x*x is a valid, wider enclosure of x^2;
+        # V3-D12)
+        S2 = H['m'] * Btt - H['cQ_t'] * H['cQ_t'] - k2 * (H['cP_t'] * H['cP_t'])
         row = {'D': Dk, 'S2': S2, 'mB_tg': mB, 'cQcQ': crossQ, 'k2cPcP': crossP, 'B_tg': Btg, 'B_tt': Btt}
         # secondary (descriptive, section S3.6)
         try:

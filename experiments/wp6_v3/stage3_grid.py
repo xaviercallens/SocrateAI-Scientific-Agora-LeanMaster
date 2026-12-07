@@ -42,7 +42,11 @@ V2GRID = json.load(open(os.path.join(common3.V2, 'results', f'{setname}_grid.jso
 
 
 def gate_ok():
-    """V3-D8: all pass controls at R0 K = 1/4 and 8 passed, and C2 passed at every R0 point K <= 8"""
+    """V3-D8: stage-1 tool controls and C9 passed, all pass controls at R0 K = 1/4 and 8 passed, and C2 passed at every
+    R0 point K <= 8"""
+    s1 = json.load(open(os.path.join(RESULTS, 'stage1_tool_controls.json')))
+    if not (s1.get('all_pass') and srec['C9']['pass'] and S2J['R0']['C9']['pass']):
+        return False
     if not all(controls.get(k, {}).get('all_pass') for k in ('1/4', '8')):
         return False
     r0 = json.load(open(os.path.join(RESULTS, 'R0_grid.json')))['points']
@@ -175,11 +179,6 @@ def n0_coefficients(J, dps, batch):
             'beta0_tS_exact_zero': zero_b}
 
 
-def sq_or_prod(x, y):
-    """x*y; when both factors are the same number, the dependency-aware square (as assemble3 uses)"""
-    return x ** 2 if same_bits(x, y) else x * y
-
-
 def general_assembly(H, n0, w1, w2, kap):
     """unequal n = 0 widths per polarisation (V3-D7, C6); bh_0 = 0 and ah_0[tS] = beh_0[tS] = 0 enter as exact zeros"""
     e = ivq(inst.eps)
@@ -200,7 +199,7 @@ def general_assembly(H, n0, w1, w2, kap):
         crossQ = (c1t * c2g + c1g * c2t) / 2
         crossP = k2 * ((pt * pg + pg * pt) / 2)
         Dk = mB - crossQ - crossP
-        S2 = (m1 * B2tt + m2 * B1tt) / 2 - sq_or_prod(c1t, c2t) - k2 * sq_or_prod(pt, pt)
+        S2 = (m1 * B2tt + m2 * B1tt) / 2 - c1t * c2t - k2 * (pt * pt)        # plain products, as assemble3 (V3-D12)
         out[kn] = {'D': Dk, 'S2': S2}
     return out
 
@@ -305,7 +304,7 @@ def do_controls(K, J, dps, enc, H3, H, res, extra, batch):
 # ------------------------------------------------------------------------------------------------ main loop
 t0 = time.time()
 cfs = None
-BH = BHat(inst.D)
+BHS = {}                                            # BHat per working precision (the 120-digit rise applies to bh too, V3-D12)
 for K in Ks:
     J = JperK * Fraction(K)
     assert J.denominator == 1
@@ -324,7 +323,9 @@ for K in Ks:
     dps = 60
     while True:
         with Step(f'3 {setname} K={K} J={J} dps={dps}'):
-            enc, H3, H, res, info, extra, batch = run_sums(cfs, BH, J, dps, K, variants=is_ctrl,
+            if dps not in BHS:
+                BHS[dps] = BHat(inst.D, dps)
+            enc, H3, H, res, info, extra, batch = run_sums(cfs, BHS[dps], J, dps, K, variants=is_ctrl,
                                                            log=lambda s: print(s, flush=True))
         zero_in = any(sgn(res[kn]['D']) == '0?' for kn in res) or any(sgn(res[kn]['S2']) == '0?' for kn in res)
         if zero_in and dps < 120:
