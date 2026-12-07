@@ -180,3 +180,24 @@ Evidence used: file modification times in the worktree (UTC), the CPU ledger, an
   It is rigorous. It changes enclosure widths only, never a centre, so it cannot move a sign; it was motivated by C_b
   (a bound constant), not by the value of 𝔪. **Consistent with the frozen protocol**, with one formal remark: it is a
   change of a run reading made after 𝔪's evaluation, disclosed here.
+
+## V3-D14 — C1 failed at R0 K = 1/4 because of a bug in the control's v2 reader, not in the computation. Recorded 2026-12-07 ≈ 06:10 UTC by the coordinator, BEFORE any fix. Status: OPEN, needs Xavier's decision.
+
+- **Run.** `run_v3_grid.sh` started 05:38 UTC. R0 K = 1/4 (J = 10) ran. The controls gave C1 FAIL; C3, C4, C6 and C7 PASS. The script stopped as §5.1 requires: "PASS CONTROL FAILED → stop (INDÉTERMINÉ (e), outillage)". The gate V3-D8 refused R1, so nothing else was evaluated.
+  - Evaluated at that point (K ≤ 8, does not count for the verdict): 𝔇(κ₀) ∈ [−3.420315098e-86, −3.420314910e-86], negative on the κ range.
+- **What failed.** Only the second half of C1: the "v3 recomputation intersects the stored v2 enclosure" test.
+  - It failed for the four τ_S×τ_S quantities: BQ_tt, BP_tt, and B_tt at κ₀/4, κ₀ and 4κ₀.
+  - The bitwise half, 𝔇 = 𝔪·𝔅 with 𝔠 ≡ 0, passed.
+  - The (τ_S, g) quantities intersected.
+- **Cause (coordinator diagnosis).** `v3lib.v2_interval` parses v2's printed decimals with `mpmath.mpf(str)` in the global `mp` context. `stage3_grid.py` only sets `iv.dps`, so `mp` is at its default precision of 53 bits.
+  - Every v2 value was therefore rounded to a double before the 10⁻⁶⁰ widening of V3-D3. Example: v2 stores B_Q_tt = 2.669684889296131259818723115e-66, but the control read 2.669684889296131025034943e-66.
+  - The τ_S×τ_S enclosures are narrow (relative width ≈ 2e-17), narrower than the double rounding (≈ 1e-16), so they miss the misread value.
+  - The (τ_S, g) enclosures are wider (≈ 1e-13), so they still contained it.
+- **Check at full precision** (by hand, comparing the printed v2 strings with the printed v3 endpoints): every v2 value lies inside its v3 enclosure.
+  - BQ_tt …131259818… ∈ […131231759…, …131286820…]
+  - BP_tt …349122385… ∈ […349082639…, …349160651…]
+  - B_tt at κ₀/4, κ₀ and 4κ₀ likewise.
+  - So the computation agrees with v2. The control's comparison step was wrong.
+- **What the protocol says.** §3.5: "tout échec ⇒ INDÉTERMINÉ (e), outillage". §5.4: after the first evaluation nothing changes (choice, grid, threshold, R7), and any change goes through v4.
+  - A fix of the reader changes none of these, but it is a code change made after a control failed. This is for Xavier to decide.
+- **Fix if allowed (not applied).** Parse with exact `Fraction(Decimal(str))`, or set `mpmath.mp.dps` ≥ 70 locally inside `v2_interval`. Then re-run C1 at R0 K = 1/4, re-using the stored v3 enclosures or recomputing the point, and continue the grid.

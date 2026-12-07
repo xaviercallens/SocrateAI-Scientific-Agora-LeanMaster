@@ -21,3 +21,6 @@ Columns: step | UTC | CPU seconds | cumulative CPU hours | note.
 | 2 S3.1 R1 machinery vs closed form, C_b | 2026-12-06 22:19 | 0.1 | 0.2532 |  wall 0s; ok |
 | 2 C9 + S3.2 R1 m_ = sum_(n>=2) bh_n^2/(2n), T=20000 | 2026-12-06 22:19 | 29.7 | 0.2615 |  wall 30s; ok |
 | 2 S3.1 R2 = R0 zeta/D identity check | 2026-12-06 22:19 | 0.0 | 0.2615 |  wall 0s; ok |
+| 3 R0 closed forms | 2026-12-07 05:38 | 12.7 | 0.2650 |  wall 13s; ok |
+| 3 R0 K=1/4 J=10 dps=60 | 2026-12-07 05:40 | 73.4 | 0.2854 |  wall 73s; ok |
+| 3 R0 K=1/4 controls C1 C3 C4 C6 C7 | 2026-12-07 05:40 | 38.9 | 0.2962 |  wall 39s; ok |
