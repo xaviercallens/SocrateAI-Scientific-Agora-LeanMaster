@@ -28,6 +28,18 @@ point, a threshold or rule R7.
 | R2 | 16 / 32 / 64 | −5.527e-110 / −1.093e-109 / −2.181e-109 | 1.8e-19 / 2.3e-20 / 2.9e-21 |
 | R∞ | 8 / 16 / 32 | −4.756e10 / −9.392e10 / −1.873e11 (estimated) | 1.5e-17 / 1.9e-18 / 2.4e-19 |
 
+**What was blind and what was not.**
+- 𝔇 is affine in κ²: 𝔇 = 𝔪(B_Q + κ²B_P) − 𝔠_Q𝔠_Q − κ²𝔠_P𝔠_P. A certified sign at both endpoints κ₀/4 and 4κ₀ therefore
+  holds on the whole interval.
+- On G_haut′, the sign of 𝔅(τ_S, g) was known from v2 before the freeze (protocol §1, "vu avant le protocole"), and 𝔪 > 0
+  is structural.
+- The G_haut′ points use v2's sealed 𝔅 (a404fee), except R0 K = 16, where v3 recomputed it (D6). At every point v3's own
+  𝔅 enclosure intersects v2's.
+- Since |ρ| ≤ 10⁻¹⁸, the R0–R2 half of the SUCCÈS is largely set by v2's 𝔅 < 0.
+- What v3 adds as fresh evidence:
+  - the cross term ⟨MV⟩ is negligible and does not invert the sign;
+  - R∞, never run before.
+
 Descriptive outputs, which do not decide anything:
 - 𝔇/J is stable in R0 (relative changes of 0.8 % and 0.2 %).
 - The cross term ⟨MV⟩ does not change the sign: 𝔇 ≈ 𝔪𝔅(τ_S, g). |ρ| falls by about a factor of 8 each time K doubles, which matches the
