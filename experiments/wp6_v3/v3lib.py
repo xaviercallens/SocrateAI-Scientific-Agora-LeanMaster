@@ -210,10 +210,15 @@ def v2_interval(pair, widen=mpmath.mpf('1e-60')):
     """v2 stores [str(x.a), str(x.b)], each a printed degenerate interval '[v, v]' (round-to-nearest decimal).
     Rigorous re-reading: lower endpoint pushed down, upper pushed up, by a relative 1e-60 (> half an ulp at 60 digits and
     > the printing error at 66 digits).  DEVIATIONS V3-D3."""
-    lo = mpmath.mpf(pair[0].strip('[]').split(',')[0])
-    hi = mpmath.mpf(pair[1].strip('[]').split(',')[-1])
-    ilo = iv.mpf(lo) - abs(iv.mpf(lo)) * widen
-    ihi = iv.mpf(hi) + abs(iv.mpf(hi)) * widen
+    # V3-D14: parse the printed decimals EXACTLY (Fraction of Decimal), never through the global mp context, whose
+    # default 53-bit precision rounded every v2 value to a double (C1 failed spuriously at R0 K = 1/4).
+    from decimal import Decimal
+    flo = Fraction(Decimal(pair[0].strip('[]').split(',')[0].strip()))
+    fhi = Fraction(Decimal(pair[1].strip('[]').split(',')[-1].strip()))
+    lo = iv.mpf(flo.numerator) / flo.denominator
+    hi = iv.mpf(fhi.numerator) / fhi.denominator
+    ilo = lo - abs(lo) * widen
+    ihi = hi + abs(hi) * widen
     return iv.mpf([ilo.a, ihi.b])
 
 

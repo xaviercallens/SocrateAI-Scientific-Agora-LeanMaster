@@ -201,3 +201,10 @@ Evidence used: file modification times in the worktree (UTC), the CPU ledger, an
 - **What the protocol says.** §3.5: "tout échec ⇒ INDÉTERMINÉ (e), outillage". §5.4: after the first evaluation nothing changes (choice, grid, threshold, R7), and any change goes through v4.
   - A fix of the reader changes none of these, but it is a code change made after a control failed. This is for Xavier to decide.
 - **Fix if allowed (not applied).** Parse with exact `Fraction(Decimal(str))`, or set `mpmath.mp.dps` ≥ 70 locally inside `v2_interval`. Then re-run C1 at R0 K = 1/4, re-using the stored v3 enclosures or recomputing the point, and continue the grid.
+
+**V3-D14, decision (Xavier, 2026-12-07): "Fix + disclose, continue v3".**
+- `v2_interval` now parses exactly, as `Fraction(Decimal(str))`. Checked: B_Q_tt reads 2.66968488929613125981872311…e-66 even with `mp.prec` = 53, inside the v3 enclosure.
+- The failed attempt is kept in the results under the key `1/4_attempt1_V3-D14_reader_bug`, in `R0_grid.json` and in `controls_R0.json`.
+- R0 K = 1/4 is recomputed in full.
+- The verdict will carry the mention "contrôle d'outillage C1 en échec puis corrigé (V3-D14)".
+- Note for `stage6_assemble.py`: it must ignore the `…_attempt1…` keys when it builds the grid.
