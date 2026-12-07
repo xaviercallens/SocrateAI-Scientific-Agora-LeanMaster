@@ -1,0 +1,25 @@
+== Part 1: Christoffel symbols Gamma^a_{bc} (indices 1,2), general z ==
+  Gamma^1_{22} = -exp(2*z1)   at z=0: -1
+  Gamma^2_{12} = 1   at z=0: 1
+  Gamma^2_{21} = 1   at z=0: 1
+  Gaussian curvature K = -1
+
+== Part 2: first-order term Gamma(dZ, H0) ==
+  H0=(0,b) general z : [-b*dZ2*exp(2*z1), b*dZ1]
+  H0=(0,b) at z=0    : [-b*dZ2, b*dZ1]
+  control H0=(b,0) z=0: [0, b*dZ2]
+  H0=(0,b) general z, orthonormal frame comps: [-b*dZ2*exp(z1), b*dZ1]
+
+== Part 3: isometry (z1,z2)->(z1+c, e^{-c} z2) ==
+  pulled-back metric: Matrix([[1, 0], [0, exp(2*z1)]])  equals g: True
+
+== Part 4: quantum Wick check of <A A>, A = M1 V2 - M2 V1 ==
+  A hermitian: True
+  <A A> (Fock)                 = 0.021556748386
+  2(<MM><VV> - |<MV>|^2)       = 0.021556748386
+  claim <(M2)^2><(V1)^2>       = 0.014348561325
+  <MV> (ordered) = 0.016035-0.057559j; commutator [M,V] = 0.000000-0.115118j
+  <A>  = 0.000e+00+0.000e+00j; <M1> = 0.000e+00; <(M1)^2> = 0.037239
+
+  symbolic: <AA> = 2*(MM*VV - MV*VM)  with VM = conj(MV)
+  dS/deta|0 = 2*MM*VdV + 2*MM*dVV - 2*MV*dVM - 2*MdV*VM

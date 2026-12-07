@@ -1,0 +1,23 @@
+{
+  "protocol": "docs/PREREG_WP6_V2_SYMBOLIC_DRAFT_2026-12-06.md at tag prereg-wp6-v2 (ce25793), frozen 2026-12-06",
+  "seed": 0,
+  "units": {"hbar": 1, "A": "4*pi", "rho_S": 1, "G_N": "symbolic (positive factors only)"},
+  "s_Dq0_sq": "1/2",
+  "radial_basis_candidate": "orthonormal on [0,D]: sqrt(2/D) cos(omega_n r) (n>0), sqrt(1/D) (n=0), self-dual; to be fixed by S1.2",
+  "angular": "real spherical harmonics, orthonormal on S (int eps0 = 4 pi)",
+  "b": "second polarization only: b = d/dr (d^2/dr^2 + omega_1^2) zeta; first-polarization component 0",
+  "corner": "rigid corner h = 0, xi_k = 0, rho_S^2 = A/(4 pi); kappa = c_y hbar s; kappa0 = 16 pi^2 / eps^2; sweep kappa in [kappa0/4, 4 kappa0] (proxy, labelled)",
+  "tau_second_term": "degree-17 polynomial smoothing: 0 for d <= 1-eps-delta/2, 1 for d >= 1-eps+delta/2",
+  "J_grid": {"K": ["1/4", "1/2", "1", "2", "4", "8", "16", "32", "64"], "G_high": ["8", "16", "32", "64"], "J_of_K": "J = (8 D / delta) K  (R0: 40 K; R2: 64 K)"},
+  "precision": {"base_digits": 60, "max_digits": 120, "near_resonance_digits": 200, "near_resonance_window": 8, "tail_rel_target": "1e-30", "taylor_remainder_target": "1e-40"},
+  "thresholds": {"K_star_max": 8, "stabilisation_rel": "0.10"},
+  "cpu_cap_hours": 16,
+  "sets": {
+    "R0":   {"eps": "1/4", "delta_over_D": "1/5", "psi": "((r-delta/4)*(delta/2-r))**8", "zeta": "((r-D/2)*(3*D/4-r))**6", "L": 0},
+    "R1":   {"eps": "1/8", "delta_over_D": "1/5", "psi": "((r-delta/4)*(delta/2-r))**8", "zeta": "((r-D/2)*(3*D/4-r))**6", "L": 0},
+    "R2":   {"eps": "1/4", "delta_over_D": "1/8", "psi": "(r-delta/4)**8*(delta/2-r)**12", "zeta": "((r-D/2)*(3*D/4-r))**6", "L": 0},
+    "R3":   {"same_as": "R0", "kappa_range": ["kappa0/4", "4*kappa0"]},
+    "R4":   {"same_as": "R0", "L": 2, "expected_factor": 81},
+    "Rinf": {"eps": "1/4", "delta_over_D": "1/5", "psi": "exp(-1/(1-t**2)), t = 2(r-3 delta/8)/(delta/4)", "zeta": "same bump on (D/2, 3D/4)", "K": ["8", "16", "32"], "certified": false}
+  }
+}
