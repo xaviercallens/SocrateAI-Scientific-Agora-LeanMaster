@@ -233,3 +233,11 @@ Evidence used: file modification times in the worktree (UTC), the CPU ledger, an
 - In `run_sums`, `at`, `bt`, `ag` and `bg` are now rounded outward to the working precision (`x + 0`) right after `batch.values(m)`. This is done once for the main pipeline and for the variants alike.
 - R0 K = 1/4, 1/2, 1, 2, 4 and 8 are recomputed. The previous records are kept under the `…_attempt2_V3-D15_c4` keys, and `…_attempt1_V3-D14_reader_bug` stays as well.
 - The verdict will carry the mention "deux contrôles d'outillage en échec puis corrigés (V3-D14, V3-D15)".
+
+**V3-D11 tool check, result (2026-12-07, 12:25 UTC, 1120 CPU-s; `results/rinf_engine_validation.json`).**
+- The GL engine was run on the R0 polynomial instance at K = 1/4. Its values lie inside v3's certified R0 enclosures:
+  - 𝔇(κ₀/4) = −2.13805312439984e-87 and 𝔇(κ₀) = −3.42031490985081e-86;
+  - b̂₂ = 2.03030856503712e-14, 𝔪 = 3.69594240593319e-24, 𝔠_Q,t and 𝔠_Q,g;
+  - 𝔠_P,t and 𝔠_P,g fall inside enclosures that contain 0.
+- The estimated error is E/|𝔇| ≈ 2.5e-20, dominated by E_trunc; E_quad sits at the 30-digit floor.
+- This is a descriptive check: R∞ itself remains Tier X, with an estimated error.

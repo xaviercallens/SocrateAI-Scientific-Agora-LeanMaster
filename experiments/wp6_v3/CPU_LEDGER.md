@@ -55,3 +55,4 @@ Columns: step | UTC | CPU seconds | cumulative CPU hours | note.
 | 3 R2 K=16 J=1024 dps=60 | 2026-12-07 11:58 | 107.6 | 0.8751 |  wall 108s; ok |
 | 3 R2 K=32 J=2048 dps=60 | 2026-12-07 12:01 | 146.1 | 0.9156 |  wall 146s; ok |
 | 3 R2 K=64 J=4096 dps=60 | 2026-12-07 12:04 | 218.5 | 0.9763 |  wall 219s; ok |
+| 5 Rinf engine validation on R0 polynomial instance K=1/4 (descriptive tool check) | 2026-12-07 12:25 | 1120.0 | 1.2874 |  wall 1120s; ok |
