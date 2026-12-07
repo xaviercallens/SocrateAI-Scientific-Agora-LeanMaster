@@ -24,3 +24,12 @@ Columns: step | UTC | CPU seconds | cumulative CPU hours | note.
 | 3 R0 closed forms | 2026-12-07 05:38 | 12.7 | 0.2650 |  wall 13s; ok |
 | 3 R0 K=1/4 J=10 dps=60 | 2026-12-07 05:40 | 73.4 | 0.2854 |  wall 73s; ok |
 | 3 R0 K=1/4 controls C1 C3 C4 C6 C7 | 2026-12-07 05:40 | 38.9 | 0.2962 |  wall 39s; ok |
+| 3 R0 closed forms | 2026-12-07 08:14 | 12.4 | 0.2996 |  wall 12s; ok |
+| 3 R0 K=1/4 J=10 dps=60 | 2026-12-07 08:16 | 74.3 | 0.3203 |  wall 74s; ok |
+| 3 R0 K=1/4 controls C1 C3 C4 C6 C7 | 2026-12-07 08:16 | 39.5 | 0.3312 |  wall 40s; ok |
+| 3 R0 K=1/2 J=20 dps=60 | 2026-12-07 08:17 | 70.9 | 0.3509 |  wall 71s; ok |
+| 3 R0 K=1 J=40 dps=60 | 2026-12-07 08:19 | 70.3 | 0.3705 |  wall 70s; ok |
+| 3 R0 K=2 J=80 dps=60 | 2026-12-07 08:20 | 74.0 | 0.3910 |  wall 74s; ok |
+| 3 R0 K=4 J=160 dps=60 | 2026-12-07 08:21 | 75.1 | 0.4119 |  wall 75s; ok |
+| 3 R0 K=8 J=320 dps=60 | 2026-12-07 08:22 | 81.4 | 0.4345 |  wall 81s; ok |
+| 3 R0 K=8 controls C1 C3 C4 C6 C7 | 2026-12-07 08:23 | 29.7 | 0.4428 |  wall 30s; ok |

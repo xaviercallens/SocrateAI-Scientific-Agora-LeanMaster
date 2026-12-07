@@ -208,3 +208,23 @@ Evidence used: file modification times in the worktree (UTC), the CPU ledger, an
 - R0 K = 1/4 is recomputed in full.
 - The verdict will carry the mention "contrôle d'outillage C1 en échec puis corrigé (V3-D14)".
 - Note for `stage6_assemble.py`: it must ignore the `…_attempt1…` keys when it builds the grid.
+
+## V3-D15 — C4 failed at R0 K = 8: mpmath's interval product is not bitwise symmetric under negation when an operand has more bits than the working precision. Recorded 2026-12-07 ≈ 11:40 UTC by the coordinator, BEFORE any fix. Status: OPEN, needs Xavier's decision.
+
+**The run.** Relaunched at 08:14 UTC after V3-D14.
+- R0 K = 1/4 passed all of C1, C3, C4, C6 and C7.
+- R0 K = 1/2, 1, 2 and 4 were done, with C2 passed.
+- At R0 K = 8, C4 failed and the other controls passed: C1, C3, C6, C7.
+- The run stopped at 08:23 UTC, as §5.1 requires, and gate V3-D8 refused R1. Nothing at K ≥ 16 has been evaluated.
+
+**What failed.** §3.5 C4 says: "g → −g doit donner exactement −𝔇 (négation d'intervalle)". The test (`same_bits`) found that 𝔇(−g) and −𝔇(g) are not bit-identical at κ₀/4, κ₀ and 4κ₀. They agree to about 60 significant digits; the enclosure widths are about 1e-7 relative (μ ≈ 2.8e-8). The g ≡ 0 half of C4 passed exactly.
+
+**Diagnosis** (coordinator; scripts in the job tmp dir `c4diag/diag*.py`, re-runs of R0 K = 8, about 6 CPU-min, not logged as grid points).
+- `ModeBatch.values(m)` computes the coefficients at 200 digits when m ≤ 8 or |m − J| ≤ 8. So `ag`, `bg` (and `at`, `bt`) carry 667-bit endpoints into products evaluated at `iv.prec` = 203.
+- For such operands the mpmath product `at*(−ag)` is not bit-identical to `−(at*ag)`. The first asymmetry appears at m = 2, already in the bare product.
+- For operands at or below the working precision, 2,000 random trials gave no asymmetry in ×, ÷ or +.
+- With the four coefficients rounded outward to the working precision before accumulation (`x + 0` in the iv context; rigorous; it widens by at most 1 ulp at 203 bits), the g and −g sums stay bit-identical for every m ≤ J + 2400 at R0 K = 8 (the run used M = 2320).
+- `enclose()` was checked as well. It operates on interval endpoints in the iv context (203-bit, outward-rounded), so the enclosures are rigorous even though `mp.prec` = 53 during the run.
+- **Conclusion:** sign bookkeeping, the purpose of C4, is correct. The literal "exactement" fails only because of this mpmath rounding behaviour.
+
+**Possible fix (not applied).** Round `at`, `bt`, `ag`, `bg` outward to the working precision right after `batch.values(m)`, in the main pipeline and in the variants alike. This changes the main enclosures by at most about 1e-61 relative, and it makes the literal C4 testable. R0 K = 1/4 … 8 (about 10 CPU-min) would be recomputed, and the old points kept as `…_attempt…` keys.
