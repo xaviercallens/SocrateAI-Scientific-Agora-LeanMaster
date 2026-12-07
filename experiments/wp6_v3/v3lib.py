@@ -62,6 +62,17 @@ class BHat:
         iv.dps = self.dps_base
         return self.ev[self.dps_base].tail_terms(0)
 
+    def tail_terms_bh(self):
+        """rigorous |bh_m| <= sum_terms C (m - J)^-q for m > J >= 0: |bh_m| <= pre m^3 sum C m^(k-p), m^-q <= (m-J)^-q.
+        Returned in wp6lib's (C, k, p) format (C m^k/(m-J)^p) with k = 0, p = q = p - k - 3 >= 4."""
+        iv.dps = self.dps_base
+        out = []
+        for C, k, p in self.tail_terms_Z():
+            qd = p - k - 3
+            assert qd >= 4
+            out.append(((self.pre[self.dps_base] * iv.mpf(C)).b, 0, qd))
+        return merge_terms(out)
+
     def C_b(self):
         """rigorous C_b with |bh_n| <= C_b n^-4 for all n >= 1 (n|1-n^2| <= n^3 and |Z_n| <= sum C n^(k-p))"""
         iv.dps = self.dps_base
@@ -90,9 +101,9 @@ def accumulate(acc, m, bh, at, bt, ag, bg):
         acc['XP_g'] += bh * bg
 
 
-def tail_term_lists(batch, C_b):
+def tail_term_lists(batch, tb):
+    """tb: rigorous tail terms of |bh_m| (BHat.tail_terms_bh, V3-D5.4 addendum)"""
     half = lambda ts, dk, dp: [(c / 2, k + dk, p + dp) for c, k, p in ts]
-    tb = [(C_b, 0, 4)]        # |bh_m| <= C_b m^-4 <= C_b (m-J)^-4 for m > J
     return {'SQ_tt': half(mul_terms(batch.tails['at'], batch.tails['at']), 0, 1),
             'SP_tt': half(mul_terms(batch.tails['bt'], batch.tails['bt']), 1, 0),
             'SQ_tg': half(mul_terms(batch.tails['at'], batch.tails['ag']), 0, 1),

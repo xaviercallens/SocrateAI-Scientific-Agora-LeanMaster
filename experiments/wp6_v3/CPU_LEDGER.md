@@ -14,3 +14,10 @@ Columns: step | UTC | CPU seconds | cumulative CPU hours | note.
 | 1 C5(iii) int b = 0 and supports (exact) | 2026-12-06 22:10 | 283.8 | 0.1237 |  wall 284s; ok |
 | 1 C7 planted identity sum cos(m th)/m = -ln|2 sin(th/2)| | 2026-12-06 22:11 | 36.1 | 0.1337 |  wall 36s; ok |
 | 1 C8 angular factor (L+1)^4 for both families | 2026-12-06 22:12 | 40.7 | 0.1350 |  wall 41s; ok |
+| 2 S3.1 R0 closed form b_n (n symbolic) + checks | 2026-12-06 22:15 | 180.7 | 0.1852 |  wall 181s; ok |
+| 2 S3.1 R0 machinery vs closed form, C_b | 2026-12-06 22:15 | 0.1 | 0.1852 |  wall 0s; ok |
+| 2 C9 + S3.2 R0 m_ = sum_(n>=2) bh_n^2/(2n), T=20000 | 2026-12-06 22:15 | 29.5 | 0.1934 |  wall 29s; ok |
+| 2 S3.1 R1 closed form b_n (n symbolic) + checks | 2026-12-06 22:19 | 215.1 | 0.2532 |  wall 215s; ok |
+| 2 S3.1 R1 machinery vs closed form, C_b | 2026-12-06 22:19 | 0.1 | 0.2532 |  wall 0s; ok |
+| 2 C9 + S3.2 R1 m_ = sum_(n>=2) bh_n^2/(2n), T=20000 | 2026-12-06 22:19 | 29.7 | 0.2615 |  wall 30s; ok |
+| 2 S3.1 R2 = R0 zeta/D identity check | 2026-12-06 22:19 | 0.0 | 0.2615 |  wall 0s; ok |

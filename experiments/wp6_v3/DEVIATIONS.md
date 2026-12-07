@@ -106,3 +106,28 @@ Before the registered stages, tool tests were run on objects that are **not** th
 
 As in v2 (D7 rule 2–3): M = J + T, T₀ = 2000, T ← ⌊1.6 T⌋ (capped by the remaining allocation of the point) until the
 stopping condition of V3-D5.2 holds or the 45 CPU-min allocation of the point is used.
+
+## V3-D11 — R∞ engine, error estimate and κ reading. Fixed 2026-12-06 ≈ 22:25 UTC, before any R∞ evaluation.
+
+- Engine: v2's composite Gauss–Legendre design (`stage9_rinf.py`: 24-point panels, 40 + 6K panels on (δ/4, δ/2), cos/sin by
+  exact rotation re-seeded every 64 modes, exact F_ϵ, Q(0) constant c₀[g]), copied into `stage5_rinf.py` (v2's module
+  imports v2's own ledger helper, so it is not imported). Extended with b̂_n for the bump ζ (same integration by parts as
+  V3-D4; panels on (D/2, 3D/4) sized for ≤ 10 rad per panel at the largest mode), 𝔪, 𝔠_Q, 𝔠_P and 𝔇, at 30 digits.
+- Truncation: modes m ≤ J + 4000 (fixed before running). Error estimate E = |𝔇_A − 𝔇_B| + E_trunc, where A and B are
+  two quadrature resolutions (panel counts n and ⌊3n/2⌋ for both supports) and E_trunc is the absolute change of 𝔇_B
+  over the last 500 modes. The sign counts when E < |𝔇| (§S3.7). Reported at κ₀/4, κ₀ and 4κ₀.
+- κ reading for the SUCCÈS condition "R∞ : 𝔇 < 0 en ses trois points": required at κ₀/4, κ₀ and 4κ₀ (the R3 sweep is "en
+  chaque point"); the value at κ₀ is also reported on its own.
+- R∞'s own C9-type check: b̂₂ ≠ 0 beyond its estimated error, and 𝔪 > 0.
+- Before the registered R∞ points, the engine is run once on the **R0 polynomial instance at K = 1/4** (J = 10) and compared
+  with the certified R0 enclosure there. This is a descriptive tool check of the error estimator; the R0 K = 1/4 point is
+  "vu avant le protocole (v2)" for its main term, and v3's own certified 𝔇 there is computed first.
+
+## V3-D5.4 addendum — sharper rigorous tail of b̂_m in the cross sums. Recorded 2026-12-06 ≈ 22:25 UTC, after stage 2 (𝔪 known) and before any evaluation of 𝔠_Q, 𝔠_P or 𝔇.
+
+Stage 2 gave C_b ≈ 1.91 (R0) and 8.26 (R1): the single constant is dominated by the high-order endpoint terms (j up to 12),
+which decay like n^{2−j}, whereas b̂₂ ≈ 2·10⁻¹⁴. With |b̂_m| ≤ C_b(m − J)⁻⁴, the cross-sum tails would be about as large
+as the sums themselves at T = 2000. The cross sums therefore use the term-by-term bound read from the same closed form:
+|b̂_m| ≤ Σ_j √(2/D)(π/D)³ C_j m^{−(p_j − k_j − 3)} ≤ Σ_j … (m − J)^{−(p_j − k_j − 3)} (each exponent ≥ 4), i.e.
+`BHat.tail_terms_bh()`. It is still rigorous and still "read on the closed form"; only the tail bound sharpens. 𝔪 keeps the
+literal S3.2 formula C_b²/(2·7·T⁷) (T = 20000; μ_𝔪 ≈ 2.8·10⁻⁸ in R0, 2.8·10⁻⁸ in R1).

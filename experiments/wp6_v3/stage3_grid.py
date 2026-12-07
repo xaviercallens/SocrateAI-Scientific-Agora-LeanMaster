@@ -74,7 +74,7 @@ def run_sums(cfs, BH, J, dps, K, variants=False, log=print):
     """R7 schedule.  Returns enclosures (unnormalised, tails included) for the main pipeline, and for the C4 variants."""
     iv.dps = dps
     batch = ModeBatch(cfs, inst, J, dps, NTAYLOR)
-    tl_terms = tail_term_lists(batch, C_B)
+    tl_terms = tail_term_lists(batch, BH.tail_terms_bh())
     acc = {k: iv.mpf(0) for k in KEYS}
     accN = {k: iv.mpf(0) for k in KEYS} if variants else None        # g -> -g
     accZ = {k: iv.mpf(0) for k in KEYS} if variants else None        # g == 0
