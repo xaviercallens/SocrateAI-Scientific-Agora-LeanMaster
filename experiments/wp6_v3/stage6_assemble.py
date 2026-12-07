@@ -18,6 +18,9 @@ def L(path):
 
 st1, st2, ctrl = L('stage1_tool_controls.json'), L('stage2_bhat_m.json'), L('controls_R0.json') or {}
 grids = {s: (L(f'{s}_grid.json') or {'points': {}})['points'] for s in ('R0', 'R1', 'R2')}
+# superseded attempts (V3-D14, V3-D15) are kept in the files for the record but never enter the tables or the verdict
+attempts = {s: sorted(k for k in g if 'attempt' in k) for s, g in grids.items()}
+grids = {s: {k: v for k, v in g.items() if 'attempt' not in k} for s, g in grids.items()}
 rinf = (L('Rinf.json') or {'points': {}})['points']
 KAP = ('k0/4', 'k0', '4k0')
 
@@ -111,7 +114,12 @@ def stabilised():
 
 stab_ok, stab_vals = stabilised()
 out['stabilisation_R0_D_over_J_kappa0'] = {'rel_variations_16_32_and_32_64': stab_vals, 'le_10_percent': stab_ok}
-mu_ok_k0 = complete and all(float(grids['R0'][K]['kappa']['k0']['mu_D']) <= 1e-6 for K in GP)
+def mu_upper(x):
+    """mu_D is stored as an interval string '[lo, hi]' (or a number); use its upper end (conservative)"""
+    x = str(x).strip()
+    return mpmath.mpf(x.strip('[]').split(',')[-1]) if x.startswith('[') else mpmath.mpf(x)
+
+mu_ok_k0 = complete and all(mu_upper(grids['R0'][K]['kappa']['k0']['mu_D']) <= mpmath.mpf('1e-6') for K in GP)
 echec_inst = complete and all(signs.get(('R0', K, 'k0')) == '+' for K in GP) and mu_ok_k0 and stab_ok
 inversion = echec_inst and all(grids['R0'][K]['kappa']['k0']['sign_mB_tg'] == '-' for K in GP)
 rinf_pts = [rinf.get(k) for k in ('8', '16', '32')]
@@ -150,6 +158,9 @@ elif ind_b:
 else:
     verdict = 'INDETERMINE (g) non couvert'
 out['verdict'] = verdict
+out['tooling_deviations'] = ('deux contrôles d\'outillage en échec puis corrigés (V3-D14 : lecteur des décimales v2 ; '
+                             'V3-D15 : arrondi des coefficients avant produit), décisions de Xavier du 2026-12-07')
+out['superseded_attempts_excluded'] = attempts
 out['verdict_inputs'] = {'controls_ok': controls_ok, 'formula_bad': formula_bad, 'grid_complete_on_G_prime': complete,
                          'cap_hit': cap_hit, 'signs_on_G_prime': {f'{s} K={K} {kn}': v for (s, K, kn), v in signs.items()},
                          'dependence_on_choices': dep_choices, 'mu_le_1e-6_R0_k0': mu_ok_k0, 'echec_instance': echec_inst,
