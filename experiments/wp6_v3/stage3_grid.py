@@ -95,6 +95,9 @@ def run_sums(cfs, BH, J, dps, K, variants=False, log=print):
         while m < M:
             m += 1
             at, bt, ag, bg = batch.values(m)
+            # V3-D15: round outward to the working precision before any product (rigorous, <= 1 ulp), so that the
+            # g -> -g variant is bit-for-bit the interval negation (mpmath products of over-precise operands are not).
+            at, bt, ag, bg = at + 0, bt + 0, ag + 0, bg + 0
             bh = BH.value(m)
             accumulate(acc, m, bh, at, bt, ag, bg)
             if variants:

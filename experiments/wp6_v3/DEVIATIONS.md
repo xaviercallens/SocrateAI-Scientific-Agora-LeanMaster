@@ -228,3 +228,8 @@ Evidence used: file modification times in the worktree (UTC), the CPU ledger, an
 - **Conclusion:** sign bookkeeping, the purpose of C4, is correct. The literal "exactement" fails only because of this mpmath rounding behaviour.
 
 **Possible fix (not applied).** Round `at`, `bt`, `ag`, `bg` outward to the working precision right after `batch.values(m)`, in the main pipeline and in the variants alike. This changes the main enclosures by at most about 1e-61 relative, and it makes the literal C4 testable. R0 K = 1/4 … 8 (about 10 CPU-min) would be recomputed, and the old points kept as `…_attempt…` keys.
+
+**V3-D15, decision (Xavier, 2026-12-07): "Rounding fix, recompute K ≤ 8, continue".**
+- In `run_sums`, `at`, `bt`, `ag` and `bg` are now rounded outward to the working precision (`x + 0`) right after `batch.values(m)`. This is done once for the main pipeline and for the variants alike.
+- R0 K = 1/4, 1/2, 1, 2, 4 and 8 are recomputed. The previous records are kept under the `…_attempt2_V3-D15_c4` keys, and `…_attempt1_V3-D14_reader_bug` stays as well.
+- The verdict will carry the mention "deux contrôles d'outillage en échec puis corrigés (V3-D14, V3-D15)".
