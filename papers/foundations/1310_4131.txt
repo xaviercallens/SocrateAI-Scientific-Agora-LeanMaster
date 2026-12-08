@@ -1,0 +1,1375 @@
+                                                   ARITHMETIC PROPERTIES OF APÉRY-LIKE NUMBERS
+
+                                                                                     É. DELAYGUE
+arXiv:1310.4131v2 [math.NT] 18 Nov 2015
+
+
+
+
+                                                 Abstract. We provide lower bounds for p-adic valuations of multisums of factorial ra-
+                                                 tios which satisfy an Apéry-like recurrence relation: these include Apéry, Domb, Franel
+                                                 numbers, the numbers of abelian squares over a finite alphabet, and constant terms of
+                                                 powers of certain Laurent polynomials. In particular, we prove Beukers’ conjectures on
+                                                 the p-adic valuation of Apéry numbers. Furthermore, we give an effective criterion for a
+                                                 sequence of factorial ratios to satisfy the p-Lucas property for almost all primes p.
+
+
+                                                                                 1. Introduction
+                                          1.1. Classical results of Lucas and Kummer. It is a well-known result of Lucas [20]
+                                          that, for all nonnegative integers m, n and all primes p, we have
+                                                                            Y     k      
+                                                                            m           mi
+                                                                                 ≡             mod p,                   (1.1)
+                                                                             n     i=0
+                                                                                         ni
+
+                                          where m = m0 + m1 p + · · · + mk pk and n = n0 + n1 p + · · · + nk pk are the base p expansions
+                                          of m and n.
+                                             In particular, a prime p divides the binomial m
+                                                                                                
+                                                                                              n
+                                                                                                  if, and only if there is 0 ≤ i ≤ k such
+                                          that mi < ni . Precisely, Kummer proved    in [17] that, for all natural integers m ≥ n, the
+                                          p-adic valuation (1) of the binomial m  n
+                                                                                      is the number of carries which occur when n is
+                                          added to m − n in base p. As a consequence, we have
+                                                                                                                 
+                                                             m       α                                       mi
+                                                                  ∈ p Z, where α = # 0 ≤ i ≤ k :                   =0 .              (1.2)
+                                                              n                                               ni
+                                            In this article, we show that many sequences of Apéry-like numbers satisfy congruences
+                                          similar to (1.1), that is, for all nonnegative integers n and all primes p, we have
+                                                                                       k
+                                                                                       Y
+                                                                             A(n) ≡          A(ni )   mod p,
+                                                                                       i=0
+
+
+                                            2010 Mathematics Subject Classification. Primary 11B50; Secondary 11B65 05A10.
+                                            Key words and phrases. Apéry numbers, Constant terms of powers of Laurent polynomials, p-Lucas
+                                          property, Congruences.
+                                            Research supported by the project Holonomix (PEPS CNRS INS2I 2012).
+                                            1The p-adic valuation of an integer m is the maximum integer β such that pβ divides m.
+                                                                                              1
+where n = n0 + n1 p + · · · + nk pk is the base p expansion of n. Furthermore, we prove that
+an analogue of (1.2) holds for those numbers, that is
+             A(n) ∈ pα Z, where α = # 0 ≤ i ≤ k : A(ni ) ≡ 0 mod p ,
+                                             
+
+which proves Beukers’ conjectures on the p-adic valuation of Apéry numbers.
+
+1.2. Beukers’ conjectures on Apéry numbers. For all natural integers n, we set
+                     n  2     2                 n  2         
+                    X   n    n+k                   X    n     n+k
+          A1 (n) :=                  and A2 (n) :=                    .
+                    k=0
+                        k     k                    k=0
+                                                        k       k
+
+   Those sequences were used in 1979 by Apéry in his proofs of the irrationality of ζ(3)
+and ζ(2) (see [2]). In the 1980’s, several congruences satisfied by those sequences were
+demonstrated (see for example [4], [5], [10], [16], [22]). In particular, Gessel proved in [16]
+that A1 satisfies the p-Lucas property for all prime numbers p, that is, for any prime p, all
+v in {0, . . . , p − 1} and all natural integers n, we have
+                                  A1 (v + np) ≡ A1 (v)A1 (n)         mod p.
+Thereby, if n = n0 + n1 p + · · · + nN pN is the base p expansion of n, then we obtain
+                                 A1 (n) ≡ A1 (n0 ) · · · A1 (nN )     mod p.                               (1.3)
+In particular, p divides A1 (n) if and only if there exists k in {0, . . . , N} such that p divides
+A1 (nk ). Beukers stated in [3] two conjectures, when p = 5 or 11, which generalize this prop-
+erty (2). Before stating these conjectures, we observe that the set of all v in {0, . . . , 4} (re-
+spectively v in {0, . . . , 10}) satisfying A1 (v) ≡ 0 mod 5 (respectively A1 (v) ≡ 0 mod 11)
+is {1, 3} (respectively {5}).
+Conjecture A (Beukers, [3]). Let n be a natural integer whose base 5 expansion is n =
+n0 + n1 5 + · · · + nN 5N . Let α be the number of k in {0, . . . , N} such that nk = 1 or 3.
+Then 5α divides A1 (n).
+Conjecture B (Beukers, [3]). Let n be a natural integer whose base 11 expansion is n =
+n0 + n1 11 + · · · + nN 11N . Let α be the number of k in {0, . . . , N} such that nk = 5. Then
+11α divides A1 (n).
+  Similarly, Sequence A2 satisfies the p-Lucas property for all primes p. Furthermore,
+Beukers and Stienstra proved in [6] that, if p ≡ 3 mod 4, then A2 p−1
+                                                                    2
+                                                                        ≡ 0 mod p, and
+Beukers stated in [3] the following conjecture.
+Conjecture C. Let p be a prime number satisfying p ≡ 3 mod 4. Let n be a natural
+integer whose base p expansion is n = n0 + n1 p + · · · + nN pN . Let α be the number of k in
+{0, . . . , N} such that nk = p−1
+                               2
+                                  . Then pα divides A2 (n).
+
+  2If p is 2, 3 or 7, then for all v in {0, . . . , p − 1}, A (v) is coprime to p so that, according to (1.3), for
+                                                           1
+all natural integers n, A1 (n) is coprime to p.
+                                                       2
+  Conjectures A-C have been extended to generalized Apéry numbers and any prime p
+by Deutsch and Sagan in [13, Conjecture 5.13] but this conjecture is false for at least one
+generalization of Apéry numbers. Indeed, a counterexample is given by
+                                      n  2         3
+                                     X     n    n+k
+                             A(n) =                      ,
+                                           k       k
+                                               k=0
+
+since A(1) = 9 ≡ 0 mod 3 but A(4) = A(1 + 3) = 1152501 is not divisible by 32 .
+   The main aim of this article is to prove Theorem 1, stated in Section 1.4, which demon-
+strates and generalizes Conjectures A-C. First, we introduce some notations which we use
+throughout this article.
+1.3. Notations. Let d be a positive integer. If m = (m1 , . . . , md ) and n = (n1 , . . . , nd )
+belong to Rd and if λ ∈ R and k ∈ {1, . . . , d}, then we write:
+      • m + n = (m1 + n1 , . . . , md + nd );
+      • m · n = m1 n1 + · · · + md nd ;
+      • mλ = (m1 λ, . . . , md λ);
+      • |m| = m1 + · · · + md ;
+      • m(k) = mk ;
+      • m ≥ n if, and only if, for all i in {1, . . . , d}, we have mi ≥ ni .
+Furthermore, we set 0 = (0, . . . , 0) ∈ Nd , 1 = (1, . . . , 1) ∈ Nd and we write 1k for the vector
+in Nd , all of whose coordinates equal zero except the k-th which is 1. If p is a prime number
+and n is nonzero, then we say that n = n0 + n1 p + · · · + nN pN is the base p expansion of
+n if, for all i in {0, . . . , N}, we have ni ∈ {0, . . . , p − 1}d , and nN 6= 0.
+                                                                                          
+   For all primes p, we write Zp for the ring of p-adic integers. If A = A(n) n∈Nd is a
+Zp -valued family, then we say that A satisfies the p-Lucas property if and only if, for all
+vectors v in {0, . . . , p − 1}d and n in Nd , we have
+                                 A(v + np) ≡ A(v)A(n)           mod pZp .                               (1.4)
+We write fA for the generating series of A defined by fA (z) := n∈Nd A(n)zn , where, if
+                                                                               P
+z = (z1 , . . . , zd ) is a vector of variables and n = (n1 , . . . , nd ) ∈ Nd , zn denotes z1n1 · · · zdnd .
+    In addition, we write Zp (A) for the set of all vectors v in {0, . . . , p − 1}d such that
+A(v) ∈ pZp . For every nonzero vector n in Nd whose base p expansion is n = n0 + n1 p +
+· · · + nN pN , we write αp (A, n) for the number of k in {0, . . . , N} such that nk ∈ Zp (A),
+and we set αp (A, 0) = 0. Thereby, to prove Conjectures A-C, it is enough to show that
+Ai (n) ∈ pαp (Ai ,n) Z with i = 1, p = 5 or 11 and i = 2, p ≡ 3 mod 4.
+    Given tuples of vectors in Nd , e = (e1 , . . . , eu ) and f = (f1 , . . . , fv ), we write |e| = ui=1 ei
+                                                                                                     P
+and, for all vectors n in Nd and all natural integers m, we set
+                              Qu
+                                    (ei · n)!                              X
+                 Qe,f (n) := Qi=1
+                                v              and       S e,f (m) :=                  Qe,f (n).
+                                i=1 (fi · n)!                              d
+                                                                       n∈N ,|n|=m
+
+                                                      3
+     Let S := {1 ≤ i ≤ u : ei ≥ 1}. For every positive integer r, we say that e is r-admissible
+if
+                        #S + min #{1 ≤ i ≤ u : i ∈
+                                                 / S, ei ≥ d1k } ≥ r.
+                               1≤k≤d
+
+
+
+   For all primes p, we write Fdp for the set of all functions g : Nd → Zp such that, for
+all natural integers K, there exists a sequence (PK,k )k≥0 of polynomial functions with
+coefficients in Zp which converges pointwise to g on {0, . . . , K}d . For all tuples e and f of
+vectors in Nd , all g ∈ Fdp and all natural integers m, we set
+                                              X
+                               Sge,f (m) :=          Qe,f (n)g(n).
+                                               n∈Nd ,|n|=m
+
+
+                             d
+   Finally, we set θ := z dz     and we say that a differential operator L in Zp [z, θ] is of type I
+if there is a natural integer q such that:
+      • L = P0 (θ) + zP1 (θ) + · · · + z q Pq (θ) with Pk (X) ∈ Zp [X] for 0 ≤ k ≤ q;
+      • P0 (Z×       ×
+              p ) ⊂ Zp ;
+                                                      Qk−1
+      • for all k in {2, . . . , q}, we have Pk (X) ∈ i=1   (X + i)2 Zp [X].
+We say that a differential operator L in Zp [z, θ] is of type II if
+      • L = P0 (θ) + zP1 (θ) + z 2 P2 (θ) with Pk (X) ∈ Zp [X] for 0 ≤ k ≤ 2;
+      • P0 (Z×       ×
+              p ) ⊂ Zp ;
+      • P2 (X) ∈ (X + 1)Zp [X].
+
+1.4. Main results. The main result of this article is the following.
+Theorem 1. Let e and f = (1k1 , . . . , 1kv ) be two disjoint tuples of vectors in Nd such that
+|e| = |f |, for all i in {1, . . . , v}, ki is in {1, . . . , d}, and e is 2-admissible. Let p be a fixed
+prime. Assume that fSe,f is annihilated by a differential operator L ∈ Zp [z, θ] such that at
+least one of the following conditions holds:
+      • L is of type I.
+      • L is of type II and p − 1 ∈ Zp (Se,f ).
+Then, for all natural integers n and all functions g in Fdp , we have
+                      Se,f (n) ∈ pαp (Se,f ,n) Z   and Sge,f ∈ pαp (Se,f ,n)−1 Zp .
+  In Section 1.6, we show that Theorem 1 applies to many classical sequences. In partic-
+ular, Theorem 1 implies Conjectures A-C. Indeed, we have A1 = Se1 ,f1 and A2 = Se2 ,f2
+with d = 2,
+                                                                                    
+          e1 = (2, 1), (2, 1) and f1 = (1, 0), (1, 0), (1, 0), (1, 0), (0, 1), (0, 1) ,
+and
+                                                                                       
+               e2 = (2, 1), (1, 1)       and f2 = (1, 0), (1, 0), (1, 0), (0, 1), (0, 1) .
+                                                     4
+Furthermore, it is well known that fA1 , respectively fA2 , is annihilated by the differential
+operator L1 , respectively L2 , defined by
+                       L1 = θ3 − z(34θ3 + 51θ2 + 27θ + 5) + z 2 (θ + 1)3
+and
+                        L2 = θ2 − z(11θ2 + 11θ + 3) − z 2 (θ + 1)2 .
+Since L1 and L2 are of type I for all primes p, the conditions of Theorem 1 are satisfied by
+A1 and A2 , and Conjectures A-C hold. In addition, for all primes p and all natural integers
+n and α, we obtain that
+      n     2        2                           n     2       
+          α n    n+k                                     α n     n+k
+    X                                              X
+                               αp (A1 ,n)−1
+        k                  ∈p               Z and      k                ∈ pαp (A2 ,n)−1 Z.
+    k=0
+             k      k                              k=0
+                                                           k       k
+
+  We provide a similar result which applies to the constant terms of powers of certain
+Laurent polynomials. Consider a Laurent polynomial
+                                        k
+                                        X
+                               Λ(x) =         αi xai ∈ Zp [x±            ±
+                                                            1 , . . . , xd ],
+                                        i=1
+              d
+where ai ∈ Z and αi 6= 0 for i in {1, . . . , k}. Recall that the Newton polyhedron of Λ is
+the convex hull of {a1 , . . . , ak } in Rd . Hence we have the following result.
+Theorem 2. Let p be a fixed prime. Let Λ(x) ∈ Zp [x±                 ±
+                                                        1 , . . . , xd ] be a Laurent polynomial,
+and consider the sequence of the constant terms of powers of Λ defined, for all natural
+integers n, by
+                                     A(n) := Λ(x)n 0 .
+                                                    
+
+Assume that the Newton polyhedron of Λ contains the origin as its only interior integral
+point, and that fA is annihilated by a differential operator L in Zp [z, θ] such that at least
+one of the following conditions holds:
+     • L is of type I.
+     • L is of type II and p − 1 ∈ Zp (A).
+Then, for all natural integers n, we have
+                                        A(n) ∈ pαp (A,n) Zp .
+   For example, Theorem 2 applies to Apéry numbers A1 thanks to the following formula
+of Lairez [18]:
+                                                                 n 
+                            (1 + z)(yz + z + 1)(1 + x)(xy + x + y)
+                A1 (n) =                                                        .
+                                             xyz                        (0,0,0)
+
+
+   By a result of Samol and van Straten [23], if Λ(x) ∈ Zp [x±            ±
+                                                              1 , . . . , xd ] contains the origin as
+its only interior integral point, then [Λ(x)n ]0 n≥0 satisfies the p-Lucas property, which is
+essential for the proof of Theorem 2. Likewise, the proof of Theorem 1 rests on the fact that
+Se,f satisfies the p-Lucas property when |e| = |f |, e is 2-admissible and f = (1k1 , . . . , 1kv ).
+                                                     5
+Since those results deal with multisums of factorial ratios, it seems natural to study similar
+arithmetic properties for simpler numbers such as families of factorial ratios. To that
+purpose, we prove Theorem 3 below which gives an effective criterion for Qe,f to satisfy
+the p-Lucas property for almost all primes p (3). Furthermore, Theorem 3 shows that
+if A := Qe,f satisfies the p-Lucas property for almost all primes p, then, for all natural
+integers n and all primes p, we have A(n) ∈ pαp (A,n) Z.
+  To state this result, we introduce some additional notations. For all tuples e and f of
+vectors in Nd , we write ∆e,f for Landau’s function defined, for all x in Rd , by
+                                          u
+                                          X                  v
+                                                             X
+                            ∆e,f (x) :=         ⌊ei · x⌋ −         ⌊fi · x⌋ ∈ Z,
+                                          i=1                i=1
+
+where ⌊·⌋ denotes the floor function. Therefore, according to Landau’s criterion [19] and a
+precision of the author [11], we have the following dichotomy.
+     • If, for all x in [0, 1]d , we have ∆e,f (x) ≥ 0, then Qe,f is a family of integers;
+     • if there exists x in [0, 1]d such that ∆e,f (x) ≤ −1, then there are only finitely many
+        primes p such that Qe,f is a family of p-adic integers.
+  In the rest of the article, we write De,f for the semi-algebraic set of all x in [0, 1)d such
+that there exists a component d of e or f satisfying d · x ≥ 1. Observe that ∆e,f vanishes
+on the nonempty set [0, 1)d \ De,f .
+Theorem 3. Let e and f be disjoint tuples of vectors in Nd such that Qe,f is a family of
+integers. Then we have the following dichotomy.
+    (1) If |e| = |f | and if, for all x in De,f , we have ∆e,f (x) ≥ 1, then for all primes p,
+        Qe,f satisfies the p-Lucas property;
+    (2) if |e| =
+               6 |f | or if there exists x in De,f such that ∆e,f (x) = 0, then there are only
+        finitely many primes p such that Qe,f satisfies the p-Lucas property.
+  Furthermore, if Qe,f satisfies the p-Lucas property for all primes p, then, for all n in Nd
+and every prime p, we have
+                                      Qe,f (n) ∈ pαp (Qe,f ,n) Z.
+Remark. Theorem 3 implies that Qe,f satisfies the p-Lucas property for all primes p if and
+only if all Taylor coefficients at the origin of the associated mirror maps ze,f,k , 1 ≤ k ≤ d,
+are integers (see Theorems 1 and 3 in [11]). Indeed, if ∆e,f is nonnegative on [0, 1]d and if
+    6 |f |, then there exists k in {1, . . . , d} such that |e|(k) > |f |(k) .
+|e| =
+  Coster proved in [9] similar results to Theorems 1-3 for the coefficients of certain algebraic
+power series. Namely, given a prime p ≥ 3, integers a1 , . . . , ap−1, and a sequence A such
+that
+                                                                      1
+                           fA (z) = (1 + a1 z + · · · + ap−1 z p−1 ) 1−p ,
+  3Throughout this article, we say that an assertion A
+                                                         p is true for almost all primes p if there exists a
+constant C ∈ N such that Ap holds for all primes p ≥ C.
+                                                     6
+Coster proved that, for all natural integers n, we have
+                                                           
+                                             αp (A, n) + 1
+                               vp A(n) ≥                      .
+                                                    2
+
+1.5. Auxiliary results. The proof of Theorem 1 rests on three results which may be
+useful to study other sequences.
+
+Proposition 1. Let p be a fixed prime and A a Zp -valued sequence satisfying the p-Lucas
+property with A(0) in Z×
+                       p . Let A be the Zp -module spanned by A. Assume that
+
+   (a) there exists a set B of Zp -valued sequences with A ⊂ B such that, for all B in B,
+       all v in {0, . . . , p − 1} and all positive integers n, there exist A′ in A and a sequence
+       (Bk )k≥0 , Bk in B, such that
+                                                       ∞
+                                                       X
+                                             ′
+                          B(v + np) = A (n) +                pk+1 Bk (n − k);
+                                                       k=0
+
+   (b) fA (z) is annihilated by a differential operator L in Zp [z, θ] such that at least one of
+       the following conditions holds:
+         – L is of type I.
+         – L is of type II and p − 1 ∈ Zp (A).
+Then, for all B in B and all natural integers n, we have
+
+                       A(n) ∈ pαp (A,n) Zp       and    B(n) ∈ pαp (A,n)−1 Zp .
+
+   In Proposition 1 and throughout this article, if (A(n))n≥0 is a sequence taking its values
+in Z or Zp , then, for all negative integers n, we set A(n) := 0. Therefore, to prove
+Theorem 1, it suffices to show that Se,f satisfies the p-Lucas property and Condition (a)
+of Proposition 1 with B = {Sge,f : g ∈ Fdp }. To that purpose, we shall prove the following
+results.
+
+Proposition 2. Let e and f be disjoint tuples of vectors in Nd such that |e| = |f | and,
+for all x in De,f , ∆e,f (x) ≥ 1. Assume that e is 1-admissible. Then, Se,f is integer-valued
+and satisfies the p-Lucas property for all primes p.
+
+Proposition 3. Let p be a fixed prime. We write Γp for the p-adic Gamma function.
+Then, there exists a function g in F2p such that, for all natural integers n and m, we have
+                                            
+                              Γp (m + n)p
+                                              = 1 + g(m, n)p.
+                              Γp (mp)Γp (np)
+1.6. Application of Theorem 1. By applying Theorem 1, we obtain similar results to
+Conjectures A-C for numbers satisfying Apéry-like recurrence relations which we list below.
+Characters in brackets in the last column of the following table form the sequence number
+                                                   7
+in the Online Encyclopedia of Integer Sequences [25].
+
+           Sequence                      Qe,f (n1 , n2 )            L                 Reference
+     n  2 
+              n+k 2                      (2n1 + n2 )!2
+                 
+     X  n
+                                                                 [1, (γ)]     Apéry numbers (A005259)
+           k        k                      n1 !4 n2 !2
+     k=0
+      n 
+             n 2 n+k
+                         
+     X                              (2n1 + n2 )!(n1 + n2 )!
+                                                                 [26, D]      Apéry numbers (A005258)
+             k          k                 n1 !3 n2 !2
+      k=0
+                   n  2
+                                          (n1 + n2 )!2
+        X
+        2n               n                                                        Central binomial
+              =                                                   type I
+         n               k                 n1 !2 n2 !2                          coefficients (A000984)
+                  k=0
+             n
+                   n 3                    (n1 + n2 )!3
+           X        
+                                                                 [26, A]      Franel numbers (A000172)
+                   k                       n1 !3 n2 !3
+           k=0
+             n  4
+           X       n                      (n1 + n2 )!4
+                                                                 [14],[15]            (A005260)
+                   k                       n1 !4 n2 !4
+           k=0
+   n                      
+ X      n 2k          2(n − k)     (n1 + n2 )!(2n1 )!(2n2 )!
+                                                                 [1, (d)]             (A081085)
+        k      k        n−k               n1 !3 n2 !3
+  k=0
+         n  2                                                             Number of abelian squares
+        X      n       2k             (n1 + n2 )!2 (2n1 )!
+                                                                 [26, C]     of length 2n over an alphabet
+               k        k                 n1 !4 n2 !2                           with 3 letters (A002893)
+        k=0
+   n  2  
+                                   (n1 + n2 )!2 (2n1 )!(2n2 )!
+                               
+ X     n       2k     2(n − k)
+                                                                 [1, (α)]     Domb numbers (A002895)
+       k        k        n−k              n1 !4 n2 !4
+ k=0
+     n  2 
+                   2(n − k) 2           (2n1 )!2 (2n2 )!2
+                            
+    X     2k
+                                                                 [1, (β)]             (A036917)
+          k          n−k                   n1 !4 n2 !4
+   k=0
+
+  All differential operators listed in the above table are of type I for all primes p, except
+                                    Pn     n 4
+                                            
+the one associated with A5 (n) := k=0 k which reads
+               L5 = θ3 − z2(2θ + 1)(3θ2 + 3θ + 1) − z 2 4(θ + 1)(4θ + 5)(4θ + 3).
+Hence L5 is of type II for all primes p. By a result of Calkin [8, Proposition 3], for all
+primes p, we have A5 (p − 1) ≡ 0 mod p, i. e. p − 1 is in Zp (A5 ). Thus we can apply
+Theorem 1 to A5 .
+  Observe that the generating function of the central binomial coefficients is annihilated
+by the differential operator L = θ − z(4θ + 2) which is of type I for all primes p.
+  According to the  recurrence
+                               relation found by Almkvist and Zudilin (see Case (d) in [1]),
+          Pn     n 2k 2(n−k)
+                                is also Sequence E in Zagier’s list [26], that is
+                       
+A6 (n) := k=0 k k         n−k
+                                        ⌊n/2⌋          2
+                                         X
+                                                n−2k  n  2k
+                              A6 (n) =        4               .
+                                         k=0
+                                                      2k k
+                                                         8
+                                                                  2  2(n−k)
+  Furthermore, according to [24], Domb numbers A8 (n) = nk=0 nk 2k
+                                                          P
+                                                                      k    n−k
+                                                                               are also
+the numbers of abelian squares of length 2n over an alphabet with 4 letters.
+
+  Now we consider the numbers Ci (n) of abelian squares of length 2n over an alphabet
+with i letters which, for all positive integers i ≥ 2, satisfy (see [24])
+                                                                                 2
+                                               X                     n!
+                                Ci (n) =                                               .
+                                           k1 +···+ki =n
+                                                                k1 ! · · · ki !
+                                            k1 ,...,ki ∈N
+
+
+According to [7], Ci (n) is also the 2n-th moment of the distance to the origin after i steps
+traveled by a walk in the plane with unit steps in random directions.
+   To apply Theorem 1 to Ci , it suffices to show that fCi is annihilated by a differential
+operator of type I for all primes p. Indeed, by Proposition 1 and Theorem 2 in [7], for all
+j ≥ 2, Cj (n) satisfies the recurrence relation of order ⌈j/2⌉ with polynomial coefficients of
+degree j − 1:
+                                      i                                αk −1 !
+                 X            X Y                               n − k
+   nj−1 Cj (n) +       nj−1             (−αk )(j + 1 − αk )                      Cj (n − i) = 0,
+                 i≥1        α ,...,α k=1
+                                                              n − k + 1
+                            1     i
+                                                                                          (1.5)
+where the sum is over all sequences of positive integers α1 , . . . , αi satisfying αk ≤ j and
+αk+1 ≤ αk − 2. We consider i ≥ 2 and i positive integers α1 , . . . , αi ≤ j satisfying
+αk+1 ≤ αk − 2. We have
+                 i        αk −1                           i−1
+                                                                                           !
+            j−1
+                Y     n−k           nj−1                    Y
+           n                      = α1 −1                          (n − k)αk −αk+1             (n − i)αi −1 ,
+                k=1
+                     n−k+1         n                        k=1
+
+
+with j − α1 ≥ 0, αk − αk+1 ≥ 2 and αi − 1 ≥ 0. Then, fCj (z) is annihilated by a differential
+operator L = P0 (θ) + zP1 (θ) + · · · + z q Pq (θ) with P0 (θ) = θj−1 and, for all i ≥ 2,
+
+                                  i−1
+                                  Y                                  i−1
+                                                                     Y
+                       Pi (θ) ∈         (θ + i − k)2 Z[θ] ⊂                (θ + k)2 Z[θ],
+                                  k=1                                k=1
+
+
+so that L is of type I for all primes p, as expected.
+
+
+1.7. Structure of the article. In Section 2, we use several results of [11] to prove Theo-
+rem 3. Section 3 is devoted to the proofs of Theorem 2 and Proposition 1. In particular, we
+prove Lemma 1 which points out the role played by differential operators in our proofs. In
+Section 4, we prove Theorem 1 by applying Proposition 1 to Se,f . It is the most technical
+part of this article.
+                                                      9
+                                      2. Proof of Theorem 3
+   First, we prove that if |e| = |f |, then, for all primes p, all a in {0, . . . , p − 1}d and all n
+in Nd , we have
+                                         Qu Q⌊ei ·a/p⌋          ei ·n
+                                                                       
+                     Qe,f (a + np)         i=1   j=1         1 +   j
+                                      ∈ Q Q                            (1 + pZp ).            (2.1)
+                    Qe,f (a)Qe,f (n)       v     ⌊fi ·a/p⌋
+                                                             1 + fi ·n
+                                                i=1    j=1                   j
+
+Indeed, we have
+                            Qe,f (a + np)      Qe,f (a + np)     Qe,f (np)
+                                            =                  ·           .
+                           Qe,f (a)Qe,f (n)   Qe,f (a)Qe,f (np) Qe,f (n)
+Since |e| = |f |, we can apply [11, Lemma 7] (4) with c = 0, m = n and s = 0 which yields
+                                           Qe,f (np)
+                                                     ∈ 1 + pZp .
+                                           Qe,f (n)
+Furthermore, we have
+                                                  Qu Qei ·a
+                       Qe,f (a + np)         1         i=1    j=1 (j + ei · np)
+                                        =          Qv Qfi ·a
+                      Qe,f (a)Qe,f (np)   Qe,f (a) i=1 j=1 (j + fi · np)
+                                          Qu Qei ·a           ei ·np
+                                                                       
+                                           i=1    j=1     1 +     j
+                                        = Q Q                        
+                                            v     fi ·a        fi ·np
+                                            i=1   j=1     1 +     j
+                                          Qu Q⌊ei ·a/p⌋                  
+                                                                    ei ·n
+                                           i=1    j=1        1+ j
+                                        ∈ Q Q                             (1 + pZp ),
+                                            v     ⌊fi ·a/p⌋         fi ·n
+                                            i=1   j=1        1  +     j
+
+because, if p does not divide j, then 1 + (ei · np)/j belongs to 1 + pZp . This finishes the
+proof of (2.1).
+  Now we prove Assertion (1) in Theorem 3. Let p be a fixed prime number. It is well
+known that, for all natural integers n, we have
+                                               ∞     
+                                              X    n
+                                    vp (n!) =           .
+                                              ℓ=1
+                                                   pℓ
+
+Thus, for all vectors n in Nd , we have
+                                                       ∞                    
+                                                      X                n
+                                     vp Qe,f (n) =           ∆e,f                .
+                                                       ℓ=1
+                                                                        pℓ
+
+  4The proof of this lemma uses a lemma of Lang which contains an error. Fortunately, Lemma 7 remains
+true. Details of this correction are presented in [12, Section 2.4].
+                                                      10
+Let fix n in Nd and a in {0, . . . , p−1}d. Let {·} denote the fractional part function. For any
+vector of real numbers x = (x1 , . . . , xd ), we set {x} := ({x1 }, . . . , {xd }). Since |e| = |f |,
+we have
+                                          ∞                              
+                                       X             a + np                  a
+                  vp Qe,f (a + np) =          ∆e,f        ℓ
+                                                                  ≥ ∆e,f           ,
+                                         ℓ=1
+                                                        p                      p
+because ∆e,f is nonnegative on [0, 1]d . On the one hand, if a/p is in De,f , then both
+Qe,f (a + np) and Qe,f (a)Qe,f (n) are congruent to 0 modulo p. On the other hand, if a/p
+is not in De,f , then, for all d in e or f , we have ⌊d · a/p⌋ = 0 so that (2.1) yields
+                           Qe,f (a + np) ≡ Qe,f (a)Qe,f (n) mod pZp ,
+as expected. This proves Assertion (1) in Theorem 3.
+  Now we prove Assertion (2) in Theorem 3. If |e| =            6 |f | then, since ∆e,f is nonnegative
+on [0, 1]d , there exists k in {1, . . . , d} such that |e|(k) − |f |(k) = ∆e,f (1k ) ≥ 1. Thereby, for
+almost all primes p, we have
+                                          ∞                                       
+                                  X                1 k + 1k p              1k
+              vp Qe,f (1k + 1k p) =          ∆e,f                ≥ ∆e,f        + 1k ≥ 1,
+                                                        pℓ                  p
+                                         ℓ=1
+                   
+but vp Qe,f (1k ) = 0 so that Qe,f does not satisfy the p-Lucas property.
+   Throughout the rest of this proof, we assume that |e| = |f |. According to Section 7.3.2
+in [11], there exist k in {1, . . . , d} and a rational fraction R(X) in Q(X), R(X) 6= 1, such
+that, for all large enough prime numbers p, we can choose ap in {0, . . . , p − 1}d satisfying
+Qe,f (ap ) ∈ Z×
+              p , and such that, for all natural integers n, we have (see [11, (7.10)])
+
+                     Qe,f (ap + 1k np) ∈ R(n)Qe,f (ap )Qe,f (1k n)(1 + pZp ).
+We fix a natural integer n satisfying R(n) 6= 1. For almost all primes p, the numbers R(n),
+Qe,f (1k n) and Qe,f (ap ) are invertible in Zp , and R(n) 6≡ 1 mod pZp . Thus, we obtain
+                       Qe,f (ap + 1k np) 6≡ Qe,f (ap )Qe,f (1k n)   mod pZp ,
+which finishes the proof of Assertion (2) in Theorem 3.
+   Now we assume that |e| = |f | and that, for all x in De,f , we have ∆e,f (x) ≥ 1. Hence,
+for every prime p, we have
+                     Zp (Qe,f ) = v ∈ {0, . . . , p − 1}d : v/p ∈ De,f .
+                                 
+
+Furthermore, if v/p belongs to De,f , then, for all positive integers N and all vectors
+a0 , . . . , aN −1 in {0, . . . , p − 1}d , we have
+                                      a0 + a1 p + · · · + aN −1 pN −1 + vpN
+                                                                            
+                            v
+                                ≤                                              ∈ De,f ,
+                            p                           pN +1
+so that, for every n in Nd , n = ∞                     k                            d
+                                           P
+                                              k=0 nk p with nk ∈ {0, . . . , p − 1} , we have
+                                             ∞
+                                                        (  Pℓ−1          )!
+                                                                       k
+                                                              k=0 nk p
+                                       X
+                       vp Qe,f (n) =            ∆e,f                        ≥ αp (Qe,f , n),
+                                            ℓ=1
+                                                                pℓ
+                                                  11
+and Theorem 3 is proved.
+
+                     3. Proofs of Theorem 2 and Proposition 1
+3.1. Induction via Apéry-like recurrence relations. In this section, we fix a prime
+p. If A is a Zp -valued sequence, then, for all natural integers r, we write UA (r) for the
+assertion “For all n, i ∈ N, i ≤ r, if αp (A, n) ≥ i, then A(n) ∈ pi Zp ”. As a first step, we
+shall prove the following result.
+Lemma 1. Let A be a Zp -valued sequence satisfying the p-Lucas property with A(0) in Z×    p.
+Assume that fA is annihilated by a differential operator L ∈ Zp [z, θ] such that at least one
+of the following conditions holds:
+      • L is of type I.
+      • L is of type II and p − 1 ∈ Zp (A).
+Let r be a natural integer such that UA (r) holds. Then, for all n0 in Zp (A) and all natural
+integers m satisfying αp (A, m) ≥ r, we have
+                                      A(n0 + mp) ∈ pr+1 Zp .
+Proof. Since A satisfies the p-Lucas property, we can assume that r is nonzero. The series
+fA (z) is annihilated by a differential operator L = P0 (θ) + zP1 (θ) + · · · + z q Pq (θ) with
+Pk (X) in Zp [X] and P0 (Z×       ×
+                           p ) ⊂ Zp . Thus, for every natural integer n, we have
+                                   q
+                                   X
+                                          Pk (n − k)A(n − k) = 0.                                (3.1)
+                                    k=0
+
+  We fix a natural integer m satisfying αp (A, m) ≥ r. In particular, since r is nonzero and
+A(0) is invertible in Zp , we have m ≥ 1. Furthermore, for all v in {0, . . . , p − 1}, we also
+have αp (A, v + mp) ≥ r. According to UA (r), we obtain that, for all v in {0, . . . , p − 1},
+A(v + mp) belongs to pr Zp so that A(v + mp) =: β(v, m)pr , with β(v, m) ∈ Zp .
+  By (3.1), for all v in {q, . . . , p − 1}, we have
+        q                                               q
+        X                                               X
+                                                    r
+   0=         Pk (v − k + mp)A(v − k + mp) = p                Pk (v − k + mp)β(v − k, m)
+        k=0                                             k=0
+                                                         q
+                                                        X
+                                                ≡ pr          Pk (v − k)β(v − k, m)   mod pr+1 Zp ,
+                                                        k=0
+
+because, for all polynomials P in Zp [X] and all integers a and c, we have P (a + cp) ≡ P (a)
+mod pZp . Thus, for all v in {q, . . . , p − 1}, we obtain
+                           q
+                           X
+                                 Pk (v − k)β(v − k, m) ≡ 0         mod pZp .                     (3.2)
+                           k=0
+
+  We claim that if v is in {1, . . . , q − 1}, then, for all k in {v + 1, . . . , q}, we have
+                           Pk (v + mp − k)A(v + mp − k) ∈ pr+1 Zp .                              (3.3)
+                                                  12
+  Indeed, on the one hand, if L is of type II, then we have q = 2 and P2 (X) belongs to
+(X + 1)Zp [X] which yields
+                                                                 
+                     P2 (−1 + mp)A(−1 + mp) ∈ pA p − 1 + (m − 1)p Zp .
+
+Since 0 is not in Zp (A), we have αp (A, m − 1) ≥ r − 1 which, together with p − 1 ∈ Zp (A),
+leads to
+                                                       
+                                αp A, p − 1 + (m − 1)p ≥ r.
+
+According to UA (r), we obtain that pA p − 1 + (m − 1)p is in pr+1 Zp , as expected. On
+                                                                   
+the other hand, if L is of type I, then for all v in {1, . . . , q − 1} and all k in {v + 1, . . . , q},
+we have
+                                                  k−1
+                                                                           !
+                                                  Y
+                                                      (v + mp − k + i)2 .
+                                        
+                    vp Pk (v + mp − k) ≥ vp
+                                                       i=1
+
+
+Writing k − v = a + bp with a in {0, . . . , p − 1} and b in N, we obtain k − 1 ≥ a + bp so that
+
+                            k−1
+                                                    !     (
+                            Y                              b     if a = 0;
+                       vp      (mp + i − a − bp)        ≥                  .
+                             i=1
+                                                           b + 1 if a ≥ 1.
+
+Thus, it is enough to prove that
+                                            (
+                                             pr+1−2b Zp         if a = 0;
+                            A(v + mp − k) ∈                               .                       (3.4)
+                                             pr−1−2b Zp         if a ≥ 1.
+
+We have v + mp − k = −a + (m − b)p. If −a + (m − b)p is negative, then A(v + mp − k) = 0
+and (3.4) holds. If m − b is nonnegative, then we have αp (A, m − b) ≥ r − b. Thus, we
+have either a = 0 and αp (A, v + mp − k) ≥ r − b, or a, m − b ≥ 1 and
+                                                               
+                αp (A, v + mp − k) = αp A, p − a + (m − b − 1)p ≥ r − b − 1.
+
+Hence Assertion UA (r) yields
+                                            (
+                                             pr−b Zp            if a = 0;
+                            A(v + mp − k) ∈                               .
+                                             pr−1−b Zp          if a ≥ 1.
+
+If a = 0, then b ≥ 1 so that (3.4) holds and (3.3) is proved.
+                                                  13
+  By (3.3), for all natural integers v satisfying 1 ≤ v ≤ min(q − 1, p − 1), we have
+                          q
+                          X
+                   0=            Pk (v − k + mp)A(v − k + mp)
+                          k=0
+                          v
+                          X
+                      ≡          Pk (v − k + mp)A(v − k + mp)           mod pr+1 Zp
+                          k=0
+                                v
+                                X
+                            r
+                      ≡p              Pk (v − k + mp)β(v − k, m) mod pr+1 Zp
+                                k=0
+                                v
+                                X
+                      ≡ pr            Pk (v − k)β(v − k, m)    mod pr+1 Zp .
+                                k=0
+
+Thus, for all natural integers v satisfying 1 ≤ v ≤ min(q − 1, p − 1), we have
+                          Xv
+                              Pk (v − k)β(v − k, m) ≡ 0 mod pZp .                           (3.5)
+                                k=0
+
+
+  Both sequences (β(v, m))0≤v≤p−1 and (A(v))0≤v≤p−1 satisfy Equations (3.2) and (3.5).
+Furthermore, for all v in {1, . . . , p − 1}, P0 (v) and A(0) are invertible in Zp . Hence there
+exists γ(m) in {0, . . . , p − 1} such that, for all v in {0, . . . , p − 1}, we have β(v, m) ≡
+A(v)γ(m) mod pZp so that
+                            A(v + mp) ≡ A(v)γ(m)pr              mod pr+1 Zp .
+Since n0 is in Zp (A), we obtain that A(n0 + mp) belongs to pr+1 Zp and Lemma 1 is
+proved.                                                                         
+3.2. Proof of Theorem 2. Let p be a fixed prime number. For every positive integer n,
+we set ℓ(n) := ⌊logp (n)⌋ + 1 the length of the expansion of n to the base p, and ℓ(0) := 1.
+For all natural integers n1 , . . . , nr , we set
+                   n1 ∗ · · · ∗ nr := n1 + n2 pℓ(n1 ) + · · · + nr pℓ(n1 )+···+ℓ(nr−1 ) ,
+so that the expansion of n1 ∗ · · · ∗ nr to the base p is the concatenation of the respective
+expansions of n1 , . . . , nr . Then, by a result of Mellit and Vlasenko [21, Lemma 1], there
+exists a Zp -valued sequence (cn )n≥0 such that, for all positive integers n, we have
+                                X
+                A(n) =                 cn1 · · · cnr and cn ≡ 0 mod pℓ(n)−1 Zp .        (3.6)
+                            n1 ∗···∗nr =n
+                          1≤r≤ℓ(n), nr >0
+
+   For every natural integer r, we write U(r) for the assertion: “For all n, i ∈ N, i ≤ r, if
+αp (A, n) ≥ i, then A(n), cn ∈ pi Zp ”. To prove Theorem 2, it suffices to show that, for all
+natural integers r, Assertion U(r) holds.
+   First we prove U(1). By Theorem 1 in [21], A satisfies the p-Lucas property. In addition,
+if v is in Zp (A), then v is nonzero because A(0) = 1, and by (3.6) we have cv = A(v) ∈ pZp .
+                                                    14
+Now, if a natural integer n satisfies ℓ(n) = 2 and αp (A, n) ≥ 1, then Equation (3.6) yields
+A(n) ≡ cn mod pZp , so that cn is in pZp . Hence, by induction on ℓ(n), we obtain that,
+for all natural integers n satisfying αp (A, n) ≥ 1, cn belongs to pZp , so that U(1) holds.
+  Let r be a positive integer such that U(r) holds. We shall prove that U(r + 1) is true.
+For all positive integers M, we write UM (r + 1) for the assertion:
+        “For all n, i ∈ N, n ≤ M, i ≤ r + 1, if αp (A, n) ≥ i, then A(n), cn ∈ pi Zp ”.
+Hence UM (r + 1) is true if ℓ(M) ≤ r. Let M be a positive integer such that UM (r + 1)
+holds. We shall prove UM +1 (r + 1). By Assertions U(r) and UM (r + 1), it suffices to prove
+that if αp (A, M + 1) is greater than r, then A(M + 1) and cM +1 belong to pr+1 Zp . In the
+rest of the proof, we assume that αp (A, M + 1) is greater than r.
+ If u and n1 , . . . , nu are natural integers satisfying 2 ≤ u ≤ ℓ(M + 1) and n1 ∗ · · · ∗ nu =
+M + 1 with nu > 0, then, for all i in {1, . . . , u}, we have ni ≤ M and
+                    αp (A, n1 ) + · · · + αp (A, nu ) = αp (A, M + 1) ≥ r + 1.
+Then there exist 1 ≤ a1 < · · · < ak ≤ u and 1 ≤ i1 , . . . , ik ≤ r + 1 such that αp (A, naj ) ≥ ij
+and i1 + · · · + ik ≥ r + 1. Thereby, Assertion UM (r + 1) yields cn1 · · · cnu ∈ pr+1 Zp , so that
+                                    X
+                                              cn1 · · · cnu ∈ pr+1 Zp .
+                                n1 ∗···∗nu =M +1
+                              2≤u≤ℓ(M +1), nu >0
+
+By (3.6), we obtain
+           A(M + 1) ≡ cM +1      mod pr+1 Zp       and cM +1 ≡ 0 mod pℓ(M +1)−1 Zp .
+Hence it suffices to consider the case ℓ(M +1) = r+1. In particular, we have M +1 = v+mp
+where v is in Zp (A) and m is a natural integer satisfying αp (A, m) = r. Since U(r) holds,
+Lemma 1 yields A(M + 1) ∈ pr+1 Zp . Thus we also have cM +1 ∈ pr+1 Zp and Assertion
+UM +1 (r + 1) holds. This finishes the proof of U(r + 1) so that of Theorem 2.           
+3.3. Proof of Proposition 1. Let p be a prime and A a Zp -valued sequence satisfying
+hypothesis of Proposition 1. For every natural integer n, we write α(n), respectively Z,
+as a shorthand for αp (A, n), respectively for Zp (A). For every natural integer r, we define
+Assertions
+               U(r) : “For all n, i ∈ N, i ≤ r, if α(n) ≥ i, then A(n) ∈ pi Zp .”,
+and
+      V(r) : “For all n, i ∈ N, i ≤ r, and all B ∈ B, if α(n) ≥ i, then B(n) ∈ pi−1 Zp ”.
+  To prove Proposition 1, we have to show that, for all natural integers r, Assertions U(r)
+and V(r) are true. We shall prove those assertions by induction on r.
+  Observe that Assertions U(0), V(0) and V(1) are trivial. Furthermore, since A satisfies
+the p-Lucas property, Assertion U(1) holds. Let r0 be a fixed positive integer, r0 ≥ 2, such
+that Assertions U(r0 − 1) and V(r0 − 1) are true. First, we prove Assertion V(r0 ).
+                                                   15
+  Let B in B and m in N be such that α(m) ≥ r0 . We write m = v + np with v
+in {0, . . . , p − 1}. Since r0 ≥ 2 and 0 does not belong to Z, we have n ≥ 1 and, by
+Assertion (a) in Proposition 1, there exist A′ in A and a sequence (Bk )k≥0 , with Bk in B,
+such that
+                                                X∞
+                                         ′
+                            B(v + np) = A (n) +    pk+1 Bk (n − k).                    (3.7)
+                                                           k=0
+In addition, we have α(n) ≥ r0 − 1 and, since 0 is not in Z, we have α(n − 1) ≥ r0 − 2.
+By induction, for all natural integers k satisfying k ≤ n, we have α(n − k) ≥ r0 − 1 − k.
+Thus, by (3.7) in combination with U(r0 − 1) and V(r0 − 1), we obtain
+              A′ (n) ∈ pr0 −1 Z and pk+1 Bk (n − k) ∈ pk+1+r0 −2−k Zp ⊂ pr0 −1 Zp ,
+so that B(v + np) belongs to pr0 −1 Zp and V(r0 ) is true.
+   Now we prove Assertion U(r0 ). We write UN (r0 ) for the assertion:
+        “For all n, i ∈ N, n ≤ N, i ≤ r0 , if α(n) ≥ i, then A(n) ∈ pi Zp ”.
+We shall prove UN (r0 ) by induction on N. Assertion U1 (r0 ) holds. Let N be a positive
+integer such that UN (r0 ) is true. Let n := n0 + mp ≤ N + 1 with n0 in {0, . . . , p − 1} and
+m in N. We can assume that α(n) ≥ r0 .
+   If n0 is in Z, then we have α(m) ≥ r0 − 1 and, by Lemma 1, we obtain that A(n)
+belongs to pr0 Zp as expected. If n0 is not in Z, then we have α(m) ≥ r0 . By Assertion (a)
+in Proposition 1, there exist A′ in A and a sequence (Bk )k≥0 with Bk in B such that
+                                                     ∞
+                                                     X
+                                           ′
+                                A(n) = A (m) +             pk+1Bk (m − k).
+                                                     k=0
+
+We have m ≤ N, α(m) ≥ r0 and α(m − k) ≥ r0 − k, hence, by Assertions UN (r0 ) and
+V(r0 ), we obtain that A(n) belongs to pr0 Zp . This finishes the induction on N and proves
+U(r0 ). Therefore, by induction on r0 , Proposition 1 is proved.                         
+
+                                     4. Proof of Theorem 1
+  To prove Theorem 1, we shall apply Proposition 1 to Se,f . As a first step, we prove that
+this sequence satisfies the p-Lucas property.
+Proof of Proposition 2. For all x in [0, 1]d , we have ∆e,f (x) = ∆e,f ({x}) ≥ 0 so that, by
+Landau’s criterion, Qe,f is integer-valued. Let p be a fixed prime, v in {0, . . . , p − 1} and
+n a natural integer. We have
+                                              X
+                       Se,f (v + np) =               Qe,f (k1 , . . . , kd ).
+                                               k1 +···+kd =v+np
+                                                      ki ∈N
+
+Write ki = ai + mi p with ai in {0, . . . , p − 1} and mi in N. If a1 + · · · + ad 6= v, then we have
+a1 + · · · + ad ≥ p and there exists i in {1, . . . , d} such that ai ≥ p/d. Since e is 1-admissible,
+(a1 , . . . , ad )/p belongs to De,f so that ∆e,f (a1 , . . . , ap )/p ≥ 1 and Qe,f (k1 , . . . , kd ) is in
+                                                      16
+pZp . In addition, by Theorem 3, Qe,f satisfies the p-Lucas property for all primes p. Hence
+we obtain
+                        X         X
+      Se,f (v + np) ≡                     Qe,f (a1 + m1 p, . . . , ad + md p) mod pZp
+                        a1 +···+ad =v m1 +···+md =n
+                         0≤ai ≤p−1        mi ∈N
+                           X             X
+                    ≡                             Qe,f (a1 , . . . , ad )Qe,f (m1 , . . . , md )   mod pZp
+                        a1 +···+ad =v m1 +···+md =n
+                         0≤ai ≤p−1        mi ∈N
+
+                    ≡ Se,f (v)Se,f (n)       mod pZp .
+This finishes the proof of Proposition 2.                                                                    
+   If e is 2-admissible then e is also 1-admissible. Furthermore, if f = (1k1 , . . . , 1kv ), then,
+for all x in De,f , we have
+                                              u
+                                              X
+                                   ∆e,f (x) =    ⌊ei · x⌋ ≥ 1.
+                                                      i=1
+Hence, if e and f satisfy the conditions of Theorem 1, then Proposition 2 implies that, for
+all primes p, Se,f has the p-Lucas property and Se,f (0) = 1 is invertible in Zp . Thereby,
+to prove Theorem 1, it remains to prove that Se,f satisfies Condition (a) in Proposition 1
+with
+                                   B = Sge,f : g ∈ Fdp .
+                                        
+
+First we prove that some special functions belong to F1p .
+
+4.1. Special functions in F1p . For all primes p, we write | · |p for the ultrametric norm
+on Qp (the field of p-adic numbers) defined by |a|p := p−vp (a) . Note       Pthat (Zp , | · |p ) is a
+compact space. Furthermore, if (cn )n≥0 is a Zp -valued sequence, then ∞       n=0 cn is convergent
+in (Zp , | · |p ) if and only if |cn |p tends to 0 as n tends to infinity. In addition, if ∞
+                                                                                           P
+                                                                                               n=0 cn
+converges, then (cn )n∈N is a summable family in (Zp , | · |p ).
+  In the rest of the article, for all primes p and all positive integers k, we set Ψp,k,0(0) = 1,
+Ψp,k,i(0) = 0 for i ≥ 1 and, for all natural integers i and m, m ≥ 1, we set
+                                                                          
+                                       i      1   1                1
+                    Ψp,k,i(m) := (−1) σm,i      ,      ,...,                 ,
+                                              k k+p          k + (m − 1)p
+where σm,i is the i-th elementary symmetric polynomial of m variables. Let us remind to
+the reader that, for all natural integers m and i satisfying i > m ≥ 1, we have σm,i = 0.
+  The aim of this section is to prove that, for all primes p, all k in {1, . . . , p − 1} and all
+natural integers i, we have
+                                         i!Ψp,k,i ∈ F1p .                                   (4.1)
+Proof of (4.1). Throughout this proof, we fix a prime number p and an integer k in
+{1, . . . , p − 1}. Furthermore, for all nonnegative integers i, we use Ψi as a shorthand
+for Ψp,k,i and N≥i as a shorthand for the set of integers larger than or equal to i. We shall
+                                                       17
+prove (4.1) by induction on i. To that end, for all natural integers i, we write Ai for the
+following assertion:
+        “There exists a sequence (Ti,r )r≥0 of polynomial functions with coefficients
+        in Zp which converges uniformly to i!Ψi on N”.
+   First, observe that, for all natural integers m, we have Ψ0 (m) = 1, so that Assertion
+A0 is true. Let i be a fixed positive integer such that assertions A0 , . . . , Ai−1 are true.
+According to the Newton-Girard formulas, for all integers m ≥ i, we have
+                                              i
+                                              X
+                i
+          i(−1) σm,i (X1 , . . . , Xm ) = −         (−1)i−t σm,i−t (X1 , . . . , Xm )Λt (X1 , . . . , Xm ),
+                                              t=1
+
+where Λt (X1 , . . . , Xm ) := X1t + · · · + Xmt
+                                                 . Thereby, for all integers m ≥ i, we have
+                                       i                                      
+                                     X                  1              1
+                        iΨi (m) = −        Ψi−t (m)Λt     ,...,                  .                            (4.2)
+                                     t=1
+                                                        k       k +  (m  − 1)p
+  For all natural integers j and t, we have
+                                                ∞                s
+                                            1 X (−1)s t − 1 + s
+                                                       
+                    1        1    1                               j
+                         t
+                           = t      j     = t+       t
+                                                                      ps ,                                    (4.3)
+                (k + jp)    k (1 + k p) t  k   s=1
+                                                   k      s       k
+
+where the right hand side of (4.3) is a convergent series in (Zp , | · |p) because k is invertible
+in Zp . Therefore, we obtain that
+                                              m−1 ∞                           s
+                                         m X X (−1)s t − 1 + s
+                                                           
+               1            1                                                   j
+          Λt     ,...,                 = t+                t
+                                                                                    ps
+               k       k + (m − 1)p      k    j=0 s=1
+                                                         k            s         k
+                                               ∞                              m−1
+                                                                                    !
+                                         m X (−1)s t − 1 + s s X s
+                                                                       
+                                       = t+          t+s
+                                                                          p       j .        (4.4)
+                                         k    s=1
+                                                   k           s              j=0
+
+According to Faulhaber’s formula, for all positive integers s, we have
+                      m−1     s+1                  
+                                       s+1−c s + 1      Bs+1−c
+                      X       X
+                    s      s
+                  p       j =     (−1)               ps        (m − 1)c ,
+                      j=0     c=1
+                                                c       s +  1
+
+where Bk is the k-th first Bernoulli number. For all positive integers s and t, we set
+R0,t (X) := X/k t and
+                                     s+1               
+                         1 t−1+s X              1−c s + 1     Bs+1−c
+            Rs,t (X) := t+s                (−1)            ps        (X − 1)c ,
+                       k       s       c=1
+                                                      c       s + 1
+so that
+                                                                      ∞
+                                      1            1                    X
+                             Λt         ,...,                       =         Rs,t (m).
+                                      k       k + (m − 1)p              s=0
+                                                         18
+In the rest of this article, for all polynomials P (X) = N         n
+                                                         P
+                                                           n=0 an X in Zp [X], we set
+                                            
+                               kP kp := max |an |p : 0 ≤ n ≤ N .
+We claim that, for all natural integers s and t, t ≥ 1, we have
+                     Rs,t (X) ∈ Zp [X],       kRs,t kp −→ 0 and Rs,t (0) = 0.                    (4.5)
+                                                          s→∞
+
+Indeed, on the one hand, if p = 2 and s = 1, then we have
+                                 −t
+                     R1,t (X) = t+1 X − 1 + (X − 1)2 ∈ XZ2 [X].
+                                                       
+                                k
+On the other hand, if p ≥ 3 or s ≥ 2, then we have ps > s + 1 so that vp (s + 1) ≤ s − 1.
+Furthermore, according to the von Staudt-Clausen theorem, we have vp (Bs+1−c ) ≥ −1.
+Thus, the coefficients of Rs,t (X) belong to Zp . To be more precise, we have vp (s + 1) ≤
+logp (s + 1), so that kRs,t kp −→ 0 as expected. In addition, we have
+                               s→∞
+                                                    s+1 
+                                    ps
+                                                            
+                                              t−1+s X s+1
+                   Rs,t (0) = −                               Bs+1−c
+                                (s + 1)k t+s    s    c=1
+                                                           c
+                                                    s 
+                                    ps
+                                                            
+                                              t−1+s X s+1
+                            =−                                Bd = 0,
+                                (s + 1)k t+s    s    d=0
+                                                           d
+
+where we used the well known relation satisfied by the Bernoulli numbers
+                             s        
+                            X     s+1
+                                         Bd = 0, (s ≥ 1).
+                            d=0
+                                    d
+
+
+   According to A0 , . . . , Ai−1 , for all j in {0, . . . , i − 1}, there exists a sequence (Tj,r )r≥0
+of polynomial functions with coefficients in Zp which converges uniformly to j!Ψj on N.
+According to (4.2) and (4.5), for all natural integers N, there exists SN in N such that, for
+all r ≥ SN and all m ≥ i, we have
+                                   i                             r
+                                   X (i − 1)!                    X
+                  i!Ψi (m) ≡ −                      Ti−t,r (m)         Rs,t (m)    mod pN Zp .
+                                   t=1
+                                       (i − t)!                  s=0
+
+Thus, the sequence (Ti,r )r≥0 of polynomial functions with coefficients in Zp , defined by
+                                   i                             r
+                                   X (i − 1)!                    X
+                   Ti,r (x) := −                    Ti−t,r (x)         Rs,t (x),   (x, r ∈ N),   (4.6)
+                                   t=1
+                                         (i − t)!                s=0
+
+converges uniformly to i!Ψi on N≥i . To prove Ai , it suffices to show that, for all m in
+{0, . . . , i − 1}, we have
+                                     Ti,r (m) −→ 0.                                  (4.7)
+                                                          r→∞
+                                                        19
+  Observe that Equations (4.6) and (4.5) lead to Ti,r (0) = 0. In particular, if i = 1, then
+(4.7) holds. Now we assume that i ≥ 2. For all m ≥ 2, we have
+                 m             m−1
+                                Y               
+                X
+                           j                X
+                    Ψj (m)X =        1−
+                j=0            w=0
+                                          k + wp
+                                                   m−2
+                                                       Y               
+                                           X                       X
+                             = 1−                           1−
+                                     k + (m − 1)p w=0            k + wp
+                                                   m−1
+                                           X           X
+                             = 1−                          Ψj (m − 1)X j .
+                                     k + (m − 1)p j=0
+Thereby, for all j in {1, . . . , m − 1}, we obtain that
+                                                          Ψj−1 (m − 1)
+                            Ψj (m) = Ψj (m − 1) −                      ,
+                                                          k + (m − 1)p
+with                                        ∞
+                                 1         X   (−1)s s
+                                         =        s+1
+                                                      p (m − 1)s .
+                            k + (m − 1)p   s=0
+                                                k
+Thus, there exists a sequence (Ur )r≥0 of polynomials with coefficients in Zp such that, for
+all positive integers N, there exits a natural integer SN such that, for all r ≥ SN and all
+m ≥ i + 1, we have
+               Ti,r (m) ≡ Ti,r (m − 1) − Ti−1,r (m − 1)Ur (m − 1) mod pN Zp .               (4.8)
+   But, if V1 (X) and V2 (X) are polynomials with coefficients in Zp and if there exists a
+natural integer a such that, for all m ≥ a, we have V1 (m) ≡ V2 (m) mod pN Zp , then, for
+all integers n, we have V1 (n) ≡ V2 (n) mod pN Zp . Indeed, let n be an integer, there exists
+a natural integer v such that n + vpN ≥ a. Thus, we obtain that
+                 V1 (n) ≡ V1 (n + vpN ) ≡ V2 (n + vpN ) ≡ V2 (n)       mod pN Zp .
+In particular, Equation (4.8) also holds for all positive integers m.
+  Furthermore, according to Ai−1 , for all m in {0, . . . , i − 2}, Ti−1,r (m) tends to zero as r
+tends to infinity. Thus, for all positive integers N, there exists a natural integer SN such
+that, for all r ≥ SN and all m in {1, . . . , i − 1}, we have
+                              Ti,r (m) ≡ Ti,r (m − 1) mod pN Zp .
+Since Ti,r (0) = 0, we obtain that Ti,r (m) ≡ 0 mod pN Zp for all m in {0, . . . , i − 1}, so that
+(4.7) holds. This finishes the induction on i and proves (4.1).                                 
+4.2. On the p-adic Gamma function. For every prime p, we write Γp for the p-adic
+Gamma function, so that, for all natural integers n, we have
+                                                          n−1
+                                                          Y
+                                                      n
+                                      Γp (n) = (−1)             λ.
+                                                          λ=1
+                                                          p∤λ
+                                                20
+The aim of this section is to prove Proposition 3.
+
+Proof of Proposition 3. Let p be a fixed prime number. For all natural integers n and m,
+we have
+
+                                                        (m+n)p            mp
+                                                                 !                !
+                            Γp (m + n)p                  Y                Y
+                                           =                     λ /           λ
+                            Γp (mp)Γp (np)              λ=np              λ=1
+                                                         p∤λ              p∤λ
+                                                        mp                      mp
+                                                                         !                 !
+                                                        Y                       Y
+                                              =               (np + λ) /               λ
+                                                        λ=1                     λ=1
+                                                        p∤λ                     p∤λ
+                                                   mp
+                                                                    !
+                                                   Y             np
+                                              =               1+     .                               (4.9)
+                                                   λ=1
+                                                                 λ
+                                                   p∤λ
+
+
+  Let X, T1 , . . . , Tm be m + 1 variables. Then, we have
+
+                    m
+                    Y                             ∞
+                                                  X
+                          (X − Tj ) = X m +         (−1)i σm,i (T1 , . . . , Tm )X m−i .
+                    j=1                           i=1
+
+
+Therefore, we obtain that
+
+            mp          p−1 m−1            
+            Y      np  Y Y             np
+                1+     =           1+
+            λ=1
+                   λ     k=1 ω=0
+                                      k + ωp
+            p∤λ
+                                 p−1        ∞                                                 !
+                                 Y          X                        −np            −np
+                             =         1+         (−1)i σm,i             ,··· ,
+                                 k=1        i=1
+                                                                      k         k + (m − 1)p
+                                 p−1        ∞
+                                                                           !
+                                 Y          X
+                             =         1+         (−1)i ni pi Ψp,k,i(m) .                           (4.10)
+                                 k=1        i=1
+
+
+Let k in {1, . . . , p − 1} be fixed. By (4.1), for all positive integers i, there exists a sequence
+(Pi,ℓ )ℓ≥0 of polynomial functions with coefficients in Zp which converges pointwise to i!Ψp,k,i .
+We fix a natural integer K. For all positive integers N, we set
+
+                                                    K+1
+                                                    X                   pi
+                              fN (x, y) := 1 +               (−1)i xi      Pi,N (y).
+                                                     i=1
+                                                                        i!
+                                                        21
+If n and m belong to {0, . . . , K}, then we have
+                                     ∞
+                                     X
+                      RN := 1 +            (−1)i ni pi Ψp,k,i (m) − fN (n, m)
+                                     i=1
+                              K+1
+                              X                pi
+                                    (−1)i ni
+                                                                         
+                          =                       i!Ψp,k,i (m) − Pi,N (m) −→ 0.
+                              i=1
+                                               i!                          N →∞
+
+
+Furthermore, we have fN (x, y) ∈ 1 + pZp [x, y]. Indeed, if i = i0 + i1 p + · · · + ia pa with ij in
+{0, . . . , p − 1}, then we set sp (i) := i0 + · · · + ia so that, for all positive integers i, we have
+                                               i − sp (i)   i(p − 2) + sp (i)
+                        i − vp (i!) = i −                 =                   > 0.
+                                                 p−1             p−1
+Hence, by (4.10), we obtain that there exists a function g in F2p such that, for all natural
+integers n and m, we have
+                              mp 
+                              Y        np 
+                                   1+       = 1 + g(n, m)p,
+                             λ=1
+                                       λ
+                                     p∤λ
+
+which, together with (4.9), finishes the proof of Proposition 3.                                    
+
+4.3. Last step in the proof of Theorem 1. Let A be the Zp -module spanned by Se,f .
+We set B = {Sge,f , g ∈ Fdp }. We shall prove that Se,f and B satisfy Condition (a) in
+Proposition 1.
+  Obviously, B is constituted of Zp -valued sequences and A is a subset of B. For all a in
+{0, . . . , p − 1}d and m in Nd , we have
+                                        Qu                Qei ·a
+                                          i=1 (ei · mp)!          (ei · mp + k)
+                        Qe,f (a + mp) = Qv                Qfk=1
+                                                             i ·a
+                                                                                .
+                                           i=1 (fi · mp)!  k=1 (fi · mp + k)
+For every natural integer n, we have
+                                       (np)!
+                                             = pn (−1)np Γp (np),
+                                        n!
+so that we have
+              Qu                                       Qu
+                i=1 (ei · mp)!    (|e|−|f |)·m               (−1)ei ·mp Γp (ei · mp)
+              Qv               =p              Qe,f (m) Qi=1
+                                                          v        fi ·mp Γ (f · mp)
+                                                                                     .
+                i=1 (fi · mp)!                            i=1 (−1)         p i
+
+Furthermore, we have
+  Qu Qei ·a
+               (ei · mp + k)
+  Qi=1
+    v   Qk=1
+         fi ·a
+    i=1  k=1 (fi · mp + k)
+                           Qu Qei ·a                                Qu Q⌊ei ·a/p⌋
+                            i=1 k=1,p∤k (ei · mp + k)    ∆e,f (a/p)  i=1  k=1     (ei · m + k)
+                         = Qv Qfi ·a                  ·p            Qv Q⌊fi ·a/p⌋              .
+                            i=1 k=1,p∤k (fi · mp + k)                 i=1 k=1     (fi · m + k)
+                                                      22
+Since |e| = |f |, we have
+                        Qu                                 Qu
+                          i=1 (−1)ei ·mp Γp (ei · mp)           Γp (ei · mp)
+                        Qv          f   ·mp
+                                                         = Qi=1
+                                                            v                .
+                           i=1 (−1)         Γp (fi · mp)    i=1 Γp (fi · mp)
+                                      i
+
+
+Let α1 , . . . , αd be natural integers with αi0 ≥ 1 for some i0 in {1, . . . , d}. By Proposition 3,
+there exists a function h in Fdp such that, for all natural integers m1 , . . . , md , we have
+                                                      
+                         Γp (α1 m1 + · · · + αd md )p
+                                                                    = 1 + h(m1 , . . . , md )p.
+      Γp (α1 m1 + · · · + (αi0 − 1)mi0 + · · · + αd md )p Γp (mi0 p)
+Hence, there exists a function h′ in Fdp such that, for all natural integers m1 , . . . , md , we
+have                                                 
+                    Γp (α1 m1 + · · · + αd md )p
+                                                       = 1 + h′ (m1 , . . . , md )p.
+                      Γp (m1 p)α1 · · · Γp (md p)αd
+Since f is only constituted by vectors 1k , there exists g ′ in Fdp such that, for all m in Nd ,
+we have                        Qu
+                                        Γp (ei · mp)
+                               Qi=1
+                                  v                    = 1 + g ′(m)p.
+                                  i=1   Γ p (fi · mp)
+Furthermore, if k is an integer coprime with p, and d a vector in Nd , then for every m in
+Nd , we have
+                                           ∞
+                                  1       X        (d · m)s
+                                        =     (−1)s s+1 ps ,
+                             d · mp + k   s=0
+                                                     k
+so that there is a function g ′′ in Fdp such that, for all m in Nd , we have
+                                          1      1
+                                                = + g ′′(m)p.
+                                     d · mp + k  k
+Hence, for all a in {0, . . . , p − 1}d , there exist a p-adic integer λa and a function ga in Fdp
+such that, for all m in Nd , we have
+                          Qu Qei ·a
+                               i=1   k=1,p∤k (ei · mp + k)
+                           Qv Qfi ·a                       = λa + ga (m)p.
+                               i=1   k=1,p∤k (fi · mp + k)
+Since f is only constituted by vectors 1k , for all i in {1, . . . , v}, we have ⌊fi · a/p⌋ = 0.
+Thereby, for all a in {0, . . . , p − 1}d , there exists a function ha in Zp + pFdp , such that, for
+all m in Nd , we have
+                                                                           u ⌊eY
+                                                                           Y   i ·a/p⌋
+                                                              ∆e,f (a/p)
+                Qe,f (a + mp) = Qe,f (m)ha (m)p                                       (ei · m + k).
+                                                                           i=1   k=1
+
+  Furthermore, if ⌊ei · a/p⌋ ≥ 1 for some i, then ∆e,f (a/p) ≥ 1. Hence we obtain that
+                                             u ⌊eY
+                                             Y   i ·a/p⌋
+                                ∆e,f (a/p)
+                       m 7→ p                           (ei · m + k) ∈ Zp + pFdp .
+                                             i=1   k=1
+                                                         23
+Let g be a function in Fdp . For all a in {0, . . . , p − 1}d and m in Nd , we set
+                                                                 u ⌊eY
+                                                                 Y   i ·a/p⌋
+                                                    ∆e,f (a/p)
+                  τa (m) := g(a + mp)ha (m)p                                (ei · m + k),
+                                                                 i=1   k=1
+
+so that τa ∈ Zp + pFdp . Therefore, for all v in {0, . . . , p − 1} and n in N, we have
+                                       X            X
+                 Sge,f (v + np) =                            g(a + mp)Qe,f (a + mp)
+                                    0≤a≤1(p−1)      m≥0
+                                                 |a+mp|=v+np
+                                       X            X
+                                =                            Qe,f (m)τa (m).
+                                    0≤a≤1(p−1)      m≥0
+                                                 |a+mp|=v+np
+
+If |a + mp| = v + np, then we have |a| = v + jp with
+                                                      
+                                           d(p − 1) − v
+                        0 ≤ j ≤ min n,                     =: M.
+                                                p
+Furthermore, we have ⌊|a|/p⌋ = j and there is k in {1, . . . , d} such that a(k) ≥ (v + jp)/d.
+Since e is 2-admissible and f is constituted by vectors 1k , we obtain that
+                                             u         
+                                           X     ei · a
+                              ∆e,f (a/p) =                ≥ 2j.
+                                            i=1
+                                                   p
+In particular, there is τa′ in Fdp such that τa = p2j τa′ . Hence, for all a in {0, . . . , p − 1}d , we
+have
+                      X        X                       X M        X         X
+  Sge,f (v + np) =                   Qe,f (m)τa (m) +       p2j                   Qe,f (m)τa′ (m).
+                   0≤a≤1(p−1) |m|=n                        j=1         0≤a≤1(p−1) |m|=n−j
+                      |a|=v                                             |a|=v+jp
+
+Therefore, there exist A′ in A and a sequence (Bk )k≥0 , with Bk in B, such that
+                                                                 ∞
+                                                                 X
+                     Sge,f (v + np) = A′ (n) + pB0 (n) +               pk+1 Bk (n − k).
+                                                                 k=1
+
+This shows that Se,f and B satisfy Condition (a) in Proposition 1, so that Theorem 1 is
+proved.                                                                              
+
+                                            References
+[1] G. Almkvist, W. Zudilin, Differential equations, mirror maps and zeta values. Mirror symmetry.
+    V,481–515, AMS/IP Stud. Adv. Math., 38, Amer. Math. Soc., Providence, RI, 2006.
+[2] R. Apéry, Irrationalité de ζ(2) et ζ(3), Astérisque 61 (1979), 11–13.
+[3] F. Beukers, Congruence properties of coefficients of solutions of Picard-Fuchs equations, Groupe de
+    travail d’analyse ultrametrique, tome 14 (1986-1987), Exposé 11, 1–6.
+[4] F. Beukers, Some congruences for the Apéry numbers, J. Number Theory, 21 (1985), 141–155.
+[5] F. Beukers, Another congruence for the Apéry numbers, J. Number Theory, 25 (1987), 201–210.
+                                                    24
+[6] F. Beukers, J. Stienstra, On the Picard-Fuchs equation and the formal Brauer group of certain
+    elliptic K3-surfaces, Math. Ann., 271 (1985), 269–304.
+[7] J. M. Borwein, D. Nuyens, A. Straub, J. Wan, Some arithmetic properties of short random walk
+    integrals, Ramanujan J. 26 (2011), no. 1, 109–132.
+[8] N. J. Calkin, Factors sums of powers of binomial coefficients, Acta Arith. 86 (1998), 17–26.
+[9] M. J. Coster, Congruence properties of coefficients of certain algebraic power series, Compositio
+    Math. 68 (1988), no. 1, 41–57.
+[10] S. Chowla, J. Cowles, M. Cowles, Congruences properties of Apéry numbers, J. Number Theory,
+    12 (1980), 188–190.
+[11] E. Delaygue, A criterion for the integrality of the Taylor coefficients of mirror maps in several
+    variables, Adv. Math. 234 (2013), pp. 414–452.
+[12] E. Delaygue, T. Rivoal, J. Roques, On Dwork’s p-adic formal congruences theorem and hyper-
+    geometric mirror maps, preprint (2013), arXiv:1309.5902v1 [math.NT].
+[13] ,E. Deutsch, B. E. Sagan, Congruences for Catalan and Motzkin numbers and related sequences,
+    J. Number Theory 117 (2006), no. 1, 191–215.
+[14] J. Franel, On a question of Laisant, L’intermédiaire des mathématiciens 1 (3) (1894), 45–47.
+[15] J. Franel, On a question of J. Franel, L’intermédiaire des mathématiciens 2 (1895), 33–35.
+[16] I. Gessel, Some congruences for Apéry numbers, J. Number Theory, 14 (1982), 362–368.
+[17] E. Kummer, Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen, J. Reine Angew.
+    Math., 44 (1852), 93–146.
+[18] P. Lairez, Personal communication, 2013.
+[19] E. Landau, Sur les conditions de divisibilité d’un produit de factorielles par un autre, collected works,
+    I, page 116. Thales-Verlag (1985).
+[20] E. Lucas, Sur les congruences des nombres eulériens et les coefficients différentiels des fonctions
+    trigonométriques suivant un module premier, Bulletin de la S.M.F., tome 6 (1878), 49–54.
+[21] A. Mellit, M. Vlasenko, Dwork’s congruences for the constant terms of powers of a Laurent
+    polynomial, preprint (2013), available at arXiv:1306.5811v1 [math.NT].
+[22] Y. Mimura, Congruence properties of Apéry numbers, J. Number Theory, 16 (1983), 138–146.
+[23] K. Samol, D. van Straten, Dwork congruences and reflexive polytopes, preprint (2009),
+    arXiv:0911.0797v1 [math.AG], 14 pp.
+[24] L. B. Richmond, J. Shallit, Counting abelian squares, Electron. J. Combin. 16 (2009), no. 1,
+    Research Paper 72, 9 pp.
+[25] The On-Line Encyclopedia of Integer Sequences, published electronically at http://oeis.org, 2013.
+[26] D. Zagier, Integral solutions of Apéry-like reccurence equations, Groups and symmetries, 349–366,
+    CRM Proc. Lecture Notes, 47, Amer. Math. Soc., Providence, RI, 2009.
+   E. Delaygue, Institut Camille Jordan, Université Claude Bernard Lyon 1, 43 boulevard
+du 11 Novembre 1918, 69622 Villeurbanne cedex, France. Email: delaygue@math.univ-
+lyon1.fr
+
+
+
+
+                                                     25
+
