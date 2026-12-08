@@ -1,0 +1,1802 @@
+                                                 CALABI-YAU THREEFOLDS FIBRED BY HIGH RANK
+                                                        LATTICE POLARIZED K3 SURFACES
+arXiv:1701.03279v3 [math.AG] 2 Mar 2019
+
+
+
+
+                                                  CHARLES F. DORAN, ANDREW HARDER, ANDREY Y. NOVOSELTSEV,
+                                                                     AND ALAN THOMPSON
+
+
+                                                   Abstract. We study threefolds fibred by K3 surfaces admitting a lattice
+                                                   polarization by a certain class of rank 19 lattices. We begin by showing that
+                                                   any family of such K3 surfaces is completely determined by a map from the
+                                                   base of the family to the appropriate K3 moduli space, which we call the
+                                                   generalized functional invariant. Then we show that if the threefold total
+                                                   space is a smooth Calabi-Yau, there are only finitely many possibilities for the
+                                                   polarizing lattice and the form of the generalized functional invariant. Finally,
+                                                   we construct explicit examples of Calabi-Yau threefolds realizing each case and
+                                                   compute their Hodge numbers.
+
+
+
+
+                                                                                1. Introduction
+                                             The primary aim of this paper is to study threefolds fibred by K3 surfaces po-
+                                          larized by a certain class of rank 19 lattice, with a particular focus on Calabi-Yau
+                                          threefolds.
+                                             In more detail, this paper is concerned with the study of threefolds fibred by
+                                          Mn -polarized K3 surfaces, where Mn is the rank 19 lattice
+
+                                                                         Mn := H ⊕ E8 ⊕ E8 ⊕ h−2ni;
+
+                                          here H denotes the hyperbolic plane lattice and E8 denotes the negative definite
+                                          E8 root lattice. Such K3 surfaces, and the threefolds fibred by them, are interesting
+                                          from the perspective of mirror symmetry. In particular, Mn -polarized K3 surfaces
+                                          are mirror (here “mirror” is used in the sense of Dolgachev [Dol96] and Nikukin
+                                          [Nik80a]) to K3 surfaces of degree 2n, and we expect mirror symmetry for Calabi-
+                                          Yau threefolds fibred by Mn -polarized K3 surfaces to be closely linked to the Fano-
+                                          LG correspondence for smooth Fano threefolds of Picard rank 1 (see Remarks 2.16
+                                          and 4.7).
+
+
+                                             C. F. Doran (University of Alberta) was supported by the Natural Sciences and Engineering
+                                          Research Council of Canada, the Pacific Institute for the Mathematical Sciences, and the Visiting
+                                          Campobassi Professorship at the University of Maryland.
+                                             A. Harder (Lehigh University) was partially supported by the Simons Collaboration Grant in
+                                          Homological Mirror Symmetry.
+                                             A. Y. Novoseltsev (University of Alberta) was supported by the University of Alberta Teaching
+                                          and Learning Enhancement Fund.
+                                             A. Thompson (Loughborough University) was supported by the Engineering and Physical
+                                          Sciences Research Council programme grant Classification, Computation, and Construction: New
+                                          Methods in Geometry.
+                                                                                          1
+2          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+   Our study of threefolds fibred by Mn -polarized K3 surfaces was initiated in
+[DHNT16], where we performed a careful examination of threefolds fibred by M2 -
+polarized K3 surfaces. In particular, we gave a classification of Calabi-Yau three-
+folds fibred non-isotrivially by M2 -polarized K3 surfaces. This classification raised
+a natural question: for which n do there exist Calabi-Yau threefolds fibred non-
+isotrivially by Mn -polarized K3 surfaces, and can they also be classified? The aim
+of this paper is to answer that question.
+   Our first main result (Theorem 2.2) is a generalization of [DHNT16, Theorem
+2.3]. It shows that, for n ≥ 2, an Mn -polarized family of K3 surfaces (in the sense
+of [DHNT15, Definition 2.1]) over a quasi-projective base curve U is completely
+determined by its generalized functional invariant map U → MMn , where MMn
+denotes the moduli space of Mn -polarized K3 surfaces. The case n = 1 is ex-
+cluded here, as it is complicated by the fact that M1 -polarized K3 surfaces admit
+an antisymplectic involution that fixes the M1 -polarization. This means that the
+analogue of Theorem 2.2 does not hold for M1 -polarized families of K3 surfaces
+(see Remark 2.3); we therefore primarily restrict our attention to the cases where
+n ≥ 2. It should, however, be noted that several Calabi-Yau threefolds fibred by
+M1 -polarized K3 surfaces are known to exist (see [DHNT15, Theorem 5.20]), but
+no classification for them is currently known; the authors intend to address this in
+future work.
+   Following on from this, the main results of the paper (Theorems 2.12 and 2.13)
+show that a Calabi-Yau threefold may only admit a non-isotrivial fibration by Mn -
+polarized K3 surfaces if
+            n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 23}
+and, moreover, that the resulting Calabi-Yau threefolds are rigid unless
+                             n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 11}.
+In addition to these, Theorem 2.17 places strict limits on the possible generalized
+functional invariant maps that may arise for each n.
+   In the final part of this paper we study the converse statement, and ask which
+of the cases allowed by the theorems mentioned above can actually be realized
+by examples. Our main result here (Theorem 4.1) constructs explicit birational
+models for all such Calabi-Yau threefolds, and we compute Hodge numbers in all
+cases. This gives a substantial extension of the results of [DHNT16].
+
+1.1. Structure of the paper. This paper is structured as follows. In Section 2 we
+begin by proving Theorem 2.2, which shows that any non-isotrivial Mn -polarized
+family of K3 surfaces, for n ≥ 2, is uniquely determined by its generalized functional
+invariant map. Then we prove a Hodge-theoretic version of the same result: that the
+transcendental variation of Hodge structure associated to an Mn -polarized family
+of K3 surfaces is the pull-back of a fundamental variation of Hodge structure V+    n
+from the moduli space MMn of Mn -polarized K3 surfaces. Following on from this,
+we construct the variations of Hodge structure V+     n explicitly and study some of
+their properties. This allows us to prove Theorems 2.12 and 2.13, which show that
+a Calabi-Yau threefold may only admit a non-isotrivial Mn -polarized K3 fibration
+if n is one of a small number of possibilities. Finally, we use results from [DHT17a]
+to prove Theorem 2.17, which places severe restrictions on the possible generalized
+functional invariants that may give rise to Calabi-Yau threefolds.
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  3
+
+
+   In Section 3 we study the converse problem, and attempt to construct explicit
+examples of Calabi-Yau threefolds realizing the possibilities allowed by our earlier
+results. By Theorem 2.2, these are all birational to pull-backs of certain fundamen-
+tal families Xn → MMn under the generalized functional invariant map. Section 3
+is dedicated to a detailed study of these fundamental families Xn ; in particular, we
+conduct a careful examination of their singular fibres and resolutions.
+   Finally, Section 4 applies the results of the previous sections to the explicit con-
+struction of Calabi-Yau threefolds. The main result here is Theorem 4.1, which
+shows that all of the generalized functional invariants listed in Theorem 2.17 ac-
+tually give rise to (possibly mildly singular) Calabi-Yau threefolds fibred by Mn -
+polarized K3 surfaces. Following on from this, Propositions 4.3 and 4.4 explicitly
+compute the Hodge numbers of these Calabi-Yau threefolds.
+Remark 1.1. Throughout this paper, a Calabi-Yau threefold will always be a
+projective threefold X with trivial canonical sheaf ωX ∼= OX and H 1 (X , OX ) = 0.
+Unless otherwise specified, we do not necessarily assume that X is smooth, but we
+do assume that any singularities it has are Q-factorial and terminal.
+Acknowlegements. The computations of singularity types and explicit resolutions
+of singularities found in this paper were greatly assisted by the Singular computer
+algebra system [DGPS15].
+
+                        2. A bound on possible lattices
+   The aim of this section is to place restrictions on the possible lattices Mn that
+may polarize the fibres in a Calabi-Yau threefold fibred by Mn -polarized K3 sur-
+faces. We will begin by establishing some general results that apply to any threefold
+fibred by Mn -polarized K3 surfaces, then specialize to the Calabi-Yau case in Sec-
+tion 2.5.
+   We begin by setting up some notation. Let X be a projective threefold with at
+worst terminal singularities, that admits a fibration π : X → B by K3 surfaces over a
+smooth base curve B. Let Xp denote the fibre of π over p ∈ B and let NS(Xp ) denote
+the Néron-Severi group of Xp . We will assume that, for general choice of p, we have
+NS(Xp ) ∼ = Mn , where Mn denotes the rank 19 lattice Mn := H ⊕ E8 ⊕ E8 ⊕ h−2ni
+(here H denotes the hyperbolic plane lattice and E8 denotes the negative definite
+E8 root lattice). Let Mn⊥ = H ⊕ h2ni denote the orthogonal complement of Mn in
+the K3 lattice ΛK3 := H ⊕3 ⊕ E8⊕2 .
+   As any singularities of X are terminal, they must be isolated points by [KM98,
+Corollaries 5.38 and 5.39]. Let U ⊂ B denote the open set over which X is smooth
+and the fibres of π are smooth K3 surfaces, let j : U ֒→ B denote the natural
+embedding, and let π U : X U → U denote the restriction of X to U . Suppose
+further that π U : X U → U is an Mn -polarized family of K3 surfaces in the sense of
+the following definition.
+Definition 2.1. [DHNT15, Definition 2.1] Let L ⊆ ΛK3 be a lattice and π U : X U →
+U be a smooth projective family of K3 surfaces over a smooth quasiprojective base
+U . We say that X U is an L-polarized family of K3 surfaces if
+     • there is a trivial local subsystem L of R2 π∗ Z so that, for each p ∈ ∆∗ , the
+       fibre Lp ⊂ H 2 (Xp , Z) of L over p is a primitive sublattice of NS(Xp ) that
+       is isomorphic to L, and
+4          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+      • there is a line bundle A on X U whose restriction Ap to any fibre Xp is ample
+        with first Chern class c1 (Ap ) contained in Lp and primitive in NS(Xp ).
+    In general, we will call such X a threefold fibred by Mn -polarized K3 surfaces.
+If, in addition, the family π U : X U → U is not isotrivial, we will call X a threefold
+fibred non-isotrivially by Mn -polarized K3 surfaces.
+
+2.1. Modular families and the generalized functional invariant. Results
+of Dolgachev [Dol96] show that the moduli space of Mn -polarized K3 surfaces is
+isomorphic to a dense open set in a certain modular curve. This modular curve
+admits a standard compactification, obtained by adding finitely many points (called
+cusps), which in turn gives rise to a compactification of the moduli space of Mn -
+polarized K3 surfaces. We henceforth denote this compactified moduli space by
+MMn ; full details of its construction are given in Section 2.3, below.
+   To any Mn -polarized family of K3 surfaces π U : X U → U , we may associate a
+generalized functional invariant map g : U → MMn , defined to be the map which
+takes a point p ∈ U to the point in moduli corresponding to the fibre Xp . The
+generalized functional invariant map is important because of the following theorem.
+Theorem 2.2. Suppose n ≥ 2. Let π U : X U → U denote a non-isotrivial Mn -
+polarized family of K3 surfaces over a quasi-projective curve U , such that the Néron-
+Severi group of a general fibre of X U is isomorphic to Mn . Then π U : X U → U
+is uniquely determined (up to isomorphism) by its generalized functional invariant
+map g : U → MMn .
+Proof. This was proved for n = 2 in [DHNT16, Theorem 2.3]. The result in the
+general case follows by the same argument, after noting that the discriminant group
+AMn⊥ is isomorphic to Z/2nZ.                                                      
+
+Remark 2.3. In the case n = 1, the existence of an antisymplectic involution fixing
+the M1 -polarization on an M1 -polarized K3 surface gives rise to several pathologies,
+one of which is that this result does not hold. For this reason, in this paper we
+will always restrict our attention to the cases where n ≥ 2, unless otherwise stated.
+More details about the case n = 1 may be found in [DHNT15, Section 5.5]; it is
+our intention to address this case in more detail in future work.
+   A consequence of this theorem is that any Mn -polarized family of K3 surfaces
+π U : X U → U , for n ≥ 2, is the pull-back of a fundamental modular family Xn →
+MMn under the generalized functional invariant map.
+   These modular families Xn may be constructed as follows. Clingher and Doran
+[CD07] proved that there is a family of K3 surfaces written as resolutions of singular
+quartics in P3
+       X(a, b, d) := {y 2 zw − 4x3 z + 3axzw2 − 12 (dz 2 w2 + w4 ) + bzw3 = 0},
+with parameters a, b, d ∈ C. For two sets of parameters (a, b, d) and (a′ , b′ , d′ ), the
+corresponding K3 surfaces are isomorphic via a projective transformation if and
+only if (a, b, d) is equal to (λ2 a′ , λ3 b′ , λ6 d′ ) for some λ ∈ C, or in other words, if
+(a, b, d) and (a′ , b′ , d′ ) correspond to the same point in the weighted projective sur-
+face WP(2, 3, 6) ∼  = P2 . Furthermore, every K3 surface in the above form admits a
+polarization by the lattice M = E8 ⊕E8 ⊕H, and every M -polarized K3 surface can
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  5
+
+
+be expressed in the above form. In other words, the family X(a, b, d) defines a mod-
+ular family of M -polarized K3 surfaces. The parameters (a, b, d) may be expressed
+in terms of modular functions on the quasiprojective variety H2 /(PSL2 (Z)2 ⋊Z/2Z).
+   In particular, if X is a K3 surface which is lattice polarized by the lattice Mn =
+M ⊕h−2ni, then X can be expressed as a resolution of one of the surfaces X(a, b, d).
+One may ask whether the subvarieties of the (a, b, d) domain corresponding to Mn -
+polarized K3 surfaces are indeed the moduli spaces MMn . There is a map from
+MMn to WP(2, 3, 6), whose degree is given by the index of the subgroup of O(ΛK3 )
+which acts as the identity on Mn inside the subgroup of O(ΛK3 ) which acts as the
+identity on M and sends Mn⊥ to itself. The following result implies that this index
+is 1.
+Lemma 2.4. Suppose n ≥ 2. If γ ∈ O(ΛK3 ) acts as the identity on the lattice M
+and sends Mn⊥ to itself, then γ acts as the identity on Mn .
+Proof. This is a simple exercise in lattice theory using [Nik80b, Corollary 1.5.2]. 
+   Therefore, the curves in WP(2, 3, 6) which support Mn -polarized K3 surfaces may
+be identified with the curves MMn whenever n ≥ 2. So for n ≥ 2 we may define a
+family Xn of K3 surfaces over MMn to be a maximal crepant resolution of the pull-
+back of the family X(a, b, d) by the map MMn → WP(2, 3, 6) (note that the general
+fibre of Xn is smooth, but the total space may still be singular). By construction,
+the fibres of Xn are smooth K3 surfaces admitting Mn -polarizations and the period
+map is of degree 1 onto the moduli space of Mn -polarized K3 surfaces. The fact
+that Xn defines an Mn -polarized family, in the sense of Definition 2.1, then follows
+from Lemma 2.4.
+   We will compute some of the families Xn explicitly, for small values of n, in
+Section 3; but in general this is difficult to do. Therefore, in order to deduce
+information about Mn -polarized families of K3 surfaces π U : X U → U for arbitrary
+n ≥ 2, we instead turn to Hodge theory.
+2.2. Some Hodge theory. The family π U : X U → U determines a weight 2 vari-
+ation of polarized Hodge structure HX on R2 π∗U Z. Following the discussion of
+[DHNT15, Section 2.1], define T (X U ) to be the integral local subsystem of R2 π∗U Z
+underlying the smallest integral sub-variation of Hodge structure of HX containing
+  2,0
+HX    := F 2 (R2 π∗U Z). The local system T (X U ) thus supports a variation of polar-
+ized Hodge structure, with polarization induced from HX (this variation of Hodge
+structure is the “essential part” of HX , as defined by Saito and Zucker [SZ91, Section
+4]).
+   Let N S(X U ) denote the orthogonal complement of T (X U ) in R2 π∗U Z. Then we
+have a splitting of R2 π∗U Q into a direct sum of two irreducible Q-local systems
+                                                          
+(1)                      R2 π∗U Q = N S(X U ) ⊕ T (X U ) ⊗ Q.
+Here N S(X U ) can be interpreted as those classes which lie in NS(Xp ) for all p ∈
+U ; by assumption, in our setting N S(X U ) is a trivial local system of rank 19.
+Therefore, all of the important information is contained in the local system T (X U ),
+which has rank 3 and supports a variation of Hodge structure of type (1, 1, 1).
+   The direct image j∗ T (XU ) of this sheaf on B admits a Hodge structure of weight
+3 on its cohomology H 1 (B, j∗ T (XU ) ⊗ Q), defined as follows. Indeed, suppose that
+V is any Q-local system defined on a Zariski open set j : U ֒→ B, which supports a
+variation of Hodge structure of weight k. Following Deligne [Del71], the associated
+6          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+Hodge filtration F i may be extended to coherent sheaves Fei over the entire curve B
+in a (quasi-)canonical manner. Zucker [Zuc79] then shows how to use the sheaves Fei
+to equip the cohomology group H 1 (B, j∗ V) with a pure polarizable Hodge structure
+of weight k + 1.
+   Our main use for this Hodge structure arises from the following result, which
+allows us to deduce information about the Hodge structure on H 3 (X , C) from that
+on H 1 (U, j∗ T (X U ) ⊗ C). In particular, it will allow us to compute the geometric
+genus of X , which we can use to restrict when X may be Calabi-Yau.
+
+Lemma 2.5. Let π : X → B be a smooth threefold and suppose that the restriction
+π U : X U → U of π to a Zariski open set U ⊂ B is an L-polarized family of K3
+surfaces, in the sense of Definition 2.1, where L is the Néron-Severi lattice of a
+general fibre of X U . Then we have an injective morphism of Hodge structures
+                         H 1 (U, j∗ T (X U ) ⊗ C) ֒→ H 3 (X , C),
+the cokernel of which is supported in the (1, 2) and (2, 1) components. In particular,
+h3,0 of the Hodge structure on H 1 (U, j∗ T (X U )) is equal to h3,0 (X ).
+
+Proof. Zucker [Zuc79, Corollary 15.15] has proved that, in our setting, the Leray
+spectral sequence degenerates at the E2 level. Since the generic fibre of π is a K3
+surface, we have H 2 (B, R1 π∗ C) = 0, so the Leray spectral sequence gives an exact
+sequence of morphisms of Hodge structures
+           0 −→ H 1 (B, R2 π∗ C) −→ H 3 (X , C) −→ H 0 (B, R3 π∗ C) −→ 0.
+Now, [Zuc79, Proposition 15.12] gives a surjective map of sheaves
+
+                                R2 π∗ C −→ j∗ R2 π∗U C,
+whose kernel is a skyscraper sheaf supported on B\U . We thus have an isomorphism
+of cohomology H 1 (B, R2 π∗ C) ∼ = H 1 (B, j∗ R2 π∗U C) and, by Equation (1), the latter
+                              1
+group is isomorphic to H (U, j∗ T (XU ) ⊗ C), since our assumptions imply that
+N S(X U ) is a trivial local system. This proves the first part of the lemma.
+   To prove the second part note that, by the exact sequence above, the cokernel of
+this morphism is H 0 (B, R3 π∗ C). The Hodge structure on this group is analysed in
+detail by Zucker [Zuc79, Section 15]. It follows from this analysis (for details, see
+the proof of [DHNT16, Lemma 3.4]) that there is an injective morphism of Hodge
+structures of weight 3
+                                               M
+                           H 0 (B, R3 π∗ C) ֒→      H 3 (Si , C),
+
+where the direct sum runs over the irreducible components Si of the singular fibres
+in X . Since these components are all surfaces, the Hodge structure on H 3 (Si , C) is
+supported in the (1, 2) and (2, 1) components. This completes the proof.            
+
+   Given this, we wish to find a way to study the local system T (X U ). The aim
+of the next subsection is to prove a Hodge theoretic version of Theorem 2.2 which
+will do just that: we will prove that the variation of Hodge structure on T (X U ) is
+obtained as the pull-back of a given variation of Hodge structure V+  n on MMn by
+the generalized functional invariant. To construct this variation of Hodge structure,
+we first examine the structure of MMn .
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                   7
+
+
+2.3. Modular curves and variations of Hodge structure. For each n ≥ 2, we
+may build a variation of Hodge structure on MMn in the following way. Begin by
+choosing a basis (e, f, g) for Mn⊥ = H ⊕ h2ni, so that f is a generator of h2ni and
+(e, g) is a basis for H with e2 = g 2 = 0 and e.g = −1; we make this slightly unusual
+choice for compatibility with the results of Dolgachev [Dol96]. In the basis (e, f, g),
+the pairing on Mn⊥ therefore has matrix
+                                                 
+                                      0    0 −1
+(2)                                 0 2n 0  .
+                                      −1 0      0
+  Define the period domain
+                  Dn := {z ∈ P(Mn⊥ ⊗ C) : hz, zi = 0, hz, zi > 0}.
+There is an action on Dn by the group O(Mn⊥ )∗ , defined to be the kernel of the
+natural morphism O(Mn⊥ ) → Aut(AMn⊥ ), where AMn⊥ denotes the discriminant
+group. O(Mn⊥ )∗ is generated by the group SO(Mn⊥ )∗ := O(Mn⊥ )∗ ∩ SO(Mn⊥ ) and
+the matrix                                        
+                                         0 0 −1
+                                 ι =  0 1 0 ,
+                                        −1 0 0
+acting on the basis (e, f, g). Results of Dolgachev [Dol96, Section 3] show that there
+is an isomorphism between the the moduli space of Mn -polarized K3 surfaces and
+a dense open set in Dn /O(Mn⊥ )∗ .
+   Now let F 2 be the tautological vector bundle OP2 (−1) restricted to Dn , which is
+a sub-bundle of the vector bundle F 0 := (Mn⊥ ⊗ OP2 )|Dn on Dn . Setting F 1 to be
+the fibrewise orthogonal complement of F 2 in F 0 , we obtain a weight 2 variation of
+Hodge structure F 2 ⊆ F 1 ⊆ F 0 , which descends to variations of Hodge structure
+Vn and V+                                  ⊥ ∗                ⊥ ∗
+          n on the quotients Dn /SO(Mn ) and Dn /O(Mn ) respectively. These
+two variations of Hodge structure are closely related: there is a double covering
+Dn /SO(Mn⊥ )∗ → Dn /O(Mn⊥ )∗ , and Vn is the pull-back of V+    n under this covering
+map.
+   The following should be thought of as a Hodge theoretic version of Theorem 2.2.
+Proposition 2.6. Suppose n ≥ 2. Let π U : X U → U be a non-isotrivial Mn -
+polarized family of K3 surfaces over a quasi-projective curve U , such that the Néron-
+Severi group of a general fibre of X U is isomorphic to Mn . Then the variation
+of Hodge structure on T (X U ) is the pullback of V+  n by the generalized functional
+invariant map g : U → MMn .
+Proof. This proposition is proved in largely the same way as Theorem 2.2 (and,
+by extension, [DHNT16, Theorem 2.3]). Assume for a contradiction that the local
+systems T (X U ) and g ∗ (V+
+                           n ) differ on U . Let {Ui } denote an open cover of U , with
+each Ui simply connected. As the local systems T (X U ) and g ∗ (V+   n ) are trivial on
+each Ui , they must differ in the way that they glue over the intersections Ui ∩ Uj .
+Let V be a connected component of such an intersection, so that the gluing maps
+differ over V .
+   Over V , the two gluing maps must differ by a fibrewise automorphism in the
+group O(Mn⊥ )∗ . But it follows from a slight modification of the argument in
+[DHNT16, Theorem 2.3] (see Theorem 2.2) that no such automorphism exists for
+n > 1. Thus T (X U ) and g ∗ (V+n ) are isomorphic as local systems.
+8          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+   It remains to show that the variations of Hodge structure agree. To do this, it
+suffices to show that g ∗ F 2 (V+ ) = F 2 (T (X U )). But this is a standard property of
+the period map.                                                                       
+   In order to use this result to study Mn -polarized families of K3 surfaces, we need
+to understand the variations of Hodge structure V+    n . As we shall see, it will turn
+out to be simpler to study the closely related variations of Hodge structure Vn ,
+then use them to deduce the properties of V+   n.
+   We begin by studying the quotients Dn /SO(Mn⊥ )∗ and Dn /O(Mn⊥ )∗ . Dolgachev
+[Dol96] has shown that Dn /O(Mn⊥ )∗ may be realized as a certain modular curve.
+To define this curve we recall some standard notation. Let
+                                                    
+                                          ∗ ∗
+         Γ0 (n) := γ ∈ SL2 (Z) : γ ≡            mod n      (±1) ⊆ PSL2 (Z) .
+                                          0 ∗
+By convention, Γ0 (1) is just the full modular group Γ = PSL2 (Z). We also have
+                       Γ0 (n)+ := Γ0 (n) ∪ τn Γ0 (n) ⊆ PSL2 (R)
+where                                          √ 
+                                      0      −1/ n
+                                τn = √
+                                       n       0
+is the Fricke involution.
+   With this notation, define Y0 (n) := H/Γ0 (n) and Y0 (n)+ := H/Γ0 (n)+ , where
+H denotes the upper half-plane in C, and let i : Y0 (n) ֒→ X0 (n) and i+ : Y0 (n)+ ֒→
+X0 (n)+ denote their compactifications. Dolgachev [Dol96, Theorem 7.1] has proved
+that there is an isomorphism Dn /O(Mn⊥ )∗ ∼    = Y0 (n)+ so, in particular, X0 (n)+
+defines a compactification MMn of the moduli space of Mn -polarized K3 surfaces.
+    Following [Dol96, Section 7], for n ≥ 2 the quotient Dn /SO(Mn⊥ )∗ may also be
+presented as the modular curve Y0 (n) in the following way. We begin with the
+well-known isomorphism
+                              PSL2 (R) −→ PSO(1, 2).
+In [Dol96, Remark 7.2], Dolgachev presents this morphism as
+                 A : SL2 (R) −→ SO(1, 2)
+                                          2                          
+                                          a    −2nab            nb2
+                      a b
+                γ=           7−→ A(γ) := −ac/n ad + bc           −bd
+                      c d
+                                           c2 /n −2cd             d2
+From this, we see that if γ acts on R2 with basis (x, y), then A(γ) is an expression
+for the action of γ on Sym2 (R2 ) in terms of the basis (x2 /n, −xy, y 2). Moreover,
+the matrix A(γ) preserves the pairing (2), so A(γ) defines an isometry of Mn⊥ ⊗ R.
+   Let Dn+ ∼= H denote a connected component of Dn and let SO(Mn⊥ )+ denote
+the index 2 subgroup of SO(Mn⊥ )∗ that stabilizes Dn+ . The map A sends Γ0 (n) to
+the group SO(Mn⊥ )+ . A slight modification of the argument in [Dol96, Section 7]
+then shows that the quotient Dn /SO(Mn⊥ )∗ ∼ = Dn+ /SO(Mn⊥ )+ is isomorphic to the
+modular curve Y0 (n).
+   We may use this to explicitly construct the variation of Hodge structure Vn on
+Dn /SO(Mn⊥ )∗ ∼= Y0 (n).
+Proposition 2.7. The variation of Hodge structure Vn is the symmetric square of
+a polarizable weight one Z-variation of Hodge structure V√n over Y0 (n).
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  9
+
+
+Proof. Begin by considering the weight 1 variation of Hodge structure F 1 ⊆ F 0 on
+H × Z2 , defined so that F 1 is the sub-bundle of F 0 := H × C2 whose fibre over
+τ ∈ H is given by the subspace in C2 spanned by (τ, 1).
+   Now define a local system V√n on Y0 (n) as the quotient
+                                    H × Z2 /Γ0 (n)
+where Γ0 (n) acts on H by Möbius transformation and acts on Z2 by the natural
+representation. The variation of Hodge structure F 1 ⊆ F 0 descends under this
+quotient, so defines a weight 1 variation of Hodge structure on V√n .
+   We claim that Sym2 V√n is actually the local system Vn described above. Indeed,
+this follows from the discussion above if we take the map
+                              H −→ Dn+ ⊆ P(Mn⊥ ⊗ C)
+                              τ 7−→ nτ 2 e − τ f + g
+which sends the vector (τ, 1) to its symmetric square. This is a morphism of Hodge
+structures, and the map A transforms the action of Γ0 (n) on H × C2 into the action
+of SO(Mn⊥ )+ on (Dn+ , Mn⊥ ⊗ OP2 ).                                               
+Remark 2.8. Note that a similar result does not hold for the variation of Hodge
+structure V+                                          ⊥ ∗
+             n . This is because the matrix ι ∈ O(Mn ) has no preimage under A in
+SL2 (R), so the action of O(Mn⊥ )∗ is not the one induced by applying A to Γ0 (n)+ .
+Indeed, in the basis (e, f, g) the matrix of ι has determinant −1, so it cannot come
+from an element of SL2 (R).
+   In fact, one may check that the map A sends
+                                                    √ 
+                                    √       0 −1/ n
+                              τ n := −1 √
+                                             n      0
+to ι; this should be thought of as a complex rotation of the Fricke involution. Define
+                      Γ0 (n)+ := Γ0 (n) ∪ τ n Γ0 (n) ⊆ PSL2 (C).
+Then Γ0 (n)+ is isomorphic to Γ0 (n)+ , as a subgroup of PSL2 (C), and acts on H
+in the same way. The image of Γ0 (n)+ under A is the subgroup of O(Mn⊥ )∗ that
+stabilizes Dn+ . From this we recover the isomorphism Dn /O(Mn⊥ )∗ ∼
+                                                                   = Y0 (n)+ .
+   Now that we understand Vn , we may use it to deduce properties of V+    n . In order
+to apply Lemma 2.5 and access Hodge theoretic data about threefolds fibred by Mn -
+polarized K3 surfaces, we need to understand the Hodge decompositions induced on
+the cohomology groups H 1 (X0 (n), i∗ Vn ) and H 1 (X0 (n)+ , i+  +
+                                                               ∗ Vn ). We begin with a
+technical lemma that will allow us to compare these cohomology groups.
+Lemma 2.9. Let g : B → X0 (n)+ be a covering of X0 (n)+ by a smooth complete
+curve. Let U ⊂ B denote the preimage of Y0 (n)+ under g and let j : U → B
+denote the embedding. Then the natural morphism of Hodge structures induced by
+the pull-back (see [Zuc79, Proposition 8.2])
+                    g ∗ : H 1 (X0 (n)+ , i+  +       1        ∗ +
+                                          ∗ Vn ) −→ H (B, j∗ g Vn )
+
+is injective.
+Proof. Let Xen → X0 (n)+ denote a modular family of Mn -polarized K3 surfaces
+with smooth total space over X0 (n)+ ∼
+                                     = MMn ; such a family may be obtained
+10         C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+as a resolution of the family Xn constructed in Section 2.1. Let X ′ be a smooth
+resolution of the pull-back of Xen by the map g. We have a diagram
+
+                          H 3 (Xen , C)                // H 3 (X ′ , C)
+                                 OO                             OO
+
+                               ?              g∗
+                                                              ?
+                      H 1 (X0 (n)+ , i+  +
+                                      ∗ Vn )
+                                                    // H 1 (B, j∗ g ∗ V+
+                                                                       n)
+
+here the horizontal maps are the morphisms of Hodge structures induced by the pull-
+backs, and the vertical maps are the injective morphisms of Hodge structure arising
+from the Leray spectral sequence (see Lemma 2.5). It follows from functoriality of
+the Leray spectral sequence that the diagram commutes.
+   Using this diagram, we see that to prove injectivity of g ∗ , it suffices to prove
+that the map H 3 (Xen , C) → H 3 (X ′ , C) is injective. But this map is induced by the
+pull-back along the surjective map X ′ → Xen , obtained as the composition of the
+resolution and the pull-back by g, so its injectivity follows immediately from [Voi07,
+Lemma 7.28].                                                                         
+  Using this, we can prove an important result about the Hodge decompositions
+on the cohomology groups H 1 (X0 (n), i∗ Vn ) and H 1 (X0 (n)+ , i+  +
+                                                                  ∗ Vn )
+
+Proposition 2.10. The Hodge numbers hp,q of the weight 3 Hodge structures on
+H 1 (X0 (n), i∗ Vn ) and H 1 (X0 (n)+ , i+  +
+                                         ∗ Vn ) are trivial if (p, q) = (2, 1) or (1, 2).
+
+Proof. Shimura [Shi59] has shown that there is a Hodge structure of weight 3 on
+the space S2 (Γ0 (n)) ⊕ S2 (Γ0 (n)), where S2 (Γ0 (n)) denotes the space of C2 -valued
+cusp forms of weight 2 for Γ0 (n), which is concentrated in the (0, 3) and (3, 0)
+components. Zucker [Zuc79, Section 12] proved that this Hodge structure agrees
+with the Hodge structure on H 1 (X0 (n), i∗ Vn ) described above; this completes the
+proof in the X0 (n) case. Given this, the X0 (n)+ case follows immediately from
+Lemma 2.9.                                                                          
+    We can use this to compute the Hodge numbers h3,0 and h0,3 of the Hodge
+structure on H 1 (X0 (n)+ , i+   +
+                             ∗ Vn ). Indeed, since we know that the Hodge numbers
+  1,2       2,1
+h     and h     are trivial, it suffices to compute the rank of H 1 (X0 (n)+ , i+  +
+                                                                                ∗ Vn ).
+To do this, we follow the method of [DHNT16, Section 3.3], which requires us to
+determine the local monodromy matrices of the local system V+   n.
+
+2.4. Computation of the local monodromy. We begin by describing the local
+monodromy matrices of Vn , which we compute using Proposition 2.7 and the well-
+known local monodromy matrices of V√n . For n > 4, we can use these to deduce
+the local monodromy matrices of V+     n . The cases n ∈ {2, 3, 4} will then be tackled
+individually.
+   Let p be a point in H that is fixed by a matrix γ in SL2 (R). If the order of γ is
+4, then γ is conjugate to                      
+                                            0 1
+                                      ±           ,
+                                           −1 0
+whilst if the order of γ is 3 or 6, then γ is conjugate to
+                                                i
+                                           0   1
+                                     ±
+                                          −1 −1
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                    11
+
+
+for i ∈ {1, 2}. Finally, for each cusp p of X0 (n), the matrix which fixes p is conjugate
+to
+                                                
+                                            1 n
+                                        ±
+                                            0 1
+for some integer n. Applying the map A and reducing to Jordan form, we see that
+the local monodromy matrices of Vn are conjugate to
+                                                       
+                  −1 0 0          ω 0 0              1 1 0
+                 0 −1 0 ,  0 ω 2 0 , or 0 1 1 ,
+                   0    0 1        0 0 1             0 0 1
+where ω denotes a primitive cube root of 1.
+   Finally, in order to generate the entire group O(Mn⊥ )∗ , one must add the matrix
+ι (see Remark 2.8); it has Jordan normal form
+                                               
+                                      −1 0 0
+                                    0 1 0 .
+                                      0 0 1
+
+   Now we descend to the local monodromy matrices of V+
+                                                      n . The following result
+seems well known.
+
+Lemma 2.11. The following statements hold:
+    (1) If n 6= 4, the Fricke involution τn does not fix any cusp of X0 (n).
+    (2) If n > 3, the Fricke involution τn does not fix any elliptic orbifold point of
+        X0 (n).
+
+Proof. The first statement is precisely [Ogg74, Proposition 3] and the second follows
+easily from the discussion following it. In particular, [Ogg74] shows that the fixed
+points of τn correspond to specific
+                               √     elliptic curves with level n structure and with
+complex multiplication by Q( −n).                                                  
+
+  One can check by concrete computation that
+    (1) If n = 2, the Fricke involution τ2 fixes one smooth point in X0 (2) and the
+        orbifold point of order 2.
+    (2) If n = 3, the Fricke involution τ3 fixes one smooth point in X0 (3) and the
+        orbifold point of order 3.
+    (3) If n = 4, the Fricke involution τ4 fixes one smooth point in X0 (4) and a
+        cusp of width 4.
+Otherwise, Lemma 2.11 shows that only smooth points of X0 (n) are fixed by the
+Fricke involution τn .
+   It follows that if n > 4, the local monodromy matrices in the local system V+
+                                                                               n
+are given by
+                                                              
+             −1 0 0           −1 0 0          ω 0 0          1 1 0
+            0 1 0 ,  0 −1 0 ,  0 ω 2 0 , 0 1 1
+              0 0 1            0    0 1       0 0 1          0 0 1
+at the images of a smooth fixed point, an orbifold point of order 2, an orbifold point
+of order 3, and a cusp respectively.
+12          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+   Moreover, the local monodromy matrices in the local system V+
+                                                               2 were computed
+in [DHNT16, Example 3.6]. They are given by
+                          √                                
+                −1 0 0          −1     √0       0        1 1 0
+               0 1 0 ,  0         − −1 0  , 0 1 1
+                 0 0 1          0       0      −1        0 0 1
+around the orbifold point of order 2, the orbifold point of order 4, and the cusp
+respectively.
+   To compute the local monodromy matrices in the local systems V+                      3 and V4 ,
+                                                                                                  +
+
+we use the fundamental modular families X3 → MM3 and X4 → MM4 . These
+families were computed explicitly in [DHNT15, Section 5.4] (see also Proposition
+3.1, below). Moreover, it follows from Proposition 2.6 that V+                        +
+                                                                               3 and V4 agree with
+the transcendental variations of Hodge structure associated with these families.
+   The periods of the families X3 and X4 were computed by Doran and Malmendier
+[DM15, Lemma 6.6], who found that they are given by the hypergeometric functions
+       1 1 2                              1 1 1
+3 F2 ( 3 , 2 , 3 ; 1, 1, 108λ) and 3 F2 ( 2 , 2 , 2 ; 1, 1; 64λ) respectively. From this, the global
+monodromy representations of the transcendental variations of Hodge structure
+T (X3 ) and T (X4 ) can be computed using a theorem of Levelt [Lev61, Theorem 1.1]
+(see also [BH89, Theorem 3.5]). This computation shows that the local monodromy
+matrices in the local system V+         3 are conjugate to
+                                                                           
+                             −1 0 0               ω 0         0       1 1 0
+                            0 1 0 ,  0 ω 2 0  , 0 1 1
+                             0 0 1                0 0 −1              0 0 1
+around the orbifold point of order 2, the orbifold point of order 6, and the cusp, re-
+spectively, and the local monodromy matrices in the local system V+     4 are conjugate
+to                                                              
+                       −1 0 0             1 1 0          −1 1      0
+                     0 1 0 , 0 1 1 ,  0 −1 1 
+                        0 0 1             0 0 1           0    0 −1
+around the orbifold point of order 2, the cusp of width 1, and the cusp of width 2,
+respectively.
+    Now we have the local monodromy data, we may easily compute the rank of
+H 1 (X0 (n)+ , i+  +
+                ∗ Vn ). In general, suppose that V is a local system on an open subset
+j : U ֒→ B, and let {p1 , . . . , pn } = B \ U . Let γi be the monodromy transformation
+associated to a small loop moving counterclockwise around pi and let
+                              R(pi ) = rank(Vqi ) − rank(Vγqii ),
+where Vγpii is the subspace of elements of Vpi that are fixed under the action of
+γi . The rank of H 1 (B, j∗ V) is given by the following variation of Poincaré’s for-
+mula in classical topology, due to del Angel, Müller-Stach, van Straten and Zuo
+[dAMSvSZ10, Proposition 3.6]:
+                                      n
+                                      X
+(3)                  h1 (B, j∗ V) =         R(pi ) + 2(g(B) − 1) rank(V).
+                                      i=1
+
+   Applying this in our setting, we see that h1 (X0 (n)+ , i+  +
+                                                            ∗ Vn ) = 0 if n ∈ {2, 3, 4}
+and
+                                                                          
+(4)       h1 (X0 (n)+ , i+  +                                      +
+                         ∗ Vn ) = kn + ν2 + ν3 + ν∞ + 6 g(X0 (n) ) − 1 ,
+        CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                     13
+
+
+for n > 4, where kn denotes the number of smooth points fixed by τn in X0 (n),
+and ν2 , ν3 and ν∞ denote the numbers of elliptic points of order 2, elliptic points
+of order 3, and cusps in X0 (n) respectively. Formulas for the various terms in this
+expression are well-known: formulas for ν2 , ν3 and ν∞ appear in [DS05, Corollary
+3.7.2 and Section 3.8], and a formula for kn appears in [Ogg74, Section 2].
+
+2.5. Application to Calabi-Yau threefolds. We wish to use this theory to re-
+strict which lattices Mn can arise as polarizations in a Calabi-Yau threefold fibred
+non-isotrivially by Mn -polarized K3 surfaces.
+   So let π : X → B be a smooth Calabi-Yau threefold fibred non-isotrivially by
+Mn -polarized K3 surfaces (note that the cohomological condition in the definition
+of Calabi-Yau threefold necessitates B ∼= P1 ). Define π U : X U → U as before, and
+let j : U → B denote the inclusion.
+   By Proposition 2.6, the variation of Hodge structure on T (X U ) is the pullback
+of V+                                                                +
+      n by the generalized functional invariant map g : B → X0 (n) . Combining
+this with Lemmas 2.5 and 2.9, we see that we must have an injective morphism of
+Hodge structures
+(5)                         H 1 (X0 (n)+ , i+  +       3
+                                            ∗ Vn ) ֒→ H (X , C).
+
+Moreover, by the Calabi-Yau condition, we must have h3,0 (X ) = 1, so the Hodge
+structure on H 1 (X0 (n)+ , i+  +
+                             ∗ Vn ) must have Hodge number h
+                                                                3,0
+                                                                    ≤ 1. By Proposition
+2.10, this is equivalent to the condition rank H 1 (X0 (n)+ , i+   +
+                                                               ∗ n ) ≤ 2.
+                                                                 V
+   Summarizing, we see that in order for X to be a smooth Calabi-Yau, the following
+two conditions must hold:
+      (1) The curve X0 (n)+ must have genus 0 (by Hurwitz’s theorem), and
+      (2) The local system V+                    1       + + +
+                            n must satisfy rank H (X0 (n) , i∗ Vn ) ≤ 2.
+   The set of X0 (n)+ that have genus 0 may be computed using the double cover
+X0 (n) → X0 (n)+ induced by the Fricke involution τn and work of Ogg [Ogg74] on
+the involutions of X0 (n). We note first that X0 (n)+ must have genus 0 if X0 (n) has
+genus 0, and a complete list of all integers n so that X0 (n) has genus 0 is known:
+                       {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 16, 18, 25}.
+Secondly, X0 (n) has genus 1 if and only if n is an element of the set
+                       {11, 14, 15, 17, 19, 20, 21, 24, 27, 32, 36, 49},
+and in all of these cases it is easy to check, using the Hurwitz formula and the
+formula for the number of fixed points kn of the Fricke involution from [Ogg74,
+Section 2], that X0 (n)+ has genus 0. Finally, if X0 (n) has genus greater than
+1, then X0 (n)+ has genus 0 if and only if the Fricke involution is a hyperelliptic
+involution, and the set of all n such that this holds was computed in [Ogg74,
+Theorem 2] to be
+                         {23, 26, 29, 31, 35, 39, 41, 47, 50, 59, 71}.
+We thus find that X0 (n)+ has genus 0 if and only if n is an element of one of these
+three sets; i.e. when n lies in the set
+            {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+               23, 24, 25, 26, 27, 29, 31, 32, 35, 36, 39, 41, 47, 49, 50, 59, 71}.
+14           C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+Theorem 2.12. Suppose n ≥ 2 and X0 (n)+ is rational. H 1 (X0 (n)+ , i+  +
+                                                                     ∗ Vn ) = 0
+if and only if n is an element of the set
+                                  {2, 3, 4, 5, 6, 7, 8, 9, 11}
+and H 1 (X0 (n)+ , i+  +
+                    ∗ Vn ) = 2 if and only if n is an element of the set
+
+                             {10, 12, 13, 14, 15, 16, 17, 19, 23}.
+In particular, if n 6= 1 and X is a smooth Calabi-Yau threefold fibred non-isotrivially
+by Mn -polarized K3 surfaces, n must be one of the integers contained in the sets
+above.
+Proof. This is easy to check explicitly using Equation (4).                             
+     Recall that a smooth Calabi-Yau threefold X is called rigid if h2,1 (X ) = 0.
+Theorem 2.13. If X is a smooth Calabi-Yau threefold fibred non-isotrivially by
+Mn -polarized K3 surfaces and n is an element of the set
+                             {10, 12, 13, 14, 15, 16, 17, 19, 23},
+then X is a rigid Calabi-Yau threefold.
+Proof. We begin by showing that any small deformation of X must also admit a
+fibration by Mn -polarized K3 surfaces. The first step in this is to show that any
+small deformation of X must contain a K3 surface. This will follow if we can show
+that any small deformation of X lifts to a small deformation of the pair (X , S),
+where S is a general fibre of the K3 fibration on X .
+   Small deformations of X are parametrized by the cohomology group H 1 (X , TX ),
+where TX denotes the tangent bundle to X , and small deformations of the pair
+(X , S) are parametrized by H 1 (X , TX (− log S)). We may relate these two groups
+as follows. The short exact sequence
+                      0 −→ TX (− log S) −→ TX −→ NS|X −→ 0,
+where NS|X is the normal bundle of S in X , induces a long exact sequence in
+cohomology
+                                         α                  β
+        · · · −→ H 1 (X , TX (− log S)) −→ H 1 (X , TX ) −→ H 1 (S, NS|X ) −→ · · · .
+The map α in this exact sequence corresponds to the fact that any small deformation
+of (X , S) induces a small deformation of X . Thus the obstruction to lifting a small
+deformation of X to a small deformation of (X , S) comes from the map β. But,
+since S is a fibre in a K3 fibration on X , we have NS|X ∼
+                                                         = OS , so H 1 (S, NS|X ) = 0.
+Therefore β is trivial, and any small deformation of X lifts to a small deformation
+of the pair (X , S).
+   Next we show that if S is a K3 surface in a Calabi-Yau threefold X , then S is
+the class of a fibre of a map π : X → P1 . Indeed, let S be a smooth K3 surface in
+X and let i : S ֒→ X be the embedding. Any section s in H 0 (X , OX (S)) gives rise
+to a short exact sequence
+                                     s
+                        0 −→ OX −→ OX (S) −→ i∗ OS (S) −→ 0
+from which we obtain the exact sequence of cohomology groups
+                                 s
+            0 −→ H 0 (X , OX ) −→ H 0 (X , OX (S)) −→ H 0 (S, OS (S)) −→ 0.
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                   15
+
+
+Now, by adjunction we have
+                           OS (S) = ωX (S)|S = ωS = OS ,
+thus for a generic global section s of OX (S), the restriction of s to S does not vanish.
+This implies that the base locus of the linear system |S| in X is empty. Moreover,
+the exact sequence above gives h0 (X , OX (S)) = 2, so the morphism defined by the
+linear system |S| maps to P1 and has fibres deformation equivalent to S. It thus
+defines a K3 fibration on X .
+    Finally, we show that this K3 fibration is Mn -polarized. Let GS denote the
+subgroup of H 2 (S, Z) obtained as the pull-back of H 2 (X , Z) under the inclusion
+of S into X , equipped with the usual cup-product pairing. GS is a topological
+invariant of the pair (X , S). Moreover, GS is precisely the lattice polarization of
+π : X → P1 . This shows that any small deformation of X remains fibred by K3
+surfaces and, more importantly, this K3 surface fibration is Mn -polarized.
+    Now, by Equation (5), we have an injective morphism of Hodge structures
+                   +
+H 1 (X0 (n)+ , i+            3
+                ∗ V0 ) ֒→ H (X , C). Moreover, it follows from Theorem 2.12 that
+   1        + + +
+H (X0 (n) , i∗ Vn ) = 2 and, by Proposition 2.10, we see that the Hodge structure
+on H 1 (X0 (n)+ , i+   +
+                   ∗ Vn ) is concentrated in the (3, 0) and (0, 3) components. Thus,
+since X is a Calabi-Yau threefold, it follows that there is some sub-Hodge structure
+H of H 3 (X , C) with components only of types (1, 2) and (2, 1), so that H 3 (X , C)
+                                    +
+is isomorphic to H 1 (X0 (n)+ , i+
+                                 ∗ V0 ) ⊕ H.
+    Such a decomposition of Hodge structures also exists for a generic deformation
+of X , as such deformations are also fibred by Mn -polarized K3 surfaces. However,
+Bardelli has proven [Bar91, Proposition 1.1.2] that this implies that a generic de-
+formation has trivial Kodaira-Spencer map; in other words, X must be rigid by the
+local Torelli theorem for Calabi-Yau manifolds.                                        
+Corollary 2.14. If X is a smooth, non-rigid Calabi-Yau threefold fibred non-
+isotrivially by Mn -polarized K3 surfaces, n must be an element of the set
+                               {1, 2, 3, 4, 5, 6, 7, 8, 9, 11}.
+Remark 2.15. Note that several examples of smooth, non-rigid Calabi-Yau three-
+folds fibred non-isotrivially by M1 -polarized K3 surfaces are given in [DHNT15,
+Theorem 5.20]. The remaining cases will be addressed in the rest of this paper.
+Remark 2.16. Recall that one may associate two invariants to a smooth Fano
+threefold Y : the degree δ := (−KY )3 and the index ρ, defined to be the largest
+integer such that there exists an ample divisor H with −KY ∼ ρH in Pic(Y ).
+A third invariant, which we call the hypersurface degree, may be formed as the
+combination
+                                            δ
+                                      n := 2 .
+                                           2ρ
+2n may be interpreted as the degree of a generic anticanonical K3 hypersurface in
+Y , with the polarization induced by H.
+    Using the well-known classification by Iskovskih [Isk77, Isk78], one may easily
+compute the hypersurface degrees for all smooth Fano threefolds of Picard rank
+1 (c.f. [Gol07, Theorem 2.1]). The set of integers one obtains are precisely those
+appearing in Corollary 2.14. We postulate that this is not a coincidence. Indeed,
+if Y is a Fano threefold of Picard rank 1 and hypersurface degree n, then a generic
+anticanonical hypersurface in Y is a smooth K3 surface with Picard group of rank 1
+16           C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+and Picard lattice isomorphic to h2ni. According to Dolgachev [Dol96], the mirror
+of a K3 surface with Picard group isomorphic to h2ni is an Mn -polarized K3 surface.
+In other words, the Mn -polarized K3 surfaces which appear as the fibres of smooth,
+non-rigid Calabi-Yau threefolds fibred non-isotrivially by Mn -polarized K3 surfaces
+are precisely those which are mirror to anticanonical K3 surfaces in smooth Fano
+threefolds of Picard rank 1. This mirror correspondence is closely related to the
+Fano-LG correspondence for smooth Fano threefolds of Picard rank 1, it is explored
+further in [DHT17b, Lee17] (see also Remark 4.7, below).
+2.6. A further restriction. In order to achieve our goal of completely classifying
+non-rigid Calabi-Yau threefolds admitting non-isotrivial fibrations by Mn -polarized
+K3 surfaces with n ≥ 2, we need to place some additional restrictions on the form
+of the generalized functional invariant maps g : P1 → MMn that may arise.
+    We begin by setting up some extra notation to describe these generalized func-
+tional invariants. Note first that, for n ∈ {2, 3, 4, 5, 6, 7, 8, 9, 11}, the moduli space
+MMn has orbifold points of types (2, . . . , 2, a, ∞), where ∞ denotes a cusp (which
+has order ∞) and a ≥ 2 is an integer or ∞ (in the case where MMn contains two
+cusps). A complete list of these orbifold points is given later, in Table 3.3. Fix a
+parameter λ on MMn so that the a-orbifold point occurs at λ = 0, the cusp occurs
+at λ = ∞, and the 2-orbifold points occur at λ = λ1 , . . . , λq . Note that in the case
+n = 4, where we have two cusps of different widths, the cusp of width 1 occurs at
+λ = ∞ and the cusp of width 2 occurs at λ = 0.
+    Now suppose that g : P1 → MMn is a d-fold cover and let [x1 , . . . , xk ], [y1 , . . . , yl ],
+[z1,1 , . . . , zm1 ,1 ], . . . , [z1,1 , . . . , zmq ,q ] denote the partitions of d that encode the ram-
+ification profiles of g over λ = ∞ (the cusp), λ = 0 (the a-orbifold point) and
+λ = λ1 , . . . , λq (the 2-orbifold points) respectively. Let r denote the degree of
+ramification of g away from λ ∈ {0, ∞, λ1 , . . . , λq }, defined as
+                                                             X
+                                                     r :=       (ep − 1),
+                                              p∈P1
+                                       g(p)∈{0,∞,λ
+                                           /      1 ,...,λq }
+
+
+where ep denotes the ramification index of g at the point p ∈ P1 .
+  The Hurwitz formula immediately implies that the relation
+(6)                        k + l + m1 + · · · + mq − qd − r − 2 = 0
+holds between these variables. Moreover, we have:
+Theorem 2.17. Suppose that X is a smooth non-rigid Calabi-Yau threefold fibred
+non-isotrivially by Mn -polarized K3 surfaces, with n ≥ 2. Then the ramification
+profile [y1 , . . . , yl ] of the generalized functional invariant map of X over the a-
+orbifold point in MMn must be one of the possibilities listed in Table 2.1.
+
+Proof. This is a simple exercise using [DHT17a, Corollary 4.4] (see also [DHT17a,
+Section 4.1]).                                                                 
+
+            3. Modular families of lattice polarized K3 surfaces
+   Next we turn our attention to the converse question: when do smooth non-rigid
+Calabi-Yau threefolds fibred non-isotrivially by Mn -polarized K3 surfaces satisfying
+the conditions of the previous section actually exist? To answer this question, we
+will attempt to find an explicit construction for these threefolds.
+          CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                                       17
+
+
+     n      Partitions
+     2      [1, 1], [1, 2], [1, 3], [1, 4], [2, 2], [2, 3] [2, 4], [3, 3], [3, 4] [4, 4],[5], [6], [7], [8]
+     3      [1, 1], [1, 2], [1, 3], [2, 2], [2, 3], [3, 3], [4], [5], [6]
+     4      [1, 1], [1, 2], [2, 2], [3], [4]
+     5      [1, 1], [1, 2], [2, 2], [3], [4]
+     6      [1, 1], [2]
+     7      [1, 1], [2], [3]
+     8      [1, 1], [2]
+     9      [1, 1], [2]
+     11     [1, 1], [2]
+                        Table 2.1. Allowable partitions [y1 , . . . , yl ] of d
+
+
+ n          Ambient space            Family
+ 2            P3 [x, y, z, t]        t4 + λxyz(x + y + z − t) = 0
+ 3        P [r, s] × P2 [x, y, z]
+           1
+                                     s2 z 3 + λr(r − s)xy(z − x − y) = 0
+             Q3      1
+ 4             i=1 P [ri , si ]      s21 s22 s23 − λr1 (s1 − r1 )r2 (s2 − r2 )r3 (s3 − r3 ) = 0
+                3
+ 5            P [x, y, z, t]         (x2 + xy + xz + xt + yz + yt + zt)2 − λxyzt = 0
+ 6            P3 [x, y, z, t]        (x + z + t)(x + y + z + t)(z + t)(y + z) − λxyzt = 0
+ 7            P3 [x, y, z, t]        (x + y + z + t)(y + z + t)(z + t)2 +
+                                                                 +(x + y + z + t)2 yz − λxyzt = 0
+ 8            P3 [x, y, z, t]        (x + y + z + t)(x + t)(y + t)(z + t) − λxyzt = 0
+ 9            P3 [x, y, z, t]        (x + y + z)(xt2 + yt2 + zt2 + xyt + xzt + yzt + xyz)−
+                                                                                          −λxyzt = 0
+ 11           P3 [x, y, z, t]        (z + t)(x + y + t)(xy + zt) + x2 y 2 + xyz 2 + 3xyzt−
+                                                                                          −λxyzt = 0
+                                     Table 3.1. The families X¯n
+
+
+
+   The construction of such Calabi-Yau threefolds is a subject to which we have
+already given some attention: several explicit examples for 2 ≤ n ≤ 4 are studied
+in [DHNT15, Theorem 5.10] and the case n = 2 is treated in detail in [DHNT16].
+   By Theorem 2.2, if π : X → B is such a Calabi-Yau threefold, the family
+π U : X U → U is given by the pull-back of the modular family Xn → MMn (con-
+structed in Section 2.1) by the generalized functional invariant map g : U → MMn .
+Thus in order to construct X , we begin by studying the families Xn .
+
+3.1. The modular families Xn for small n. We will show that the modular
+families Xn agree with a set of families first computed by Przyjalkowski [Prz13] in
+the context of Landau-Ginzburg models; these are defined as the maximal crepant
+resolutions of the families X̄n given explicitly in Table 3.1. In this table, the “Am-
+bient space” column gives the ambient space of the fibres and λ ∈ C ∪ {∞} denotes
+a parameter on the base MMn of the family, chosen so that the a-orbifold point
+and the cusp occur at λ = 0 and λ = ∞ respectively. For future reference, we also
+record the singularities occurring in the generic fibres of the families X¯n in Table
+3.2.
+   Let Xˆn → MMn denote the maximal crepant resolution of X¯n . The singular
+fibres of X̂n occur over the orbifold points of MMn . The types of these orbifold
+18         C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+                       n Singularities
+                       2 6 × A3
+                       3 3 × A1 , 6 × A2
+                       4 12 × A1
+                       5 3 × A1 , 3 × D4
+                       6 3 × A1 , 2 × A2 , 2 × A3
+                       7 1 × A1 , 3 × A2 , 1 × A3 , 1 × A4
+                       8 6 × A1 , 3 × A2
+                       9 3 × A1 , 3 × A2 , 1 × D4
+                      11 2 × A1 , 1 × A2 , 2 × A3
+                 Table 3.2. Singularities of a generic fibre of X̄n .
+
+
+           n Orbifold type λi
+           2      (2, 4, ∞)   256
+           3      (2, 6, ∞)   108
+           4     (2, ∞, ∞)    64     √           √
+           5    (2, 2, 2, ∞)  22 + 10√5, 22 − 10√5
+           6   (2, 2, ∞, ∞) 17 + 12 2, 17 − 12 2
+           7    (2, 2, 3, ∞)  −1, 27√          √
+           8   (2, 2, ∞, ∞) 12 + 8√ 2, 12 −√8 2
+           9   (2, 2, ∞, ∞) 9 + 6 3, 9 − 6 3
+           11 (2, 2, 2, 2, ∞) Roots of the cubic λ3 − 20λ2 + 56λ − 44
+                       Table 3.3. Orbifold points of MMn .
+
+
+points are shown in the “Orbifold type” column of Table 3.3. The locations of the
+2-orbifold points λ1 , . . . , λq in these families are listed in the λi column of Table
+3.3.
+   Let UMn denote the open subset of MMn obtained by removing these orbifold
+points. The restriction XˆnU of Xˆn to UMn is a family of smooth K3 surfaces. The
+following proposition shows that these families are the fundamental modular fami-
+lies Xn → MMn that we have been seeking. In light of this result, in the following
+sections we will omit the hat and simply denote these families by Xn , and their
+restrictions to UMn by XnU .
+Proposition 3.1. For n ∈ {2, 3, 4, 5, 6, 7, 8, 9, 11}, the families XˆnU → UMn defined
+as above are Mn -polarized families of K3 surfaces in the sense of Definition 2.1.
+Moreover, these families are modular, in the sense that their generalized functional
+invariant maps are isomorphisms.
+    The rest of this subsection is devoted to a proof of this proposition. For n ∈
+{2, 3, 4}, Proposition 3.1 was proved in [DHNT15, Section 5.4]. So suppose that
+n ∈ {5, 6, 7, 8, 9, 11}. In these cases, Doran et al. [DHK+ 16] have shown that
+X̂nU → UMn is an Mn -polarized family of K3 surfaces. It therefore only remains to
+prove modularity of these families.
+    To do this, we begin by showing that, if p ∈ MMn is an orbifold point with order
+k (as given in Table 3.3), the local monodromy of the transcendental local system
+T (XˆnU ) has order k around p.
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  19
+
+
+   To compute the orders of the local monodromies of T (XˆnU ), we turn to the prop-
+erties of the families X̂nU . Przyjalkowski [Prz13] constructs these families as weak
+Landau-Ginzburg models of certain rank 1 Fano threefolds. In particular, he shows
+that the holomorphic periods of the families X̂nU are equal to the I-series of the
+corresponding Fano threefolds. It follows that the regularized quantum differential
+operators associated to these Fano threefolds, which annihilate the I-series, are
+Picard-Fuchs differential equations for the families X̂nU . These regularized quan-
+tum differential operators are computed for all rank 1 Fano threefolds by Golyshev
+[Gol07]; the family X̂nU corresponds to row n of the d = 1 table in [Gol07, Section
+5.8].
+   Once one has the Picard-Fuchs differential equations for the families X̂nU , com-
+putation of the local monodromies of T (XˆnU ) is a straightforward application of
+the Frobenius method. Combining the result of this calculation with the com-
+putation of the local monodromies of the local systems V+    n performed in Section
+2.4, we conclude that T (XˆnU ) and V+  n have  the same  monodromy    profiles for all
+n ∈ {5, 6, 7, 8, 9, 11}.
+Definition 3.2. Let V be a local system. The monodromy profile of V is the
+unordered list of the orders of the local monodromy matrices of V (excluding, of
+course, points where this monodromy has order 1).
+   Moreover, we know from Proposition 2.6 that T (XˆnU ) is the pull-back of V+
+                                                                              n under
+the generalized functional invariant map g of XˆnU . Proposition 3.1 will therefore
+follow if we can prove that g ∗ V+                                                  +
+                                     n can only have the same monodromy profile as Vn
+(for n ∈ {5, 6, 7, 8, 9, 11}) if g is an isomorphism.
+   We will establish this fact through a pair of lemmas. The first lemma deals with
+the cases n ∈ {6, 8, 9}.
+Lemma 3.3. Let V be a local system on a Zariski open subset of P1 , which has at
+least two local monodromy matrices of infinite order and at least one other nontrivial
+local monodromy matrix. Let g : P1 → P1 be a morphism. Then g ∗ V has the same
+monodromy profile as V if and only if g is an isomorphism.
+Proof. By the Riemann-Hurwitz formula, our hypotheses imply that
+                                      X
+                         −2 = −2d +       (ep − 1),
+                                           p∈P1
+
+where d = deg(g) and ep is the ramification index of g at p. Let Σ∞  g be the set of
+points p ∈ P1 such that the local monodromy of V around g(p) is of infinite order.
+Then g ∗ V has |Σ∞ g | points whose local monodromy matrices are of infinite order.
+If g ∗ V has the same number of points with monodromy of infinite order as V, it
+follows that g must be totally ramified at each point in Σ∞g . Therefore, if there are
+               1
+N points of P around which the local monodromy of V is infinite order, then
+                                                X
+                        2(d − 1) = N (d − 1) +        (ep − 1).
+                                              p∈P1 \Σ∞
+                                                     g
+
+Thus if N > 2, we must have d = 1, so g is an isomorphism. Moreover, if N = 2,
+there can be no ramification of g outside of Σ∞ g . If this is the case, the number
+of points of g ∗ V around which monodromy is of finite order is d times the number
+of points in V around which monodromy is of finite order. These numbers are
+obviously only equal if d = 1, so g is an isomorphism in this case as well.      
+20          C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+  This lemma does not apply when we have only one cusp, a situation which occurs
+whenever n is prime [DS05, Section 3.8]. We therefore need a second lemma to deal
+with the remaining cases, where n ∈ {5, 7, 11}.
+Lemma 3.4. Let V be a local system on a Zariski open subset of P1 , such that one
+of the local monodromy matrices of V is of infinite order and there are at least three
+points in P1 at which the local monodromy matrices of V have finite order ≥ 2. Let
+g : P1 → P1 be a morphism. Then g ∗ V has the same monodromy profile as V if and
+only if g is an isomorphism.
+Proof. For the same reason as in Lemma 3.3, if p∞ ∈ P1 is the point where the local
+monodromy of V is of infinite order, g −1 (p∞ ) is a single point and g is ramified to
+order d := deg g at g −1 (p∞ ). Therefore, the Riemann-Hurwitz formula gives
+                                         X
+                            d−1=                 (ep − 1).
+                                     p∈P1 \g−1 (p∞ )
+
+   Let N be the number of points in P1 around which the local monodromy of V
+is of finite order ≥ 2 and let Σ<∞
+                                g  be the preimages of these points under g. Then
+the above equation gives
+                                  X
+                        d−1≥         (ep − 1) = dN − |Σ<∞
+                                                        g  |,
+                                p∈Σ<∞
+                                   g
+
+and thus
+                             |Σg<∞ | ≥ d(N − 1) + 1.
+                   ∗
+  Moreover, if g V has the same monodromy profile as V, there are at most N
+points in Σ<∞
+            g  at which g is unramified. If this bound is achieved, every other
+point in Σ<∞
+          g   has ramification degree at least 2. Therefore,
+                                              X
+                     N + 2(|Σ<∞g  | − N) ≤         ep = dN.
+                                                p∈Σ<∞
+                                                   g
+
+Thus
+                                        N (d + 1)
+                                 |Σ<∞
+                                   g  |≤           .
+                                             2
+Combining the two inequalities involving |Σ<∞
+                                           g   |, we obtain
+                                           N (d + 1)
+                              d(N − 1) + 1 ≤         .
+                                               2
+If d 6= 1, this can be rearranged to give N ≤ 2. Therefore, if N ≥ 3 as in the
+statement of the lemma, we must have d = 1, so g is an isomorphism.         
+     This completes the proof of Proposition 3.1.
+3.2. Singular fibres of Xn . We wish to see which of the generalized functional
+invariant maps allowed by the restrictions of Sections 2.5 and 2.6 can actually
+underlie non-rigid Calabi-Yau threefolds fibred by Mn -polarized K3 surfaces. As
+such threefolds are birational to the pull-backs of the fundamental families Xn under
+the generalized functional invariant map (by Theorem 2.2), we begin by performing
+a detailed study of these fundamental families and their pull-backs under various
+covers.
+   Of particular interest is the behaviour of these families, and their covers, in
+neighbourhoods of the orbifold points in MMn . The fibres over such points will, in
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  21
+
+
+general, be singular. We will examine each of these singular fibres in turn, beginning
+with the simplest kind: those lying over the 2-orbifold points λi .
+Proposition 3.5. Let ∆ ⊂ MMn denote a small disc around one of the 2-orbifold
+points λ = λi listed in Table 3.3. If n 6= 7, the threefold Xn is smooth over ∆ and its
+singular fibre over λ = λi is a singular K3 surface containing an A1 singularity. If
+we pull-back Xn → MMn by a µ-fold cover ∆′ → ∆ ramified totally over λ = λi , the
+total space of the pulled-back threefold will contain an isolated cAµ−1 singularity.
+   In the case n = 7, the fibre over λ = 27 behaves as above. However, the fibre over
+λ = −1 contains an A2 singularity and the threefold Xn contains an isolated node
+(cA1 ) singularity over this point. If we pull-back Xn → MMn by a µ-fold cover
+∆′ → ∆ ramified totally over λ = −1, the total space of the pulled-back threefold
+will contain an isolated cA2µ−1 singularity.
+Proof. The only difficult case here is when n = 7 and λ = −1. In this case, by
+Table 3.2, X̄7 contains six curves of cAm (m = 1, 2, 3, 4) singularities over ∆. When
+λ = −1, the singularity along one of the cA2 curves (where (x, y, z, t) = (0, 1, −1, 0))
+jumps to a cA3 . After blowing-up these six curves of singularities, we are thus left
+with an isolated cA1 singularity over λ = −1 in X7 . The fibre of X7 over λ = −1
+is a singular K3, containing an A2 singularity. Given this, the statement about the
+covers is easy.                                                                       
+Remark 3.6. In the case n = 7, the threefold Xn contains an isolated cA1 singular-
+ity. Working analytically, it is always possible to find a small crepant resolution of
+this singularity, to obtain a smooth threefold with singular fibre a nodal K3 surface
+as in the other cases. However, it may not be possible to perform such a resolution
+algebraically.
+  The next type of singular fibre that we turn our attention to is the fibres over the
+cusp λ = ∞. As we shall see, these fibres all admit a simple common description.
+Proposition 3.7. Let ∆ ⊂ MMn denote a small disc around the cusp λ = ∞. The
+threefold Xn is smooth over ∆ and its singular fibre over λ = ∞ is a semistable K3
+surface of Type III, containing n + 2 components. If we pull-back Xn → MMn by a
+µ-fold cover ∆′ → ∆ ramified totally over λ = ∞ and crepantly resolve any resulting
+singularities, the resulting threefold is again smooth and contains a semistable fibre
+of Type III with nµ2 + 2 components.
+Proof. Once we have proved the form of the fibres over ∆, the form of the fibres
+over the µ-fold cover ∆′ → ∆ follows immediately from [Fri83, Proposition 1.2]. We
+also note that the number of components appearing in the fibre of Xn over λ = ∞
+has previously been computed by Przyjalkowski in [Prz17, Corollary 35], but he
+does not precisely describe these fibres; our computations corroborate his result.
+   To find the precise forms of the fibres over ∆, we proceed case-by-case, indexed
+by n. The resolutions presented here are relatively simple to compute, if tedious;
+for brevity we only sketch the details.
+ (M2 ) Follows from the proof of [DHNT16, Proposition 2.5].
+ (M3 ) By Table 3.2, over ∆ the threefold X̄3 contains nine curves of cAm (m =
+       1, 2) singularities, which form sections of the fibration. Away from these
+       nine curves, X¯3 is nonsingular over ∆. After performing m crepant blow-
+       ups on each of these curves, we are left with nine isolated singularities of
+       type cA1 lying over λ = ∞. These may be resolved by a small projective
+22        C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+      resolution, after which the threefold X3 becomes smooth over ∆, with a
+      semistable singular fibre of Type III consisting of five components arranged
+      as a triangular prism.
+(M4 ) By Table 3.2, over ∆ the threefold X¯4 contains twelve curves of cA1 singu-
+      larities, which form sections of the fibration. Away from these twelve curves,
+      X̄4 is nonsingular over ∆. After performing a crepant blow-up on each of
+      these curves, we are left with twelve isolated cA1 singularities over λ = ∞.
+      These admit a small projective resolution, after which the threefold X4 is
+      smooth over ∆, with a semistable singular fibre of Type III consisting of six
+      components arranged in a cube.
+(M5 ) By Table 3.2, over ∆ the threefold X̄5 contains three curves of cA1 singulari-
+      ties, which we denote CiA1 (i = 1, 2, 3), and three curves of cD4 singularities,
+      which we denote CjD4 (j = 1, 2, 3), all of which form sections of the fibration.
+      The fibre of X̄5 over λ = ∞ has four components, given by the four coor-
+      dinate hyperplanes in P3 , arranged as a tetrahedron, and the three curves
+      CjD4 pass through three of the vertices. Moreover, the singularities along the
+      curves CjD4 jump to canonical threefold singularities when λ = ∞.
+          These singularities may be crepantly resolved as follows. First perform
+      a single embedded blow-up along each of the curves CjD4 . Each of these
+      blow-ups is crepant and gives rise to two exceptional divisors: one lying over
+      the curve CjD4 , and one lying over the point of intersection between CjD4
+      and the fibre λ = ∞. After these blow-ups, we are left with twelve curves
+      of generically cA1 singularities: the three CiA1 and three coming from each
+      CjD4 . These may each be crepantly resolved by a single blow-up, leaving
+      twelve isolated cA1 singularities, which may be resolved by small projective
+      blow-ups.
+          After doing this, the threefold X5 becomes smooth over ∆ and its fibre
+      over λ = ∞ has seven components: the strict transforms of the original
+      four and three additional components coming from the vertices that lie on
+      the CjD4 (j = 1, 2, 3). This fibre is semistable of Type III and has seven
+      components arranged as a tetrahedron with three truncated vertices.
+(M6 ) By Table 3.2, over ∆ the threefold X¯6 contains three curves of cA1 singular-
+      ities, denoted C1A1 , C2A1 , C3A1 , two curves of cA2 ’s, denoted C1A2 , C1A2 , and
+      two curves of cA3 ’s, denoted C1A3 , C2A3 , which form sections of the fibration.
+      There are also two further curves of cA1 singularities lying in the fibre over
+      λ = ∞, given by D1 := {y = z = 0, λ = ∞} and D2 := {z = t = 0, λ = ∞}.
+          The fibre of X̄6 over λ = ∞ has four components arranged as a tetrahe-
+      dron. The curves C1A3 and D2 both pass through the point x = z = t = 0
+      (which is a vertex of the tetrahedron), and the curves C1A2 , D1 and D2 all
+      pass through the vertex y = z = t = 0. Both of these vertices are canonical
+      threefold singularities.
+          These singularities may be crepantly resolved by first performing m blow-
+      ups of each of the curves CiAm , then blowing up the curves Dj once each,
+      and finally performing small projective resolutions on any isolated terminal
+      singularities that remain. After doing this, the threefold X6 becomes smooth
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                  23
+
+
+      over ∆ and its fibre over λ = ∞ is semistable of Type III with eight com-
+      ponents: the original four, plus one each from the curves Dj (j = 1, 2) and
+      one each from the vertices x = z = t = 0 and y = z = t = 0.
+(M7 ) By Table 3.2, over ∆ the threefold X¯7 contains one curve of cA1 singularities,
+      denoted C1A1 , three curves of cA2 ’s, denoted C1A2 , C2A2 , one curve of cA3 ’s,
+      denoted C1A3 , and one curve of cA4 ’s, denoted C1A4 , all of which form sections
+      of the fibration.
+         To simplify the computation, first introduce a new variable u := x + y +
+      z + t, then change coordinates u 7→ λu; this is an isomorphism on a general
+      fibre and performs a birational modification to the fibre over λ = ∞, but this
+      birational modification does not affect the number of components appearing
+      in a crepant resolution. The resulting family is given by
+
+(7)          λu2 yz + u(y + z + t)(z + t)2 − (λu − y − z − t)yzt = 0.
+
+          The fibre of this new family over λ = ∞ consists of four components
+      arranged as a tetrahedron. In addition to the CiAm , there are three curves
+      of cA1 singularities lying in this fibre, given by D1 := {u = z = 0}, D2 :=
+      {u = t = 0}, and D3 := {u = y = 0}. The curves C1A4 , D1 and D2 all pass
+      through the vertex u = z = t = 0, which is a canonical threefold singularity.
+          These singularities may be crepantly resolved as follows. First perform m
+      blow-ups along each of the curves CjAm , then blow up each of the Dj once.
+      Finally, perform small projective resolutions on the isolated terminal sin-
+      gularities that remain. After this process the threefold X7 becomes smooth
+      over ∆. Its fibre over λ = ∞ is semistable of Type III with nine components:
+      the strict transforms of the original four, one component from each of the
+      three Dj , and two additional components from the point u = z = t = 0.
+(M8 ) By Table 3.2, over ∆ the threefold X̄8 contains six curves of cA1 singulari-
+      ties, denoted CiA1 (i ∈ {1, . . . , 6}), and three curves of cA2 ’s, denoted CiA2
+      (i ∈ {1, 2, 3}), which form sections of the fibration. There are also three ad-
+      ditional curves Dj (j = 1, 2, 3) of cA1 singularities lying in the fibre λ = ∞,
+      given by {x = t = 0}, {y = t = 0} and {z = t = 0} respectively.
+          The fibre of X¯8 over λ = ∞ has four components, arranged as a tetra-
+      hedron, and the three CiA2 pass through the three vertices x = y = t = 0,
+      x = z = t = 0 and x = y = t = 0, which are all canonical singularities.
+          These singularities admit a crepant resolution as follows. First perform
+      m blow-ups of each of the curves CiAm , then blow up each of the curves Dj
+      once. Finally, perform small projective resolutions on the isolated terminal
+      singularities that remain. After doing this, the threefold X8 becomes smooth
+      over ∆. Its fibre over λ = ∞ is semistable of Type III with ten components:
+      the strict transforms of the original four, one component from each of the
+      three Di , and one component from each of the three vertices CiA2 ∩ Di ∩ Dj .
+(M9 ) By Table 3.2, over ∆ the threefold X¯9 contains three curves of cA1 singular-
+      ities, denoted CiA1 (i ∈ {1, 2, 3}), three curves of cA2 singularities, denoted
+      CiA2 (i ∈ {1, 2, 3}), and one curve of cD4 singularities, denoted C D4 , all of
+      which form sections of the fibration. There are also three additional curves
+      Dj (j = 1, 2, 3) of cA1 singularities in the fibre over λ = ∞, where x = t = 0,
+      y = t = 0 and z = t = 0 respectively.
+24         C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+           The fibre of X¯8 over λ = ∞ has four components, arranged as a tetra-
+       hedron. The three CiA2 pass through the three vertices x = y = t = 0,
+       x = z = t = 0 and x = y = t = 0, and C D4 passes through the fourth vertex
+       x = y = z = 0.
+           These singularities admit a crepant resolution as follows. First perform
+       m blow-ups of each of the curves CiAm , then blow up the curves Dj once
+       each. Finally, perform an embedded blow-up along the curve C D4 . This
+       gives rise to an additional component over the vertex λ = ∞, x = y = z = 0
+       and three disjoint curves of cA1 singularities. These three curves may then
+       be resolved by one further blow-up each. Finally, perform small projective
+       resolutions on the isolated terminal singularities that remain. After this, the
+       threefold X9 becomes smooth over ∆. Its fibre over λ = ∞ is semistable of
+       Type III with eleven components: the strict transforms of the original four,
+       one component from each of the three Dj , and one component from each of
+       the four vertices of the tetrahedron.
+(M11 ) By Table 3.2, over ∆ the threefold X̄11 contains two curves of cA1 singular-
+       ities, denoted C1A1 , C2A1 , one curve of cA2 singularities, denoted C1A2 , and
+       two curves of cA3 singularities, denoted C1A3 , C2A3 , all of which form sections
+       of the fibration. There are also four additional curves Dj (j = 1, 2, 3, 4) of
+       cA1 singularities where λ = ∞ and x = t = 0, y = t = 0, x = z = 0, and
+       y = z = 0 respectively.
+           The fibre of X¯11 over λ = ∞ has four components, arranged as a tetra-
+       hedron. The curve C1A2 passes through the vertex x = y = t = 0, which is
+       a canonical singularity, and the two curves CiA3 (i = 1, 2) pass through the
+       vertices x = z = t = 0 and y = z = t = 0, each of which is a canonical
+       singularity.
+           These singularities may be crepantly resolved as follows. First perform m
+       blow-ups along each of the curves CiAm . After doing this, resolve the curves
+       Dj by blowing up once each. Finally, perform small projective resolutions
+       on any isolated terminal singularities that remain. After this, the threefold
+       X11 becomes smooth over ∆ and its fibre over λ = ∞ is semistable of Type
+       III with thirteen components: the strict transforms of the original four, four
+       additional components coming from the four Di , one component from the
+       vertex x = y = t = 0 (where C1A2 , D1 and D2 meet), and two components
+       from each of the two vertices x = z = t = 0 (where C1A3 , D1 and D3 meet)
+       and y = z = t = 0 (where C2A3 , D2 and D4 meet).
+  This completes the proof of Proposition 3.7.                                        
+   The last, and most complex, singular fibres lie over the orbifold point λ = 0. In
+this case, Theorem 2.17 heavily restricts the degrees of the possible covers that we
+need to consider.
+Proposition 3.8. Let ∆ ⊂ MMn denote a small disc around the point λ = 0. The
+number of components of the singular fibre of Xn over λ = 0 is given by the µ = 1
+column of Table 3.4.
+   After pulling-back Xn → MMn by a µ-fold cover ∆′ → ∆ ramified totally over
+λ = 0, we may perform a birational modification (that only affects the fibre over
+λ = 0) so that the relative canonical bundle of the resulting threefold over ∆′ is
+trivial and, unless marked otherwise (see below ), the resulting threefold is smooth.
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                25
+
+
+                              Degree µ of ramified cover
+                     n 1       2     3  4 5       6    7 8
+                     2 31 11         4 1∗ 31 11 4 1∗
+                     3 21 6          1 21 6 1∗† − −
+                                 ∗
+                     4 15 3         18 6∗ − − − −
+                                 ∗
+                     5 11 1         11 1∗ − − − −
+                           ∗      ∗
+                     6 8 26         − − − − − −
+                     7 6 15 1∗† − − − − −
+                     8 4∗ 10∗ − − − − − −
+                     9 3∗ 6∗        − − − − − −
+                    11 1† 1∗† − − − − − −
+        Table 3.4. Number of components in the fibre over λ = 0 in Xn
+        and its ramified covers.
+
+
+
+
+In this case, the number of components of the fibre over λ = 0 is given by the column
+corresponding to µ in Table 3.4.
+   Moreover, in Table 3.4
+     • in cases marked with an asterisk (∗ ), the corresponding fibre is semistable
+       of Type III or, if there is only one component, is a smooth K3 surface; and
+     • there are several possibilities for fibres having only one component. A fibre
+       denoted 1∗ (resp. 1) is a smooth (resp. nodal ) K3 surface in a smooth total
+       space. A fibre denoted 1∗† (resp. 1† ) is a singular K3 surface in a singu-
+       lar total space, that admits a small analytic resolution to a smooth (resp.
+       nodal ) K3 surface in a smooth total space. Note that in all cases marked
+       with † it may not be possible to perform such resolutions algebraically, see
+       Remark 3.6.
+
+
+Proof. As in the proof of Proposition 3.7, we proceed by analyzing each case in turn,
+indexed by n. Note that in some of these cases, including all cases with µ = 1,
+the number of components in the singular fibre has previously been computed by
+Przyjalkowski [Prz13]; in these cases our computations reproduce his result. As
+before, for brevity we only sketch the details of the computations.
+(M2 ) The cases µ = 1, 2, 4, 8 were computed in the proof of [DHNT16, Proposition
+      2.5].
+         In the case µ = 3, after pulling-back X¯2 by a triple cover the threefold
+      becomes non-normal along the locus λ = w = 0. Blow this locus up in
+      the fourfold ambient space. After blowing up, the strict transform of our
+      threefold is smooth away from the six curves of cA3 singularities which form
+      sections of the fibration, and its fibre over λ = 0 has five components: the
+      strict transform of the original along with four new components. Of these,
+      the component which is a strict transform of the original fibre is exceptional
+      and may be contracted, leaving a threefold with trivial relative canonical
+      bundle. The singular fibre of this threefold over λ = 0 has four components,
+      arranged as a cone over four lines in P2 .
+26        C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+          In the cases µ = 5, 6, 7, after making a change of coordinates t 7→ λt and
+      normalizing, we obtain a singular fibre with the same configuration of singu-
+      larities as in the cases µ = 1, 2, 3, respectively. These may be resolved in the
+      same way, to give singular fibres with respectively 31, 11 and 4 components.
+(M3 ) In X̄3 , the fibre λ = 0 has two components: a component S := {λ = s =
+      0} ∼= P2 , which has multiplicity 2, and a component Z := {λ = z = 0} ∼           =
+      P × P1 , which has multiplicity 3. Moreover, over ∆, the threefold X¯3 has 17
+        1
+
+      curves of singularities: along with the six curves CiA1 (i ∈ {1, . . . , 6}) of cA1
+      and three curves CiA2 (i ∈ {1, 2, 3}) of cA2 singularities coming from Table
+      3.2, which form sections of the fibration, there are also three curves Di of
+      cA1 singularities in the component S and five curves Ei of cA2 singularities
+      in the component Z. The method of [Fri83, Section 1] may be used to
+      simultaneously resolve all curves of cA1 ’s, followed by all curves of cA2 ’s,
+      giving rise to a singular fibre with 21 components: the strict transforms of S
+      and Z, one exceptional component from each of the three Di , two exceptional
+      components from each of the five Ei , and one exceptional component from
+      each of the six points CiA2 ∩ Ej ∩ Ek .
+          In the case µ = 2, suppose that we pull-back X¯3 by a double cover ∆′ → ∆
+      ramified over λ = 0. The resulting threefold is non-normal along its central
+      fibre. After performing a change of coordinates s 7→ λs, which has the
+      effect of normalizing the pull-back of S and contracting the pull-back of Z,
+      we obtain a threefold with irreducible central fibre that contains ten curves
+      of singularities over ∆′ : the pull-backs of the nine CiAm (note that the six
+      CiA2 ’s are no longer disjoint, but intersect in three pairs) and the curve
+      D := {λ = r = z = 0}, which is a curve of cA2 singularities. Once again, the
+      configuration of curves of cA2 singularities may be simultaneously resolved
+      by the method of [Fri83, Section 1], leaving three disjoint curves CiA1 of
+      cA1 ’s, which may be resolved by one blow-up each. The result is a singular
+      fibre with six components: the strict transform of S, two from the curve D,
+      and one each from the three points CiA2 ∩ CjA2 ∩ D.
+          In the case µ = 3, suppose that we pull-back X¯3 by a triple cover ∆′ → ∆
+      ramified over λ = 0. The resulting threefold is non-normal along its central
+      fibre. After performing a change of coordinates z 7→ λz, which has the effect
+      of normalizing the pull-back of Z and contracting the pull-back of S, we
+                                                                                       A
+      find that the resulting threefold is smooth away from the nine curves Ci j
+                                A1
+      (note that the three Ci ’s are no longer disjoint, and all intersect at the
+      point λ = s = x = y = 0). Blow-up the six curves CiA2 twice each, then
+      simultaneously resolve the three curves CiA1 by the method of [Fri83, Section
+      1] to obtain a smooth threefold whose singular fibre over λ = 0 is a nodal
+      K3.
+          Given this it is easy to see that, in the case µ = 6, the pull-back of X3 by
+      a 6-fold cover ∆′ → ∆ is a singular threefold, with an isolated node (cA1 )
+      singularity.
+          In the case µ = 4, suppose that we pull-back X3 by a 4-fold cover ∆′ → ∆
+      ramified over λ = 0. After making a change of coordinates z 7→ λz, we obtain
+      a central fibre containing three curves of cA1 singularities and five curves of
+      cA2 singularities, arranged in the same configuration as the unramified case.
+     CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                     27
+
+
+      This may be crepantly resolved in the same way as the unramified case, to
+      give a fibre with 21 components.
+           Finally, in the case µ = 5, suppose that we pull-back X¯3 by a 5-fold cover
+         ′
+      ∆ → ∆ ramified over λ = 0. After performing a change of coordinates s 7→
+      λs, z 7→ λz, we obtain a threefold with irreducible central fibre that contains
+      ten curves of singularities over ∆′ : the pull-backs of the nine CiAm (as in the
+      double covering case, the six CiA2 ’s are no longer disjoint, but intersect in
+      three pairs, and the three CiA1 ’s intersect transversely in a triple point) and
+      the curve D := {λ = r = z = 0}, which is a curve of cA2 singularities. As
+      in the double covering case, the configuration of curves of cA2 singularities
+      may be simultaneously resolved by the method of [Fri83, Section 1], leaving
+      the three curves CiA1 of cA1 ’s, which may be simultaneously resolved by
+      the same method. The result is a singular fibre with six components: the
+      original component, two from the curve D, and one each from the three
+      points CiA2 ∩ CjA2 ∩ D.
+(M4 ) In X̄4 the fibre over λ = 0 has three components S1 , S2 , S3 , given by Si :=
+      {λ = si = 0} ∼    = P1 × P1 , each of which has multiplicity 2. Moreover, over ∆
+      the threefold X̄4 has 24 curves of singularities: along with the twelve curves
+      Ci (i = 1, . . . , 12) of cA1 singularities from Table 3.2, which form sections of
+      the fibration, there are also four curves Dij (i ∈ {1, 2, 3}, j ∈ {1, . . . , 4}) of
+      cA1 singularities in each component Si , corresponding to the intersections of
+      Si with the hyperplanes {rk = 0} and {rk = sk } for k 6= i. This configuration
+      can be resolved by the method of [Fri83, Section 1], giving rise to a singular
+      fibre with 15 components: the strict transforms of the three Si along with
+      one exceptional component from each of the twelve Dij .
+           In the case µ = 2, suppose that we pull-back X¯4 by a double cover ∆′ → ∆
+      ramified over λ = 0. The resulting threefold is non-normal. The normaliza-
+      tion is singular only along the pull-backs of the curves Ci and its central fibre
+      consists of three components, each of which is a double cover of one of the Si
+      ramified over the four curves Dij (each component thus obtained contains
+      four A1 singularities, corresponding to the intersections Dij ∩ Dik . These
+      coincide with the intersection of Si with the curves Cl , which are blown up
+      in the next step). After blowing up the Ci , we obtain a smooth threefold
+      whose central fibre is semistable of Type III, with three components meeting
+      along three double curves and two triple points.
+           Given this, the form of the fibre over the pull-back by a further double
+      cover (corresponding to µ = 4) then follows easily from [Fri83, Proposition
+      1.2].
+           Finally, in the case µ = 3, suppose that we pull-back X̄4 by a triple cover
+      ∆′ → ∆ ramified over λ = 0. The resulting threefold is again non-normal.
+      After normalizing, the resulting fibre has cA1 singularities along the twelve
+      Ci , the twelve Dij , and along the three intersections Si ∩ Sj . Crepantly
+      resolving these singularities using the method of [Fri83, Section 1], we obtain
+      a central fibre with 18 components: the original three, plus one from each
+      of the twelve curves Dij and one from each of the three curves Si ∩ Sj .
+(M5 ) The fibre of X5 over λ = 0 has been previously studied by Iliev, Katzarkov
+      and Przyjalkowski [IKP14, Section 5.2]. They show that after a number of
+28        C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+      crepant blow-ups the threefold X5 becomes smooth over ∆ and its fibre over
+      λ = 0 has 11 components.
+          In the case µ = 2, suppose that we pull-back X¯5 by a double cover ∆′ → ∆
+      ramified over λ = 0. The resulting threefold is non-normal. After normal-
+      izing, the only singularities remaining are the six curves of cA1 and cD4
+      singularities coming from Table 3.2. After blowing up these curves, the re-
+      sulting threefold is smooth over ∆′ with central fibre a smooth K3 surface.
+      A further double cover preserves this smoothness, giving the case µ = 4.
+          Finally, in the case µ = 3, suppose we pull-back X¯5 by a triple cover
+        ′
+      ∆ → ∆ ramified over λ = 0. The resulting threefold is non-normal along
+      its central fibre λ = 0. We may normalize by blowing up this fibre in the
+      fourfold total space. The resulting threefold is normal and its fibre over λ = 0
+      contains seven curves of cA1 singularities, arranged in the same configuration
+      as the unramified case. This may be crepantly resolved by the method of
+      [IKP14, Section 5.2], to give a fibre with 11 components.
+(M6 ) Note there is a natural involution of the family X̄6 , given by
+          (x, y, z, t, λ) 7−→ (y + z, −z − t, x + z + t, −x − y − z − t, λ1 ).
+      This involution exchanges the fibres over λ = 0 and λ = ∞, which must
+      therefore be isomorphic. Given this, the properties for the fibre over λ = 0
+      follow immediately from the properties of the fibre over λ = ∞, as computed
+      in Proposition 3.7.
+(M7 ) The fibre of X7 over λ = 0 is the most difficult. We once again use the
+      simplified form (7), but with an additional variable substitution w := z + t.
+      The equation for the family becomes
+               λu2 yz + uw2 (y + w) − yz(λu − y − w)(w − z) = 0.
+      The fibre of this family over λ = 0 has two components, given by {y +w = 0}
+      and {(uw2 + yz(w − z) = 0}, which meet along the two curves D1 := {y =
+      w = 0} and D2 := {y + w = uw − z(w − z) = 0}. Over ∆ the threefold
+      defined by this equation contains eight curves of singularities: along with the
+      six curves CiAm (m ∈ {1, . . . , 4}, i ∈ {1, 2, 3}) of cAm singularities coming
+      from Table 3.2, which form sections of the fibration, there is an additional
+      curve of cA2 singularities along D1 and a curve D3 := {w = z = 0} of cA1
+      singularities.
+         This fibre admits a crepant resolution as follows. First blow up the curve
+      D1 twice and the curve D3 once. After this, perform m blow-ups of each of
+      the curves CiAm . Finally, any remaining isolated terminal singularities may
+      be resolved by small projective resolutions. After this process, X7 becomes
+      smooth over ∆, and its fibre over λ = 0 has six components: the strict
+      transforms of the original two, two from D1 , one from D3 , and one from the
+      point y = z = w = 0 where D1 , D3 and C1A2 meet.
+         In the case µ = 2, suppose that we pull-back by a double cover. The fibre
+      described above contains six components meeting along nine double curves.
+      Under the cover, these double curves become curves of cA1 singularities,
+      which may be resolved by blowing up once each. The resulting fibre has 15
+      components.
+         Finally, in the case µ = 3, suppose that we pull-back by a triple cover
+      ramified over λ = 0. Perform another change of coordinates u 7→ uλ , w 7→ λw
+      CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                    29
+
+
+       and y 7→ λy. The resulting family is
+                 u2 yz + uw2 (y + z) − yz(λu − y − w)(λw − z) = 0.
+       This family has an irreducible fibre over λ = 0 and the threefold total space is
+       smooth away from the six curves CiAm , which form sections of the fibration.
+       However, there is some isolated singularity behaviour where the curves CiAm
+       meet the fibre λ = 0: the curves C1A1 and C1A2 collide in a cA4 singularity, the
+       curves C2A2 and C1A3 collide in a cA6 singularity, and the singularity along
+       the curve C1A4 jumps to a cD5 . After blowing up these three singularities,
+       we are left with three isolated nodes (cA1 ’s) in the threefold total space,
+       corresponding to the three points where the isolated singularity behaviour
+       occurs. The fibre over λ = 0 in this threefold is a singular K3 surface with
+       three A1 singularities, one for each threefold node.
+ (M8 ) The fibre of X8 over λ = 0 has been previously studied by Przyjalkowski
+       [Prz13, Example 29]. He shows that after a number of crepant blow-ups the
+       threefold X8 becomes smooth over ∆ and its fibre over λ = 0 is semistable
+       with 4 components, arranged as a tetrahedron.
+          Given this, in the case µ = 2 the form of the fibre over the double cover
+       ∆′ → ∆ follows immediately from [Fri83, Proposition 1.2].
+ (M9 ) The fibre of X9 over λ = 0 has also been previously studied by Przyjalkowski
+       [Prz13, Example 30], who shows that after a number of crepant blow-ups the
+       threefold X9 becomes smooth over ∆ and its fibre over λ = 0 is semistable
+       with 3 components.
+          As before, in the case µ = 2, the form of the fibre over the double cover
+       ∆′ → ∆ follows immediately from [Fri83, Proposition 1.2].
+(M11 ) The fibre of X̄11 over λ = 0 is irreducible, and the only singularities of X̄11
+       over ∆ are the five curves of cAm (m = 1, 2, 3) singularities arising from Table
+       3.2 and one isolated node (cA1 ) at the point (x, y, z, t, λ) = (1, 1, −1, 0, 0).
+       After blowing up the five curves of cAm singularities, X11 is left with a single
+       isolated node (cA1 ). Its fibre over λ = 0 is a singular K3 surface with an A2
+       singularity.
+          In the case µ = 2, if we pull-back X11 by an double cover ramified over
+       λ = 0, the fibre over λ = 0 is unchanged, but the resulting threefold will
+       contain an isolated cA3 singularity over λ = 0.
+This completes the proof of Proposition 3.8.                                          
+
+                   4. Constructing Calabi-Yau threefolds
+   The aim of this final section is to use the results of the previous sections to explic-
+itly classify nonrigid Calabi-Yau threefolds fibred non-isotrivially by Mn -polarized
+K3 surfaces, for n 6= 1. By Theorem 2.2, we know that any such Calabi-Yau three-
+fold is birational to the pull-back X¯n,g of one of the families X̄n → MMn under
+the generalized functional invariant map g : P1 → MMn , and Corollary 2.14 tells
+us that n ∈ {2, 3, 4, 5, 6, 7, 8, 9, 11}.
+   We are thus reduced to classifying the possible generalized functional invariant
+maps that give rise to Calabi-Yau threefolds in each case. We may use Theorem
+2.17 to significantly reduce the number of cases that we need to consider. We thus
+obtain the following theorem, which should be thought of as a converse to Theorem
+2.17.
+30           C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+    The generalized functional invariant maps g appearing in this theorem are de-
+scribed using the notation introduced in Section 2.6. Recall that d denotes the
+degree of g (note that d ≥ 2, by Theorem 2.17) and [x1 , . . . , xk ], [y1 , . . . , yl ],
+[z1,1 , . . . , zm1 ,1 ], . . . , [z1,1 , . . . , zmq ,q ] denote the partitions of d that encode the ram-
+ification profiles of g over λ = ∞ (the cusp), λ = 0 (the a-orbifold point) and
+λ = λ1 , . . . , λq (the 2-orbifold points) respectively. Finally, r denotes the degree of
+ramification of g away from λ ∈ {0, ∞, λ1 , . . . , λq }.
+Theorem 4.1. With notation as in Section 2.6, suppose n ∈ {2, 3, 4, 5, 6, 7, 8, 9, 11},
+                           k + l + m1 + · · · + mq − qd − r − 2 = 0
+and [y1 , . . . , yl ] is one of the partitions of d listed in Table 2.1. Then X̄n,g is bira-
+tional to a Calabi-Yau threefold Xn,g with at worst Q-factorial terminal singulari-
+ties.
+   Moreover, if
+      • n 6= 7, 11, and
+      • g is unramified over λ ∈ {λ1 , . . . , λq }, and
+      • we are not in the case n = 3, l = 1, [y1 ] = [6],
+then Xn,g is smooth.
+Proof. The singularities in X̄n,g away from the fibres over the points in the preimage
+g −1 ({0, ∞, λ1 , . . . , λq }) are given in Table 3.2; they all lie along smooth curves which
+form sections of the fibration, so may be crepantly resolved. In neighbourhoods of
+the fibres over g −1 ({0, ∞, λ1 , . . . , λq }), crepant birational tranformations resolving
+the singularities in X¯n,g are computed in Propositions 3.5, 3.7 and 3.8. Using these
+explicit birational transformations, it is a straightforward calculation to show that
+Xn,g has trivial canonical sheaf. Finally, vanishing of H 1 (Xn,g , OXn,g ) follows by
+the method used to prove [DHNT16, Proposition 2.7].                                         
+
+Remark 4.2. This theorem should be thought of as a generalization of the results
+of [DHNT16, Section 2]. Note that, even in the n = 2 case, the main result
+[DHNT16, Corollary 2.8] of that section is somewhat weaker than the result above,
+as it only classifies the cases where the threefolds X¯2,g have Calabi-Yau resolutions.
+In contrast, the result above classifies all cases where X̄2,g is birational to a Calabi-
+Yau threefold, which is a weaker condition. In particular, here we acquire additional
+cases [y1 , . . . , yl ] = [1, 3], [2, 3], [3, 3], [3, 4], [5], [6], and [7] (also see Remark 4.5).
+  Using the methods from [DHNT16], it is now a simple matter to compute the
+Hodge numbers of these threefolds.
+Proposition 4.3. Let Xn,g be a Calabi-Yau threefold as in Theorem 4.1. Suppose
+that Xn,g is smooth. Then
+                                           k
+                                           X                l
+                                                          X
+                    h1,1 (Xn,g ) = 20 +          nx2i + 1 +   (c(n, yj ) − 1)
+                                           i=1                  j=1
+
+where [x1 , . . . , xk ] and [y1 , . . . , yl ] are the partitions of d encoding the ramification
+profiles of g over λ = ∞ and λ = 0 respectively, and c(n, yj ) is the integer in row
+n and column yj of Table 3.4.
+Proof. This is a straightforward computation using [DHNT16, Lemma 3.2].                                
+        CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                         31
+
+
+Proposition 4.4. Let Xn,g be a Calabi-Yau threefold as in Theorem 4.1. Suppose
+that Xn,g is smooth. Then we have
+                        h2,1 (Xn,g ) = k + l − 2 + 21 (modd − qd) + δ,
+where
+        • k and l denotes the number of ramification points of g over the points λ = ∞
+          and λ = 0 respectively,
+        • modd denotes the number of ramification points of odd order lying over the
+          2-orbifold points in the set {λ1 , . . . , λq },
+        • d is the degree of g,
+        • δ is a correction term which equals 2 if n = 2 and [y1 , . . . , yl ] is [3, 3] or [7];
+          equals 1 if
+             – n = 2 and [y1 , . . . , yl ] is one of [1, 3], [2, 3], [3, 4], [5], [6], [8], or
+             – n = 3 and [y1 , . . . , yl ] = [5], or
+             – n = 5 and [y1 , . . . , yl ] is [3] or [4];
+          and equals 0 otherwise (see Remark 4.5).
+Proof. The proof of this proposition follows by the same method as was used
+to prove [DHNT16, Corollary 3.9]. We begin by setting up some notation: let
+πn,g : Xn,g → B ∼   = P1 denote the K3 fibration on Xn,g , let j : U ֒→ B denote the
+open set over which Xn,g is smooth and the fibres of Xn,g are smooth K3 surfaces,
+           U
+and let πn,g    denote the restriction of πn,g to U .
+   Note that, since Xn,g is a smooth Calabi-Yau threefold, we have h2,1 (Xn,g ) =
+1
+2 b3 (Xn,g ) − 1, so it suffices to calculate b3 (Xn,g ). It follows from [DHNT16, Lemma
+3.4] that b3 (Xn,g ) = h1 (B, j∗ R2 (πn,g
+                                        U
+                                           )∗ C) and, using Equation (1), we have
+
+                         h1 (B, j∗ R2 (πn,g
+                                        U
+                                            )∗ C) = h1 (B, j∗ T (Xn,g
+                                                                  U
+                                                                      )).
+                                         U
+Now, by Proposition 2.6, we have T (Xn,g    ) = g ∗ V+
+                                                     n , so we obtain b3 (Xn,g ) =
+ 1        ∗ +
+h (B, j∗ g Vn ), which may be computed using Equation (3) and the explicit mon-
+odromy matrices computed in Section 2.4.
+   We illustrate this computation for n = 4, the other cases are analogous. In this
+case:
+        • if g ramifies to order y at a preimage p of 0, then R(p) = 4 − hcf(y, 2),
+        • if g ramifies to order z at a preimage p of λ1 = 64, then R(p) = 2−hcf(z, 2),
+          and
+        • at any preimage p of ∞, we have R(p) = 2.
+Thus Equation (3) gives us
+             b3 (X4,g ) = h1 (B, j∗ g ∗ V+
+                                         4)
+                           l
+                           X                           m1
+                                                       X
+                       =         (4 − hcf(yi , 2)) +         (2 − hcf(zj,1 , 2)) + 2k − 6.
+                           i=1                         j=1
+                                                       l
+                                                       X
+                       = 2k + 2l + modd − 6 +                 (2 − hcf(yi , 2)).
+                                                       i=1
+                    Pl
+Note that the value i=1 (2 − hcf(yi , 2)) is the number of ramification points of odd
+order lying over the point λ = 0. Examining the possible ramification profiles over
+32         C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+this point, as given in Table 2.1, we see that when n = 4 this value is always equal
+to 4 − d. So we have
+                      h1 (B, j∗ g ∗ V+
+                                     4 ) = 2k + 2l − 2 + (modd − d).
+
+The identity h2,1 (X4,g ) = 12 b3 (X4,g ) − 1 then gives
+                         h2,1 (X4,g ) = k + l − 2 + 21 (modd − d),
+as required.                                                                            
+
+Remark 4.5. The correction term δ deserves a brief explanation here. Indeed,
+      • when n = 2, the cases [y1 , . . . , yl ] = [a], for a ∈ {5, 6, 7, 8}, are smooth
+        degenerations of the cases [y1 , . . . , yl ] = [4, a − 4],
+      • when n = 3, the case [y1 , . . . , yl ] = [5] is a smooth degeneration of the case
+        [y1 , . . . , yl ] = [2, 3], and
+      • when n = 5, the cases [y1 , . . . , yl ] = [a], for a ∈ {3, 4}, are smooth degener-
+        ations of the cases [y1 , . . . , yl ] = [2, a − 2].
+Moreover, when n = 2, the case with ramification profile [x1 , . . . , xk ] over λ = ∞
+and [3, a] over λ = 0, for some a ∈ {1, 2, 3, 4}, is a degeneration of the case with
+ramification profile [1, x1 , . . . , xk ] over λ = ∞ and [4, a] over λ = 0.
+   The values of h2,1 (Xn,g ) must be invariant under these degenerations, and the
+correction term δ ensures that this holds. In this way, δ may be thought of as a
+correction for “non-genericity”. It corrects for the fact that, for certain choices of
+n, g as above, the Calabi-Yau threefold Xn,g is not generic in its deformation class;
+it may be thought of as measuring the codimension of the family Xn,g in moduli.
+   Note that this also means that, whilst [DHNT16, Corollary 2.8] did not capture
+all of the threefolds with n = 2 from Theorem 4.1 (see Remark 4.2), it did capture
+the generic member of every deformation class (i.e. all cases with δ = 0).
+Remark 4.6. This formula for h2,1 (Xn,g ) can be simplified significantly if we make
+the genericity assumptions that δ = 0 (so Xn,g is generic in its deformation class)
+and g is unramified over λ ∈ {λ1 , . . . , λq }. In this case, we have modd = m1 +
+· · · + mq = qd, so it follows from Theorem 4.1 that h2,1 (Xn,g ) = r, the degree of
+ramification away from λ ∈ {0, ∞, λ1 , . . . , λq }.
+     In this setting, an argument analogous to that used to prove [DHNT16, Propo-
+sition 4.1] shows that all small deformations of Xn,g are induced by deformations
+of g that preserve the ramification profiles over λ ∈ {0, ∞}. One may use this to
+compare the moduli spaces of the Calabi-Yau threefolds Xn,g to the Hurwitz spaces
+of the maps g.
+Remark 4.7. It is interesting to look at the mirror symmetric interpretation of
+these results. The philosophy of [DHT17b] states that a smooth Calabi-Yau Xn,g
+with l = 2 (so there are 2 ramification points over λ = 0) should split into a
+pair of LG-models, each corresponding to a quasi-Fano variety. These quasi-Fano
+varieties may then be glued to give a Tyurin degeneration, which smooths to give
+a Calabi-Yau variety mirror to Xn,g . Further evidence for this conjecture is given
+in [Lee17].
+   We can say more: if Xn,g is a smooth Calabi-Yau with δ = 0 (so Xn,g is generic
+in its deformation class) and l = 2, and [y1 , y2 ] is the ramification profile over
+λ = 0, then the pairs (n, yi ) should equal (hypersurface degree, index) for the
+          CALABI-YAU THREEFOLDS FIBRED BY LATTICE POLARIZED K3 SURFACES                    33
+
+
+corresponding quasi-Fano varieties. Indeed, one may immediately observe that the
+pairs (n, yi ) satisfying these assumptions are
+                   (2, 1), (2, 2), (2, 4), (3, 1), (3, 2), (3, 3), (4, 1), (4, 2),
+                      (5, 1), (5, 2), (6, 1), (7, 1), (8, 1), (9, 1), (11, 1),
+which give all fifteen possible (hypersurface degree, index) pairs for smooth Fano
+varieties with Picard rank 1 and hypersurface degree ≥ 2.
+   [DHT17b] does not provide a mirror interpretation for the Calabi-Yau varieties
+Xn,g with l = 1. The authors plan to address this in future work.
+
+                                         References
+[Bar91]     F. Bardelli, On Grothendieck’s generalized Hodge conjecture for a family of three-
+            folds with trivial canonical bundle, J. Reine Angew. Math. 422 (1991), 165–200.
+[BH89]      F. Beukers and G. Heckman, Monodromy for the hypergeometric function n Fn−1 ,
+            Invent. Math. 95 (1989), no. 2, 325–354.
+[CD07]      A. Clingher and C. F. Doran, Modular invariants for lattice polarized K3 surfaces,
+            Michigan Math. J. 55 (2007), no. 2, 355–393.
+[dAMSvSZ10] P. L. del Angel, S. Müller-Stach, D. van Straten, and K. Zuo, Hodge classes as-
+            sociated to 1-parameter families of Calabi-Yau 3-folds, Acta Math. Vietnam. 35
+            (2010), no. 1, 7–22.
+[Del71]     P. Deligne, Théorie de Hodge I, Actes du Congrès International des Mathématiciens
+            (Nice, 1970), Tome 1, Gauthier-Villars, Paris, 1971, pp. 425–430.
+[DGPS15]    W. Decker, G.-M. Greuel, G. Pfister, and H. Schönemann, Singu-
+            lar 4-0-2 — A computer algebra system for polynomial computations,
+            http://www.singular.uni-kl.de, 2015.
+[DHK+ 16]   C. F. Doran, A. Harder, L. Katzarkov, J. Lewis, and V. Przyjalkowski, Moduli
+            spaces of K3 surfaces and mirror symmetry for Fano threefolds, Manuscript in
+            preparation, 2016.
+[DHNT15]    C. F. Doran, A. Harder, A. Y. Novoseltsev, and A. Thompson, Families of lattice
+            polarized K3 surfaces with monodromy, Int. Math. Res. Notices (2015), no. 23,
+            12265–12318.
+[DHNT16]            , Calabi-Yau threefolds fibred by mirror quartic K3 surfaces, Adv. Math.
+            298 (2016), 369–392.
+[DHT17a]    C. F. Doran, A. Harder, and A. Thompson, Hodge numbers from Picard-Fuchs
+            equations, SIGMA 13 (2017), 045, 23 pages.
+[DHT17b]            , Mirror symmetry, Tyurin degenerations and fibrations on Calabi-Yau
+            manifolds, String-Math 2015, Proc. Symp. Pure Math., vol. 96, American Mathe-
+            matical Society, 2017, pp. 93–131.
+[DM15]      C. F. Doran and A. Malmendier, Calabi-Yau manifolds realizing symplectically
+            rigid monodromy tuples, Preprint, March 2015, arXiv:1503.07500.
+[Dol96]     I. V. Dolgachev, Mirror symmetry for lattice polarised K3 surfaces, J. Math. Sci.
+            81 (1996), no. 3, 2599–2630.
+[DS05]      F. Diamond and J. Shurman, A first course in modular forms, Graduate Texts in
+            Mathematics, vol. 228, Springer, 2005.
+[Fri83]     R. Friedman, Base change, automorphisms, and stable reduction for type III K3
+            surfaces, The Birational Geometry of Degenerations (R. Friedman and D. Morrison,
+            eds.), Progr. Math., vol. 29, Birkhäuser, 1983, pp. 277–298.
+[Gol07]     V. Golyshev, Classification problems and mirror duality, Surveys in Geometry
+            and Number Theory: Reports on Contemporary Russian Mathematics (N. Young,
+            ed.), London Math. Soc. Lecture Note Ser., vol. 338, Cambridge Univ. Press, 2007,
+            pp. 88–121.
+[IKP14]     A. Iliev, L. Katzarkov, and V. Przyjalkowski, Double solids, categories and non-
+            rationality, Proc. Edinb. Math. Soc. (2) 57 (2014), no. 1, 145–173.
+[Isk77]     V. A. Iskovskih, Fano 3-folds. I, Math. USSR Izvestija 11 (1977), no. 3, 485–527.
+[Isk78]             , Fano 3-folds. II, Math. USSR Izvestija 12 (1978), no. 3, 469–506.
+34         C. F. DORAN, A. HARDER, A.Y. NOVOSELTSEV, AND A. THOMPSON
+
+
+[KM98]      J. Kollár and S. Mori, Birational geometry of algebraic varieties, Cambridge Tracts
+            in Mathematics, vol. 134, Cambridge University Press, 1998.
+[Lee17]     N.-H. Lee, Mirror pairs of Calabi-Yau threefolds from mirror pairs of quasi-Fano
+            threefolds, Preprint, August 2017, arXiv:1708.02489.
+[Lev61]     A. H. M. Levelt, Hypergeometric functions, Ph.D. thesis, University of Amsterdam,
+            1961.
+[Nik80a]    V. V. Nikulin, Finite automorphism groups of Kähler K3 surfaces, Trans. Moscow
+            Math. Soc. 38 (1980), no. 2, 71–135.
+[Nik80b]            , Integral symmetric bilinear forms and some of their applications, Math.
+            USSR Izv. 14 (1980), no. 1, 103–167.
+[Ogg74]     A. P. Ogg, Hyperelliptic modular curves, Bull. Soc. Math. France 102 (1974), 449–
+            462.
+[Prz13]     V. Przyjalkowski, Weak Landau-Ginzburg models for smooth Fano threefolds, Izv.
+            Math. 77 (2013), no. 4, 772–794.
+[Prz17]             , Calabi-Yau compactifications of toric Landau-Ginzburg models for smooth
+            Fano threefolds, Mat. Sb. 208 (2017), no. 7, 84–108.
+[Shi59]     G. Shimura, Sur les intégrales attachées aux formes automorphes, J. Math. Soc.
+            Japan 11 (1959), 291–311.
+[SZ91]      M.-H. Saito and S. Zucker, Classification of non-rigid families of K3 surfaces and
+            a finiteness theorem of Arakelov type, Math. Ann. 289 (1991), no. 1, 1–31.
+[Voi07]     C. Voisin, Hodge theory and complex algebraic geometry. I, Cambridge Studies in
+            Advanced Mathematics, vol. 76, Cambridge University Press, Cambridge, 2007.
+[Zuc79]     S. Zucker, Hodge theory with degenerating coefficients: L2 cohomology in the
+            Poincaré metric, Ann. of Math. (2) 109 (1979), no. 3, 415–476.
+
+  Department of Mathematical and Statistical Sciences, 632 CAB, University of
+Alberta, Edmonton, AB, T6G 2G1, Canada
+  E-mail address: charles.doran@ualberta.ca
+
+  Department of Mathematics, Christmas-Saucon Hall, 14 E. Packer Ave, Bethle-
+hem, PA, 18015, USA
+  E-mail address: anh318@lehigh.edu
+
+  Department of Mathematical and Statistical Sciences, 632 CAB, University of
+Alberta, Edmonton, AB, T6G 2G1, Canada
+  E-mail address: novoselt@ualberta.ca
+
+  Department of Mathematical Sciences, Loughborough University, Loughborough,
+LE11 3TU, United Kingdom
+  E-mail address: a.m.thompson@lboro.ac.uk
+

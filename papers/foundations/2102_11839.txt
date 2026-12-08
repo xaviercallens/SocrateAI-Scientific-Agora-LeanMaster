@@ -1,0 +1,1224 @@
+                                              New representations for all sporadic Apéry-like sequences, with
+                                                               applications to congruences
+                                                                                         Ofir Gorodetsky
+arXiv:2102.11839v2 [math.NT] 5 Jan 2025
+
+
+
+
+                                                                                               Abstract
+                                                   We find new representations, in terms of constant terms of powers of Laurent polynomials, for all the
+                                               15 sporadic Apéry-like sequences discovered by Zagier, Almkvist-Zudilin and Cooper.
+                                                   The new representations lead to binomial expressions for the sequences, which, as opposed to previous
+                                               expressions, do not involve powers of 3 or 8. We use these to establish the supercongruence Bnpk ≡
+                                               Bnpk−1 mod p2k for all primes p ≥ 3 and integers n, k ≥ 1, where Bn is a sequence discovered by Zagier,
+                                               known as Sequence B.
+                                                   Additionally, for 14 of the 15 sequences, the Newton polytopes of the Laurent polynomials contain the
+                                               origin as their only interior integral point. This property allows us to prove that these sequences satisfy
+                                               a strong form of the Lucas congruences, extending work of Malik and Straub. Moreover, we obtain lower
+                                               bounds on the p-adic valuation of these sequences via recent work of Delaygue.
+
+
+                                          1    Introduction
+                                          Roger Apéry’s ingenious proof of the irrationality of ζ(3) = n≥1 1/n3 and ζ(2) = n≥1 1/n2 [1, 2] utilized
+                                                                                                        P                  P
+                                          two particular sequences:
+                                                                              n  2          2        n  2      
+                                                                             X     n     n+k             X  n    n+k
+                                                                       an =                       , bn =                                       (1.1)
+                                                                                   k        k               k      k
+                                                                              k=0                          k=0
+
+                                          for n ≥ 0. These sequences are referred to as Apéry sequences or Apéry numbers. Apéry constructed explicit
+                                          rational approximations to ζ(3) and ζ(2), with denominators being small multiples of an and bn , respectively.
+                                          These rational approximations turn out to converge quickly enough (in a particular sense) to ζ(3) and ζ(2)
+                                          as n → ∞ in order to conclude that ζ(3), ζ(2) ∈ / Q.
+                                              Originally, Apéry defined an and bn through 3-term recurrences with given initial values:
+
+                                                        (n + 1)3 an+1 − (2n + 1)(17n2 + 17n + 5)an + n3 an−1 = 0,               (a0 = 1, a1 = 5)
+                                                                2             2                    2
+                                                                                                                                                             (1.2)
+                                                        (n + 1) bn+1 − (11n + 11n + 3)bn − n bn−1 = 0,                 (b0 = 1, b1 = 3)
+
+                                          and showed that an and bn can be expressed as the binomial sums in (1.1). The recurrences for an and bn
+                                          can be restated in terms of differential equations for the g.f.s (generating functions)
+                                                                                      X                       X
+                                                                             Fa (z) =     an z n and Fb (z) =     bn z n ,
+                                                                                       n≥0                       n≥0
+
+                                                                 d
+                                          namely, setting θ := z dz , Fa is a solution to the third-order equation
+
+                                                                       (θ3 − z(2θ + 1)(17θ2 + 17θ + 5) + z 2 (θ + 1)3 )y = 0,                                (1.3)
+
+                                          while Fb solves the second-order equation
+
+                                                                            (θ2 − z(11θ2 + 11θ + 3) − z 2 (θ + 1)2 )y = 0.                                   (1.4)
+
+                                          Beukers [9, 10] showed that Fa , Fb enjoy modular parametrization. Namely, there is a modular function
+                                          t1 (z) (z in the upper-half plane) with respect to the modular subgroup Γ1 (6) such that Fa ◦ t1 is a modular
+
+                                                                                                   1
+form of weight 2 with respect to Γ1 (6). Similarly, there is a modular function t2 (z) with respect to Γ1 (5)
+such that Fb ◦ t2 is a modular form of weight 1 with respect to Γ1 (5).
+    This is not a coincidence, and in fact related to the shape of the specific differential equations. Equation
+(1.4) is a Picard-Fuchs equation, while (1.3) is a symmetric square of a Picard-Fuchs equation. We shall
+not discuss this geometric aspect here, and instead refer the reader to the papers [?, 45, 55] and to Zagier’s
+survey [58].
+
+1.1    Sporadic sequences
+There is no apparent reason for solutions of the recurrences (1.2) to be integers (or, equivalently, for solutions
+of (1.3) or (1.4), which are regular at the origin, to have only integral coefficients in their Taylor expansion
+around z = 0). It is a surprise that an and bn are integers. For this reason, Zagier [57] searched for triples
+(A, B, λ) ∈ Z3 such that the recurrence
+                          (n + 1)2 un+1 − (An2 + An + λ)un + Bn2 un−1 = 0,             n ≥ −1,                   (1.5)
+                                                                                                                 un z n
+                                                                                                           P
+has a solution in integers with u−1 = 0, u0 = 1. A solution un gives rise to a power series y =
+satisfying the second-order differential equation
+                                       (θ2 − z(Aθ2 + Aθ + λ) + Bz 2 (θ + 1)2 )y = 0                              (1.6)
+and vice-versa. For (A, B, λ) = (11, −1, 3) we already know that there is such a desired solution, namely
+bn . In his computer search, two well-understood families were found: Legendrian and hypergeometric. In
+addition,   six sporadic solutions are found. The two families are easily explained, in the sense that the g.f.s
+    un z n have particularly simple forms, which explain the integrality. The six sporadic sequences, which
+P
+include un = bn , do not fall into either of these families and are not explained as easily. They are given in
+the following table.
+                     (A, B, λ)     Name                  Formula                       Other names
+                                                                  3
+                                                      un = nk=0 nk
+                                                          P
+                     (7, −8, 2)      A                                                Franel numbers
+                                                 P⌊n/3⌋              n
+                                                                        3k 2k
+                     (9, 27, 3)      B      un = k=0 (−1)k 3n−3k 3k
+                                                                2  2k k
+                                                    un = nk=0 nk 2k
+                                                         P
+                     (10, 9, 3)      C
+                                                        Pn     2 k 
+                    (11, −1, 3)      D             un = k=0 nk n+k  n                Apéry numbers
+                                                     P⌊n/2⌋        n    2k 2
+                                                un = k=0 4n−2k 2k
+                                                                          
+                    (12, 32, 4)      E                                  k
+                                                 Pn                          k 3
+                                                                    Pk
+                                            un = k=0 (−1)k 8n−k nk
+                                                                              
+                    (17, 72, 6)      F                                  j=0 j
+
+Zagier conjectured that his (finite) search yielded all the integral solutions to (1.5). This is suggested by the
+fact that so few sporadic solutions were found in a very large parameter domain. As in the case of bn , the
+differential equations associated with the sequences found by Zagier are Picard–Fuchs equations, and the
+solutions to the differential equations have modular parametrizations [57, §5, §7].
+    Similar searches were conducted in relation to an . Almkvist and Zudilin [5] searched for (a, b, c) ∈ Z3
+such that the recurrence
+                                 (n + 1)3 un+1 − (2n + 1)(an2 + an + b)un + cn3 un−1 = 0
+has integer solutions with u−1 = 0, u0 = 1. They found 6 sporadic solutions, including an , which corresponds
+to (a, b, c) = (17, 5, 1):
+        (a, b, c)      Name                          Formula                                Other names
+                                          P⌊n/3⌋           n
+                                                              n+k 3k 2k
+       (7, 3, 81)       (δ)         un = k=0 (−1)k 3n−3k                              Almkvist-Zudilin numbers
+                                       P⌊n/5⌋      3 4n−5k−1n 2k4n−5k
+                                                         3k             k 
+                                  un = k=0 (−1)k nk
+                                                                           
+      (11, 5, 125)      (η)                                 3n      +  3n
+                                               Pn     2  2n−2k
+      (10, 4, 64)       (α)              un = k=0 nk 2k  k                                 Domb numbers
+                                                           2 n−k 2
+                                           un = nk=⌈n/2⌉ nk 2k
+                                                P
+      (12, 4, 16)       (ǫ)                                     n
+                                                     2  
+                                          un = k,l nk nl kl k+l
+                                               P                    
+      (9, 3, −27)       (ζ)                                       n
+                                                Pn      2      2
+       (17, 5, 1)       (γ)                 un = k=0 nk n+k   k                           Apéry numbers
+
+
+                                                            2
+In [4, Thm. 1], Almkvist, van Straten and Zudilin discovered a bijection between Zagier’s sequences and
+Almkvist and Zudilin’s (cf. Cooper [22, p. 400]). The sequences A-F correspond to (δ), (ζ), (α), (η), (ǫ),
+(γ), in this order, via sending (A, B, λ) to (a, b, c) = (A, A − 2λ, A2 − 4B), and the g.f.s for the Almkvist and
+Zudilin sequences are essentially the squares of the corresponding sequences of Zagier:
+                                                             n+1         X       2
+                              X                    −x
+                                    u′n                              = (−x)   un xn
+                                              1 − Ax + Bx2
+                              n≥0                                             n≥0
+
+where u′n is the third-order sequence corresponding to the solution un of (1.5).
+   Later, Cooper [21] introduced an additional parameter d ∈ Z:
+
+                      (n + 1)3 un+1 − (2n + 1)(an2 + an + b)un + n(cn2 + d)un−1 = 0.
+
+A solution un gives rise to a power series y = un z n satisfying the third-order differential equation
+                                              P
+
+                       (θ3 − z(2θ + 1)(aθ2 + aθ + b) + z 2 (c(θ + 1)3 + d(θ + 1)))y = 0                                 (1.7)
+
+and vice-versa. Cooper found 3 additional sporadic solutions, named s7 , s10 and s18 . He established their
+modular parametrization (the subscript is related to the level of the corresponding modular form). Formulas
+for the terms of s7 , s10 and s18 were obtained by Zudilin:
+
+      (a, b, c, d)   Name                                     Formula                                          Other names
+                                                         Pn        n 2 n+k 2k
+                                                                          
+   (13, 4, −27, 3)     s7                         un =
+                                                k=⌈n/2⌉ k
+                                                    Pn    4k  n
+   (6, 2, −64, 4)     s10                      un = k=0 nk                                                Yang-Zudilin numbers
+                                  P⌊n/3⌋                                   
+                              un = k=0 (−1)k nk 2k
+                                                 2n−2k 2n−3k−1   2n−3k
+ (14, 6, 192, −12)    s18                         k   n−k     n    +   n
+
+In total, we have 15 sporadic solutions, which are often referred to as Apéry-like sequences.
+
+1.2     Main results
+We say that a sequence {un }n≥1 is the constant term sequence of a Laurent polynomial Λ ∈ C[x±1   ±1           ±1
+                                                                                             1 , x2 , . . . , xd ]
+                               n
+if un is the constant term of Λ for every n ≥ 1. Our main result is
+Theorem 1.1. Let {un }n≥1 be one of the 15 sporadic sequences, and denote by k ∈ {2, 3} the order of the
+differential equation it satisfies. Then un is a constant term sequence of a Laurent polynomial Λ with integer
+coefficients in k variables x1 , . . . , xk . In addition,
+  1. Λ may be written as a product of Laurent polynomials, each with coefficients in the set {−1, 0, 1}.
+                                                                              Qk
+  2. Λ may be chosen in such a way that it is a (usual) polynomial divided by i=1 xi .
+  3. For all but possibly (η), Λ may be chosen in such a way that its Newton polytope contains the origin
+     as its only interior integral point.
+  4. For all but possibly (η) and F, Λ may be chosen to satisfy the last 3 conditions simultaneously. In
+     the case of F, one may choose a Laurent polynomial Λ(x1 , x2 ) satisfying the last two conditions, with
+     Λ(x21 , x22 ) satisfying the first condition.
+   Specific Laurent polynomials are given in Proposition 3.3, from which we derive new binomial sum
+representations for B, F and (δ).
+Proposition 1.2. Consider the set
+                            n                 a1 +a2 +a3 =n,              ∀1≤i≤3: ai +bi +ci =n,
+                                                                                                   o
+                    S(n) = (a, b, c) ∈ Z9≥0 : b1 +b2 +b3 =n,                3|b2 +2b3 +2c2 +c3         .
+                                                         c1 +c2 +c3 =n,
+
+
+
+
+                                                               3
+The sequence B can be written as
+                                                                             
+                                                        X         n n n       3n
+                               2(−1)n Bn = 3                              −          .
+                                                                  a  b  c   n, n, n
+                                                  (a,b,c)∈S(n)
+
+Consider the set
+                                                                                                          
+                                                      a1 +a2 +a3 =n,              d1 +d2 +d3 =n,
+                   T (n) =    (a, b, c, d, e) ∈ Z15
+                                                 ≥0 : b1 +b2 +b3 =n,              e1 +e2 +e3 =n,               .
+                                                          c1 +c2 +c3 =n,   ∀1≤i≤3: ai +bi +ci +di +2ei =2n
+
+The sequence F can be written as
+                                                             
+                                           X             n n n n n
+                             Fn =                                      (−1)a1 +b2 +c3 .                             (1.8)
+                                                         a  b  c  d  e
+                                    (a,b,c,d,e)∈T (n)
+
+Consider the set
+                                       (                                                           )
+                                                                a1 +a2 +a3 =n,
+                                                                b1 +b2 +b3 =n,    b1 +c1 +d1 =n,
+                             U (n) =       (a, b, c, d) ∈ Z12 :
+                                                           ≥0 c1 +c2 +c3 =n,      a1 +b2 +d2 =n,       .
+                                                                d1 +d2 +d3 =n,    a2 +b3 +c2 =n
+
+
+The sequence (δ) can be written as
+                                                              
+                                               X           n n n n
+                               AZn =                                  (−1)a2 +b1 +d3 .                              (1.9)
+                                                           a  b  c  d
+                                        (a,b,c,d)∈U(n)
+
+
+1.3    Gauss congruences
+Both an and bn possess a wealth of arithmetic properties. We concentrate on Gauss congruences.
+Definition 1.3. A sequence {un }n≥1 of integers is said to satisfy the Gauss congruences of order r if, for
+all primes p ≥ r + 1 and all positive integers k, n we have
+
+                                                  unpk ≡ unpk−1 mod prk .                                          (1.10)
+
+    The case r = 1 is simply called ‘Gauss congruences’, while the case r > 1 is an example of supercongru-
+ences. A well-known example of a sequence satisfying the Gauss congruences is un = an for any choice of
+a ∈ Z. Another example of such a sequence is given by un = 2n                                2n
+                                                                n [46, Ch. 5.3.3]. In fact, n satisfies the
+Gauss congruences of order 3, as shown by Jacobsthal [13] (cf. [46, Ch. 7.1.6]).
+    Chowla, Cowles and Cowles [16], based on numerical observations, made several conjectures on the values
+of an modulo primes and prime powers. Gessel [29] proved generalizations of their conjectures. In particular,
+in [29, Thm. 3] he proved that an satisfies the Gauss congruences of order 3, but only in the special case
+where k = 1 in (1.10). This was established independently by Mimura [37, Prop. 2]. Finally, in his PhD
+thesis, Coster [23] showed that the Gauss congruences of order 3 are satisfied by an (without any restriction
+on k), as well as by bn .
+    Following numerical observations, it was conjectured that all sporadic sequences satisfy the Gauss con-
+gruences of order 2 or 3 (depending on the sequence), see [44, Table 2]. The fact that they all satisfy the
+Gauss congruences of order 1 is explained by modular parametrization, see e.g. [56, 41, 38]. Establishing
+Gauss congruences of higher order is a harder task. In his thesis, Coster [23] established such congruences
+for ‘generalized Apéry numbers’, that is
+                                                   n  r       s
+                                         (r,s,ε)
+                                                   X  n    n+k
+                                       un        =                  εk
+                                                      k      k
+                                                          k=0
+
+for ε ∈ {±1} and r, s ≥ 0. Specifically, he proved that u(r,s,ε) satisfies the Gauss congruences of order 3 as
+long as r ≥ 2, or r = 1, s ≥ 1 and ε = −1. The sequences u(r,s,ε) include, as special cases, the sequences
+(γ) and D, as well as A and s10 . Coster’s method for proving these congruences was extended and used by
+various authors:
+
+                                                                 4
+    • Osburn and Sahu [42] proved that C satisfies the Gauss congruences of order 3.
+    • Later, Osburn and Sahu [43] proved that (α) satisfies the Gauss congruences of order 3 as well, extending
+      a result of Chan, Cooper and Sica [17]. They also sketched the proof of a similar result for E (using
+      the representation (3.3)).
+    • Osburn, Sahu and Straub [44] proved that s18 satisfies the Gauss congruences of order 3, as well as a
+      family that includes s7 , D and (ǫ). In [44, Ex. 3.1] they sketch a proof of a similar result for (η).
+All these sequences involved only one summation variable, k. Recently, the author established that the
+sequence (ζ), whose definition involves summation over two variables k and l, satisfies the Gauss congruences
+of order 3 [30, Cor. 1.4]. Although the proof uses q-congruences, this can be avoided, and one can formulate
+the proof using Coster’s method.
+    This leaves three sequences for which little is known: B, F and (δ). It was proved by Amdeberhan and
+Tauraso [3] that (δ) satisfies the Gauss congruences of order 3, but only in the special case where k = 1
+in (1.10). The main difficulty in dealing with B, F and (δ) has to do with the appearance of powers (of 3
+and 8) in their definition. As opposed to binomial coefficients, which behave nicely modulo high powers of
+primes, powers’ behavior is much worse. For instance,    un = 2n satisfies the Gauss congruences of order 1
+                                                2n
+                                                  
+but not of higher order, as opposed to un = n . In fact, it is not even known if there are infinitely many
+primes p such that 2p ≡ 21 mod p2 ; such primes are known as Wieferich primes. We prove the following.
+Theorem 1.4. Sequence B satisfies the Gauss congruences of order 2.
+    This confirms a conjecture of Osburn, Sahu and Straub [44].
+Remark 1.5. Theorem 1.1 also gives a new proof for the fact that all the sporadic sequences are integral
+and satisfy the Gauss congruences (of order 1), since these congruences hold for the constant terms of powers
+of any integral Laurent series.
+
+
+2     Further results
+2.1    Lucas and D3 congruences
+Definition 2.1. A sequence {un }n≥1 of integers is P
+                                                   said to satisfy the Lucas congruences if, for any prime
+                                                     s
+p, and any positive integer n with base-p expansion i=0 ni pi (0 ≤ ni < p) we have
+                                                    s
+                                                    Y
+                                             un ≡         uni mod p.
+                                                    i=0
+                                                                                                Ps           i
+   The
+    Ps name of these congruences comes from a theorem of Lucas [34], stating that if n =          i=0 ni p       and
+k = i=0 ki pi are base-p expansions of n ≥ k ≥ 0, then
+                                             Y s  
+                                            n       ni
+                                              ≡        mod p.
+                                            k   i=0
+                                                    ki
+
+Gessel [29, Thm. 1], inspired by the previously mentioned conjectures of Chowla, Cowles and Cowles, has
+shown that an satisfies the Lucas congruences. Deutsch and Sagan [27, Thm. 5.9] showed more generally
+that for any positive integers r and s, the sequence
+                                                 n  r     s
+                                                 X  n    n+k
+                                          un =
+                                                       k        k
+                                                 k=0
+
+satisfies the Lucas
+                 congruences, which implies that an and bn satisfy the Lucas congruences. They also showed
+that un = 2n  n satisfies Lucas congruences [27, Thm. 4.4]. A property stronger than Lucas congruences is
+the D3 property, named after Dwork [28].
+
+
+                                                          5
+Definition 2.2. Let {un }n≥1 be a sequence of integers, and set u0 := 1. We say that {un }n≥1 satisfies the
+D3 congruences with respect to a prime p if
+
+                                          un+mps u⌊ np ⌋ ≡ un u⌊ n+mps ⌋ mod ps                                       (2.1)
+                                                                   p
+
+
+for all s, m, n ≥ 0. If this holds for all primes p, we simply say that {un }n≥1 satisfies the D3 congruences.
+     These congruences are implicit in the work of Dwork [28] and have significance in p-adic analysis. We
+refer the reader to [52, 40] for further information, as well as definitions of related congruences, known as
+D1 and D2, which together imply D3. One can show that (2.1) with s = 1 implies the Lucas congruences.
+Samol and van Straten [52] proved that a certain class of sequences satisfies the D3 congruences. A different
+proof of this was found by Mellit and Vlasenko                [40]. Before we state their result, we recall that the Newton
+polytope of a Laurent polynomial f = (a1 ,...,ad )∈Zd ca1 ,...,ad xa1 1 · · · xadd is the convex hull of the support of
+                                                     P
+
+f , that is, of {(a1 , . . . , ad ) ∈ Zd : ca1 ,...,ad 6= 0}. We use the notation CT(f ) for the constant term c0,0,...,0 of
+f (or any Laurent series).
+Theorem 2.3. [52, 40] Let Λ ∈ Z[x1 , x−1                     −1
+                                           1 , . . . , xd , xd ] be a Laurent polynomial. If the Newton polytope
+of Λ contains the origin as its only interior integral point, then the sequence un = CT(Λn ) satisfies the D3
+congruences.
+   As observed e.g. by Mellit and Vlasenko [40, §1], bn is the constant term of the nth power of
+
+                                               (1 + x1 )(1 + x2 )(1 + x1 + x2 )
+                                         Λ=                                     .                                     (2.2)
+                                                            x1 x2
+Straub [51, Rem. 1.4] observed that an is the constant term of the nth power of
+
+                                      (x1 + x2 )(x3 + 1)(x1 + x2 + x3 )(x2 + x3 + 1)
+                                Λ=                                                   .                                (2.3)
+                                                          x1 x2 x3
+A short computation shows that the Newton polytopes of (2.2) and (2.3) satisfy the conditions of Theo-
+rem 2.3, and so an and bn satisfy the D3 congruences.
+
+2.2     D3 congruences for sporadic sequences
+Malik and Straub [39, Thm. 3.1] proved that all 15 Apéry-like sequences satisfy the Lucas congruences. For
+all sequences except for (η) and s18 they did this by extending and applying a general method developed by
+McIntosh [36], while for (η) and s18 a much more delicate analysis was needed. From Theorems 2.3 and 1.1
+we immediately obtain
+Corollary 2.4. All the sporadic sequences, except possibly (η), satisfy the D3 congruences.
+
+2.3     p-adic valuation of sporadic sequences
+Given a sequence of integers u = {un }n≥0 and a prime p, let Zp (u) = {0 ≤ i ≤ p − 1 : p | ui }. For any
+                                                        PN
+non-negative integer n whose base-p expansion is n = i=0 ni pi , let αp (u, n) = #{0 ≤ i ≤ N : ni ∈ Zp (u)}.
+   Let vp (n) be the p-adic valuation of an integer n. Recently, Delaygue proved that vp (un ) ≥ αp (u, n) under
+two conditions on {un }n [26, Thm. 2]. The first condition is that un = CT(Λn ) for some Laurent polynomial
+Λ with integer coefficients, whose Newton polytope contains the origin as its only interior integral point.
+This holds for all the sporadic sequences
+                                        P except possibly (η). The second condition involves a restriction on
+the differential operator annihilating n≥0 un z n . According to (1.6), (1.7) and [39, p. 23], this condition
+holds for all 15 sequences. We thus obtain
+Corollary 2.5. Every sporadic sequence {un }n , except possibly (η), satisfies vp (un ) ≥ αp (u, n) for every
+n ≥ 1 and every prime p.
+
+
+
+
+                                                             6
+3      Constant term and binomial representations for sporadic se-
+       quences
+3.1      Review of diagonals, constant terms and binomial representations
+                                                                        ca1 ,a2 ,...,ad xa1 1 xa2 2 · · · xadd ∈ C[[x1 , . . . , xd ]], we define its
+                                                  P
+Given a power series A(x1 , . . . , xd ) =            (a1 ,...,ad )∈Zd
+                                                                     ≥0
+diagonal as the power series                                     X
+                                                   ∆d (A) :=            ci,i,...,i ui ∈ C[[u]].
+                                                                  i≥0
+
+Given a rational function A(x1 , . . . , xd ) ∈ C(x1 , . . . , xd ) whose denominator does not vanish at the origin,
+we can identify it with its Taylor expansion around ~0. For such A we have the following result of Lipshitz.
+Theorem 3.1. [33] Let A ∈ K(x1 , . . . , xd ) (K a field of characteristic 0). If the denominator of A does
+not vanish at the origin, then the diagonal ∆d (A) satisfies a homogeneous linear differential equation with
+coefficients in K[u].
+    Given a Laurent series f (x1 , . . . , xd ) = (a1 ,...,ad )∈Zd ca1 ,a2 ,...,ad xa1 1 xa2 2 · · · xadd ∈ C[[x1 , . . . , xd , x−1           −1
+                                                 P
+                                                                                                                                  1 , . . . , xd ]],
+we define its constant term series as the power series
+                                                         X
+                                            CTS(f ) :=         CT(f i )ui ∈ C[[u]].
+                                                                  i≥0
+
+The constant term series of f is also known as its fundamental period. Suppose a Laurent polynomial A(x)
+in d variables becomes a polynomial when multiplied by di=1 xi . Then it is known that A can be expressed
+                                                            Q
+as the diagonal of a rational function in d + 1 variables, namely
+                                                                                        
+                                                                  1
+                            CTS(A) = ∆d+1                                                  .        (3.1)
+                                                1 − x1 x2 . . . xd+1 A(x1 , . . . , xd )
+
+In general, the diagonal of a rational function cannot be expressed as the constant term series of a Laurent
+polynomial. However, we have the following partial converse. This converse is a special case of the MacMahon
+Master Theorem [35].
+Lemma 3.2. Given a square matrix M = (Mi,j )1≤i,j≤n ∈ Matd (C), consider the rational function
+
+                                                                              1
+                                       A(x1 , . . . , xd ) :=                                        .
+                                                                det(Id − M · Diag(x1 , . . . , xd ))
+
+We have                                                             Qd         Pd                 !
+                                                                        i=1 (     j=1 Mi,j xj )
+                                             ∆d (A) = CTS                                             .                                       (3.2)
+                                                                             x1 x2 · · · xd
+As the rational function in the right-hand side of (3.2) is homogeneous of degree 0, we may substitute xi = 1
+for some i without changing the constant term series.
+    There are various benefits that come from representing a sequence as the diagonal of a rational function,
+some of which are described in [51, p. 1987]. For instance, it allows one to extract the asymptotics of the
+sequence directly from the rational function. A much simpler benefit, which we make use of in Proposition 1.2,
+is that it allows us to easily extract binomial sum representations for the sequence1 .
+
+3.2      Known binomial sum representations
+In [57, §7], Zagier explains how the modular parametrization of a sequence can be used to obtain binomial
+representations for it. In practice, many of the binomial representations are found using educated guesses
+or computer searches.
+    1 An example of a binomial sum is (1.1). The interested reader may find a rigorous definition of ‘binomial sums’ in [11].
+
+
+
+
+                                                                         7
+   Binomial representations for A and (γ) can be found in [50, 48], for (δ), (α) and (γ) can be found in [25]
+and for (α) and (γ) can be found in [24]. Additional representations for A, D, E and (α) are found in their
+OEIS pages [49], and we single out the following representation for E,
+                                             n                
+                                            X    n 2k 2n − 2k
+                                      un =                           .                                  (3.3)
+                                                 k    k     n−k
+                                                  k=0
+
+This formula for E was used in [43] in establishing Gauss congruences of order 2; the original representation
+of E, given by Zagier, involves powers of 4, which get in the way of establishing supercongruences. A proof
+of (3.3) is sketched in [26, p. 257].
+
+3.3    Known diagonal representations
+Bostan, Lairez and Salvy [11, Thm. 3.5] proved (algorithmically) that if {un }n≥0 is a binomial sum then
+the g.f. of un is a diagonal of a rational function. Hence, every sporadic sequence is the diagonal of some
+rational function. We are aware of the following explicit diagonal representations for the 10 sequences A, B,
+C, D, F, (γ), (δ), (α), (ǫ), s7 and s10 :
+   • Zagier [57] (cf. Verrill [54]) already explained how his Sporadic sequences have constant term rep-
+     resentations, but this has been worked out only in a few cases: A is the constant term sequence
+     of
+                                           (x1 + x2 )(x2 + x3 )(x3 + x1 )
+                                                      x1 x2 x3
+     and so of (x1 + x2 )(x2 + 1)(x1 + 1)/x1 x2 as well, B is the constant term sequence of
+                                                      x31 + x32 + x33 − 3x1 x2 x3
+                                                               −x1 x2 x3
+      and so of (x31 + x32 + 1 − 3x1 x2 )/(−x1 x2 ) as well, and F is the constant term sequence of
+                                  x21 x2 + x22 x1 + x22 x3 + x23 x2 + x23 x1 + x21 x3 − 6x1 x2 x3
+                                                            −x1 x2 x3
+      and so of (x21 x2 + x22 x1 + x21 + x22 + x1 + x2 − 6x1 x2 )/(−x1 x2 ) as well.
+   • Various rational functions whose diagonal is the g.f. for (γ) are given in [18, 19, 6, 51]. Of particular
+     interest is the one found by Straub, which involves 4 variables, while others involve between 5 to 8
+     variables. His rational function is [51, Thm. 1.1]
+                                       ((1 − x1 − x2 )(1 − x3 − x4 ) − x1 x2 x3 x4 )−1 .                             (3.4)
+      Recently, Gheorghe Coserea added to the OEIS [49] two rational functions, in 4 variables, whose
+      diagonal is the g.f. of (γ): (1 − (x1 x2 x3 x4 + x1 x2 x4 + x3 x4 + x1 x2 + x1 x3 + x2 + x3 ))−1 and (1 − x4 (1 +
+      x1 )(1 + x2 )(1 + x3 )(x1 x2 x3 + x2 x3 + x2 + x3 + 1))−1 .
+   • Straub observed [51, Ex. 3.4] that the diagonal of
+                                            ((1 − x1 − x2 )(1 − x3 ) − x1 x2 x3 )−1                                  (3.5)
+      is the g.f. of D. Bostan, Boukraa, Maillard and Weil [7], as well as Coserea [49], have found very
+      similar representations.
+   • Straub observed that
+                      ((1 − x1 )(1 − x2 )(1 − x3 ) − x1 x2 x3 )−1 ,      (1 − x1 − x2 − x3 + 4x1 x2 x3 )−1           (3.6)
+      are both diagonals for A [51, Ex. 3.6, 3.7]. In the OEIS, Coserea provides three more rational functions,
+      in 3 variables as well, whose diagonal is the g.f. of A:
+       (1 − x1 x2 − x2 x3 − x1 x3 − 2x1 x2 x3 )−1 ,     (1 + x1 + x2 + x3 + 2(x1 x2 + x2 x3 + x3 x1 ) + 4x1 x2 x3 )−1 (3.7)
+      and (1 − (x1 + x2 + x3 ) + x1 x2 + x2 x3 + x3 x1 − 2x1 x2 x3 )−1 .
+
+                                                               8
+   • Straub also observed [51, Eq. (32)] that the g.f. for (δ) coincides with the diagonal of
+
+                                       (1 − (x1 + x2 + x3 − x4 ) − 27x1 x2 x3 x4 )−1 .
+
+   • The diagonal of ((1 − x1 )(1 − x2 )(1 − x3 )(1 − x4 ) − x1 x2 x3 x4 )−1 is the g.f. for s10 , see Straub [51,
+     Ex. 3.6]. Coserea [49] also provides the rational function (1 − (x2 x3 x4 + x1 x3 x4 + x1 x2 x4 + x1 x2 x3 +
+     x1 x4 + x2 x3 ))−1 .
+   • Sequences C and (α)     are the constant
+                                               term sequences of the Laurent polynomial Pd (x1 , . . . , xd ) =
+                              1            1
+     (x1 + x2 + . . . + xd ) x1 + . . . + xd with d = 3 and d = 4, respectively (see [15, Ex. 6], [14, Ex. 3.17],
+      [12, Eq. (8)]). By (3.1), this also gives diagonal representations for C and (α).
+   • Coserea lists the functions (1 − (x21 x2 + x22 x3 − x23 x1 + 3x1 x2 x3 ))−1 , (1 − (x31 + x32 − x33 + 3x1 x2 x3 ))−1
+     and (1 + x31 + x32 + x33 − 3x1 x2 x3 )−1 as rational functions whose diagonal is the g.f. for B [49].
+   • Coserea has also found that the diagonal of (1 − (x4 (x1 x2 + x2 x3 + x3 x1 ) + x1 x2 + x1 x3 + x2 + x3 ))−1
+     is the g.f. for s7 .
+   • In [53, Ex. 4.2], Straub and Zudilin prove that the g.f. of (ǫ) is the diagonal of the Kauers–Zeilberger
+     rational function (1 − (x1 + x2 + x3 + x4 ) + 2e3 (x1 , x2 , x3 , x4 ) + 4x1 x2 x3 x4 )−1 , where e3 is the third
+     elementary symmetric polynomial.
+In the proof of [51, Thm. 1.1], Straub observes that the rational function (3.4) may be written as det(I4 −
+M · Diag(x1 , . . . , x4 ))−1 where                          
+                                                  1 1 1 0
+                                                1 1 0 0
+                                           M = 0 0 1 1 ,
+                                                              
+
+                                                  0 1 1 1
+and so by Lemma 3.2 it gives rise to a constant term representation for (γ), the one defined by (2.3).
+Representations of the form det(Id − M · Diag(x1 , . . . , xd ))−1 are hidden in some of the other functions that
+we listed, as we now show. The rational function in (3.5) can be written as det(I3 − M · Diag(x1 , x2 , x3 ))−1
+where                                                           
+                                                       1 1 0
+                                            M = 1 1 1 ,
+                                                       1 0 1
+and by Lemma 3.2, we find that the constant term series of (2.2) is the g.f. of D. The rational functions in
+(3.6) and (3.7) can be written as det(I3 − M · Diag(x1 , x2 , x3 ))−1 for
+                                                                              
+                            1 1 0        1 1      1         0 1 1         −1 1     1
+                    M = 0 1 1 , 1 1 −1 , 1 0 1 , −1 −1 1  .
+                            1 0 1        1 −1 1             1 1 0         −1 −1 −1
+
+3.4    New constant term representations
+The discussion in §3.3 shows that there are known constant term representations for A, B, C, F, (γ) and (α),
+and also that a previously known diagonal representation for D gives rise to constant term representation
+through Lemma 3.2.
+    We call a Laurent polynomial good if it may be factored into a product of Laurent polynomial, each of
+which has coefficients in the set {−1, 0, 1}. We have conducted a computer search of the following form: we
+enumerated good Laurent polynomials f (in several variables) with bounded degree and coefficients. For each
+such polynomial we tested whether CTS(f ) is the g.f. of a sporadic sequence. For each of the 15 sequences,
+the search yielded more than one Laurent polynomial whose CTS is its g.f.. The reason for looking only at
+good Laurent polynomials is that they lead to binomial sum representations which do not involve powers of
+integers other than ±1 (as in Proposition 1.2).
+    We list some of the Laurent polynomials we have found in the following theorem.
+
+
+                                                           9
+Proposition 3.3. The constant term series of the Laurent polynomials in the second column are g.f.s of the
+sequences in the first column:
+             Sequence    Laurent polynomial
+             A           (xy)−1 (x + 1)(y + 1)(x + y)
+                         (xy)−1 (x + y + 1)(xy + y + 1)
+             B           (−xy)−1 (x + y + 1)(x2 + y 2 − xy − x − y + 1)
+                         (−xy)−1 (x2 − xy + y 2 − x − y)(x2 − xy + y 2 + x + y + 1)
+             C           (xy)−1 (x + y + 1)(xy + x + y)
+                         (−xxy)−1 (x + y − 1)(x + y + 1)(xy − 1)
+             D           (xy)−1 (x + 1)(y + 1)(x + y + 1)
+                         (xy)−1 (y − 1)(x − 1)(x − y + 1)(−x + y + 1)
+             E           (−xy)−1 (xy + x + y − 1)(xy − x − y − 1)
+             F           (xy)−2 (−x + y + 1)(x − y + 1)(x + y − 1)(x + y + 1)(x2 + y 2 + 1)
+
+             Sequence    Laurent polynomial
+             (δ)         (xyz)−1 (y − z + 1)(−x + y + z)(x + z + 1)(x + y − 1)
+                         (xyz)−1 (xy + yz + zx)(x2 + y 2 + z 2 − xy − yz − zx + x + y + z + 1)
+             (η)         (xyz)−1 (zx + xy − yz − x − 1)(xy + yz − zx − y − 1)(yz + zx − xy − z − 1)
+             (α)         (xyz)−1 (−x − y − z + 1)(x − y)(x − y + z + 1)(x + y − z + 1)
+                         (xyz)−1 (x + y + z + 1)(xyz + xy + yz + zx)
+             (ǫ)         (xyz)−1 (x + 1)(y + 1)(z + 1)(x + y + z + 1)
+             (ζ)         (xyz)−1 (x + y + z)(x + y + z + xy + yz + zx + xyz)
+             (γ)         (xyz)−1 (y + z)(x + 1)(x + y + 1)(x + y + z)
+                         (xyz)−1 (xy + yz + zx + x + z)(xy + yz + zx + x + y + z + 1)
+
+             Sequence    Laurent polynomial
+             s7          (xyz)−1 (x − 1)(y + 1)(x + z)(y − x − z + 1)
+             s10         (xyz)−1 (x + 1)(y + 1)(z + 1)(xyz + 1)
+             s18         (−xyz)−1 (x2 + y 2 + z 2 − xy − yz − zx − x + y − z)(x2 + y 2 + z 2 + xy +
+                         yz − zx + x + y + z)
+
+    As can be seen, we were always able to find good symmetric polynomials, except in the cases of (γ), s7
+and s18 . For (γ), P = (xyz)−1 (x + y + z + 1)(x2 y + xy 2 + y 2 z + yz 2 + z 2 x + zx2 + xy + yz + zx + 2xyz) is a
+symmetric polynomial whose constant term series is (empirically) the g.f. of (γ), but P is not good according
+to our definition. For s18 , P = (xyz)−1 (xy + yz + zx + x + y + z)(x2 + y 2 + z 2 − xy − yz − zx − x − y − z + 1) is
+a symmetric polynomial whose constant term series is (empirically) the g.f. of s18 , and is good according to
+our definition, but we do not know how to prove it. Note that the first polynomial for B was given in [54],
+although it was not factored; its factorization is useful in the proofs of Proposition 1.2 and Theorem 1.4.
+Proof of Proposition 3.3. For each of the Laurent polynomials in the proposition, we may easily compute
+the first three terms and see that they agree with the first three terms of the respective sequence. It now
+suffices to compute the differential operator annihilating the constant term series of the polynomial, and
+that it coincides with (1.6) or (1.7).
+    The proof of Theorem 3.1 is constructive and may give rise to such a differential operator (by appealing
+to (3.1)). However, the algorithm arising from Lipshitz’s theorem is often not efficient enough for practical
+purposes. However, Zeilberger’s Creative Telescoping algorithm [59], as generalized by Chyzak [20], gives a
+much faster way to compute the operator. See [8] for more details.
+    The algorithm is implemented in the package Mgfun.2 To find an operator annihilating the diagonal of
+f (s, t, x), we run the command
+P_, S_, T_ := op(op(Mgfun:-creative_telescoping(F, x::diff, [s::diff, t::diff])))
+  2 Version 4.1, available from https://specfun.inria.fr/chyzak/mgfun.html.
+
+
+
+
+                                                         10
+on F := (st)−1 f (s, t/s, x/t), and P will be the operator. So if we want to find the operator annihilating
+CTS(f (s, t)), we shall run it on F := (st)−1 (1 − xf (s, t/s))−1 . To find an operator annihilating the diagonal
+of f (s, t, x, w), we run the command
+P_, S_, T_, X_ := op(op(Mgfun:-creative_telescoping(F, w::diff, [s::diff, t::diff, x::diff])))
+on F := (stx)−1 f (s, t/s, x/t, w/x), and P will be the operator. So if we want to find the operator annihilating
+CTS(f (s, t, x)), we shall run it on F := (stx)−1 (1 − wf (s, t/s, x/t))−1 .
+    In the two-variate case, the algorithm returns the expected operator in under a minute on an average
+laptop. For the three-variate case, the algorithm takes a few minutes when we ran it on the polynomials
+for (ǫ), (ζ), (γ), s7 and s10 . For (δ), (η), (α) and s18 we had to ‘massage’ the Laurent polynomials slightly
+before running the program, as we now explain.
+    For (δ), we consider f = (xyz)−1 (y − z + 1)(−x + y + z)(x + z + 1)(x + y − 1). We know by Lemma 3.2
+that for the matrix                                                 
+                                                    0 1 −1 1
+                                                  −1 1 1          0
+                                            M =  1 0 1
+                                                                     ,
+                                                                   1
+                                                    1 1 0 −1
+we have                                                                                      
+                                                                     1
+                                 CTS (f ) = ∆4                                                    .
+                                                       det(I4 − M · Diag(x1 , . . . , x4 ))
+Instead of running the algorithm on (stx)−1 (1 − wf (s, t/s, x/t))−1 , we ran it on (stx)−1 g(s, t/s, x/t, w/x)
+where g := det(I4 −M ·Diag(x1 , . . . , x4 )), and it proved to be much quicker. The same trick works for the first
+polynomial of (α). The second polynomial for α comes from the polynomial (x1 + x2 + x3 + x4 ) (1/x1 + . . . + 1/x4 )
+mentioned in §3.3, in which we plugged x4 = 1.
+                                                                                         1     1 1
+    For the second polynomial f for (δ), note that CT(f n ) = CT(g n ) for g = f ( xyz      , yz , z ). We ran the
+                     −1                       −1
+algorithm on (stx) (1 − wg(s, t/s, x/t)) . For s18 , the same trick works.
+    Finally, for (η) we use a different implementation of Creative Telescoping, which turned out to be faster
+for this example, namely the Mathematica package HolonomicFunctions 3 by Christoph Koutschan. To find
+the recurrence satisfied by CT(f n ) for the polynomial of (η), we ran
+CreativeTelescoping[((z x + x y - y z - x - 1) (x y + y z - z x - y - 1)
+  (y z + z x - x y - z - 1)/(x y z))^n/(x y z), Der[x], {Der[y], Der[z], S[n]}]
+CreativeTelescoping[First[%], Der[y], {Der[z], S[n]}]
+CreativeTelescoping[First[%], Der[z], {S[n]}]
+which outputs the expected recurrence.
+
+3.5     Proof of Proposition 1.2
+We use bold Latin letters a, b, . . . as short for sequences (a1 , a2 , a3 ), (b1 , b2 , b3 ), . . .. If e.g. a sums to n we
+write na for the multinomial coefficient a1 ,an2 ,a3 . For the first part, note that
+                                                     
+
+                                              n
+    (x + y + 1)(x2 + y 2 − xy − x − y + 1)           (x + y + 1)n (x + yω + ω 2 )n (x + yω 2 + ω)n
+
+                                                   =
+                    −xy                                                  (−xy)n
+                                                                                                                            
+                                                                   X                    n        X                            n
+                                                   = (−xy)−n                 xa1 y a2                     xb1 y b2 ω b2 +2b3
+                                                              a1 +a2 +a3 =n
+                                                                                        a                                     b
+                                                                                            b1 +b2 +b3 =n
+                                                                                        
+                                                           X                           n
+                                                                  xc1 y c2 ω 2c2 +c3      ,
+                                                       c +c +c =n
+                                                                                       c
+                                                          1   2     3
+
+
+
+
+    3 Version 1.7.3, available from https://www3.risc.jku.at/research/combinat/software/ergosum/installation.html.
+
+
+
+
+                                                               11
+where ω = e2πi/3 . By Proposition 3.3, CTS((x + y + 1)(x2 + y 2 − xy − x − y + 1)/(−xy)) is the generating
+series for Bn , and so
+                                           X nnn
+                            Bn = (−1)n                         ω b2 +2b3 +2c2 +c3 ,                  (3.8)
+                                         a1 ,a2 ,a3 a b    c
+                                                    b1 ,b2 ,b3
+                                                    c1 ,c2 ,c3
+
+where the sum is over tuples (a1 , a2 , a3 , b1 , b2 , b3 , c1 , c2 , c3 ) of non-negative integers satisfying a1 + a2 + a3 =
+b1 + b2 + b3 = c1 + c2 + c3 = n and ai + bi + ci = n for i = 1, 2, 3. Observe that ℜ(2ω k ) = 3 · 13|k − 1. Since
+Bn is real, we may take the real part of (3.8), obtaining
+                                                                                                 n 
+                                          X nnn                               (x + y + 1)3
+                                                                                 
+                       2(−1)n Bn = 3                                       − CT                       ,
+                                        a1 ,a2 ,a3 a         b        c                  xy
+                                            b1 ,b2 ,b3
+                                            c1 ,c3 ,c3
+
+                                                                                                                      3n
+                                                                                                                         
+where we sum over tuples (a1 , a2 , a3 , b1 , b2 , b3 , c1 , c2 , c3 ) in S(n). The second term evaluates to         n,n,n   by the
+multinomial theorem, as needed. For the second part, note that
+                                                                                                 n
+                (−x + y + 1)(x − y + 1)(x + y − 1)(x + y + 1)(x2 + y 2 + 1)
+              
+
+                                                     x2 y 2
+                          (−x + y + 1) (x − y + 1)n (x + y − 1)n (x + y + 1)n (x2 + y 2 + 1)n
+                                              n
+                       =
+                                                                        (xy)2n
+                                                                                                             
+                                                                         a1 n                               b2 n
+                                           X                                           X
+                               −2n                        a1 a2                                   b1 b2
+                       = (xy)                           x y (−1)                                x y (−1)
+                                     a1 +a2 +a3 =n
+                                                                              a                                b
+                                                                                  b1 +b2 +b3 =n
+                                                                                                              
+                                                                                 c3 n                    d1 d2 n
+                                                        X                                      X
+                                                                     c1 c2
+                                                                   x y (−1)                             x y
+                                                  c1 +c2 +c3 =n
+                                                                                      c                        d
+                                                                                          d1 +d2 +d3 =n
+                                                                                 
+                                                        X                       n
+                                                                   x2e1 y 2e2       .
+                                                  e +e +e =n
+                                                                                e
+                                                         1   2       3
+
+
+
+Since CTS((−x + y + 1)(x − y + 1)(x + y − 1)(x + y + 1)(x2 + y 2 + 1)/(x2 y 2 )) is the generating series for Fn
+(by Proposition 3.3), one obtains (1.8). For the third part, note that
+                                                                                 n
+                          (y − z + 1)(−x + y + z)(x + z + 1)(x + y − 1)
+                                                 xyz
+                           (y − z + 1) (−x + y + z)n (x + z + 1)n (x + y − 1)n
+                                       n
+                        =
+                                                    (xyz)n
+                                                                                                           
+                                         X                         n          X                              n
+                        = (xyz)−n                y a1 z a2 (−1)a2                      xb1 y b2 z b3 (−1)b1
+                                   a1 +a2 +a3 =n
+                                                                   a                                         b
+                                                                         b1 +b2 +b3 =n
+                                                                                                            
+                                                       X                  n         X                          n
+                                                               xc1 z c2                      xd1 y d2 (−1)d3     .
+                                                 c +c +c =n
+                                                                          c                                    d
+                                                                 1       2   3     d1 +d2 +d3 =n
+
+Since CTS((y − z + 1)(−x + y + z)(x + z + 1)(x + y − 1)/(xyz)) is the generating series for AZn (by
+Proposition 3.3), one obtains (1.9).
+
+3.6     Proof of Theorem 1.1
+For A-E, we can check that the polynomials in Proposition 3.3 satisfy all the conditions of the theorem by
+drawing the corresponding Newton polygons (in case there is more than one polynomial, we check the first
+one only). For instance,
+
+
+
+
+                                                                             12
+                                                      y
+
+
+
+
+                                                                       x
+
+
+
+
+    is the Newton polygon of the polynomial corresponding to A in Proposition 3.3. For F, the polynomial
+P (x, y) = (xy)−2 (−x + y + 1)(x − y + 1)(x + y − 1)(x + y + 1)(x2 + y 2 + 1) satisfies the first condition of
+the theorem, but not the later two. It turns out that P (x, y) = Q(x2 , y 2 ) for Q(x, y) = (−xy)−1 (x + y +
+1)(x2 + y 2 − 2xy − 2x − 2y + 1). Since CT(P n ) = CT(Qn ), we see that Q(x, y) satisfies the second condition.
+Finally, we check the third condition, regarding the Newton polygon of Q, which is given below:
+                                                 y
+
+
+
+
+                                                                            x
+
+
+
+
+   Indeed, (0, 0) is its only interior point. For (δ)-(γ) and s7 -s18 , drawing a picture is harder. In SageMath,
+one can check whether a Laurent polynomial in 3 variables contains the origin as its only interior point using
+the following procedure:
+def checkInterior(poly):
+  polyhedron = Polyhedron(vertices = poly.exponents())
+  for pt in polyhedron.integral_points():
+    if tuple(pt) != (0,0,0) and polyhedron.interior_contains(pt):
+     return False
+  return polyhedron.interior_contains((0,0,0))
+For instance, the following code checks that the first polynomial of (δ) (from Proposition 3.3) satisfies the
+conditions of the theorem:
+R.<x,y,z> = LaurentPolynomialRing(QQ,3)
+P = (y-z+1)*(-x+y+z)*(x+z+1)*(x+y-1) / (x*y*z)
+checkInterior(P)
+>> True
+This allowed us to verify that the Newton polytopes contain the origin as their only interior point, except in
+the case of (η), where (1, 0, 0) and (1, 1, 0) (as well as their permutations) are additional interior points.
+
+                                                       13
+4      Proof of Theorem 1.4
+4.1     Auxiliary results
+The following lemma is a classical result of Jacobsthal [13], discovered independently by Kazandzidis [31]
+(cf. [46, Ch. 7.1.6]).
+Lemma 4.1. Let p ≥ 3 be a prime and n ≥ m ≥ 0 be integers. Then
+                                  pn
+                                     
+                                          pm
+                                           n
+                                                ≡ 1 mod pvp (nm(n−m))+3−δp,3
+                                           m
+
+where δp,3 = 1 if p = 3 and δp,3 = 0 otherwise.
+                   n     n−1
+                            
+   The identity m      = m−1  n/m yields the following congruence.
+Lemma 4.2. Let p be a prime and n ≥ m ≥ 0 be integers. Suppose that vp (n) ≥ vp (m). Then
+                                    
+                                     n
+                                        ≡ 0 mod pvp (n)−vp (m) .
+                                    m
+
+4.2     Conclusion of proof
+       3n         3n
+                        2n
+                         satisfies the Gauss congruences of order 2 by Lemma 4.1, and so does (−1)n , we deal
+          
+As    n,n,n   =   2n       n
+                       n       3n
+                                    
+with B̃n = 2(−1) Bn + n,n,n           instead of Bn .
+    The vector (a, b, c) stands for (a1 , a2 , . . . , c2 , c3 ) ∈ Z9 . Let k, n ≥ 1 and let p ≥ 3 be a prime. We
+write p · (a, b, c) for (p · a, p · b, p · c), and p | (a, b, c) if all the entries of (a, b, c) are divisible by p. Given
+(a, b, c) ∈ S(m) we write                                        
+                                                                 m m m
+                                               B(a, b, c) =                     .
+                                                                 a     b    c
+Let p be an odd prime and let n, k ≥ 1. By Proposition 1.2 we may write B̃npk − B̃npk−1 as
+
+                                          B̃npk − B̃npk−1 = 3(S1 + S2 + S3 )                                        (4.1)
+where
+                                            X
+                                S1 =                    B(a, b, c),
+                                                   k
+                                       (a,b,c)∈S(np )
+                                          p∤(a,b,c)
+                                             X
+                                S2 =                        (B(p · (a, b, c)) − B(a, b, c)) ,
+                                       (a,b,c)∈S(npk−1 )
+                                             X
+                                S3 =                        B(p · (a, b, c))
+                                                        k
+                                       p·(a,b,c)∈S(np )
+                                                   k−1
+                                       (a,b,c)∈S(np
+                                              /        )
+
+Here we have used the following observation: if (a, b, c) ∈ S(npk−1 ) then p · (a, b, c) ∈ S(npk ).
+    Let (a, b, c) ∈ S(npk ) with p ∤ (a, b, c). Suppose without loss of generalization that p ∤ a1 . At least one
+of b1 and c1 is indivisible by p as well, because of the condition a1 + b1 + c1 = npk . Suppose without loss
+                                                                           k
+                                                                              npk
+of generalization that p ∤ b1 . The integer B(a, b, c) is divisible by np
+                                                                                  
+                                                                         a1    b1 , which by Lemma 4.2 implies
+that B(a, b, c) ≡ 0 mod p2k , and so S1 ≡ 0 mod p2k .
+    We now deal with S2 . Let (a, b, c) ∈ S(npk−1 ). We may write both B(p · (a, b, c)) and B(a, b, c) as a
+product of 6 binomial coefficients, namely
+                                    k 
+                                            p(a2 + a3 ) npk      p(b2 + b3 ) npk
+                                                                                         
+                                    np                                                p(c2 + c3 )
+                B(p · (a, b, c)) =                                                                 ,
+                                    pa1         pa2       pb1        pb2        pc1      pc2
+                                    k−1              k−1             k−1            
+                                    np         a2 + a3   np        b2 + b3    np       c2 + c3
+                    B(a, b, c) =                                                                 .
+                                      a1          a2       b1         b2        c1        c2
+
+                                                               14
+Applying Lemma 4.1 6 times, we obtain that
+                                                 B(p · (a, b, c))
+                                                                  ≡ 1 mod pd                                      (4.2)
+                                                   B(a, b, c)
+where
+                         d = min{k + vp (pa1 ) + vp (p(a2 + a3 )), vp (p3 a2 a3 (a2 + a3 )),
+                                     k + vp (pb1 ) + vp (p(b2 + b3 )), vp (p3 b2 b3 (b2 + b3 )),
+                                     k + vp (pc1 ) + vp (p(c2 + c3 )), vp (p3 c2 c3 (c2 + c3 ))} − 1.
+Without loss of generalization, suppose that d = k + vp (a1 ) + vp (a2 + a3 ) + 1 or d = vp (a2 a3 (a2 + a3 )) + 2. In
+                        k−1 
+the first case, since npa1    | B(a, b, c), Lemma 4.2 implies that B(a, b, c) ≡ 0 mod pmax{k−1−vp (a1 ),0} and
+so
+                                      B(p · (a, b, c)) ≡ B(a, b, c) mod pe ,
+where e ≥ d + k − 1 − vp (a1 ) ≥ 2k + vp (a2 + a3 ) ≥ 2k, and so the summand of S2 corresponding to
+(a, b, c) vanishes modulo p2k . Suppose now that we are in the second case, d = vp (a2 a3 (a2 + a3 )) + 2. Since
+ai + bi + ci = pk−1 n for each i ∈ {1, 2, 3}, we have
+                                                         3 
+                                                             npk−1
+                                                        Y                 
+                                           B(a, b, c) =                    ,
+                                                        i=1
+                                                            ai , b i , ci
+
+                    npk−1
+                             npk−1 
+and in particular     a2        a3      | B(a, b, c), so that by Lemma 4.2 we have
+
+                              B(a, b, c) ≡ 0 mod pmax{k−1−vp (a2 ),0}+max{k−1−vp (a3 ),0} .                       (4.3)
+From (4.2) and (4.3) we obtain
+                                           B(p · (a, b, c)) ≡ B(a, b, c) mod pe ,
+where e ≥ d + (k − 1 − vp (a2 )) + (k − 1 − vp (a3 )) ≥ 2k + vp (a2 + a3 ) ≥ 2k, and so the summand of S2
+corresponding to (a, b, c) vanishes modulo p2k in this case also. All in all, S2 ≡ 0 mod p2k .
+    Finally, we deal with S3 . We have shown that S1 and S2 vanish modulo p2k . By (4.1), it suffices to show
+that p2k | 3S3 . If p 6= 3 then clearly S3 = 0 since p | (a, b, c) forces (a, b, c)/p ∈ S(npk−1 ). So from now on
+we suppose that p = 3, and shall show 32k−1 | S3 .
+    We first demonstrate that each summand of S3 is divisible by 32k−2 . As this is vacuous for k = 1,
+we assume k ≥ 2. The condition (a, b, c) ∈            / S(n3k−1 ) implies 3 ∤ b2 + 2b3 + 2c2 + c3 , which forces one
+of {b2 , b3 , c2 , c3 } not being divisible by 3, say 3 ∤ b2 . Next, at least one of a2 and c2 is also indivisible
+by 3 (say, a2 ) since otherwise the condition n3k−1 = a2 + b2 + c2 gives a contradiction modulo 3. The
+               k      k  k 
+                                             3k n−1              3k n−1
+                                  k   k                                      3k n
+equality 33an 33bn 33cn = 33b2n 33an2 3b1 ,3b
+                                                         
+                                                2 −1,3b3    3a1 ,3a2 −1,3a3    3c implies that indeed each summand of S3
+is divisible by 32k−2 . Assuming still that k ≥ 2, we shall show that
+                                                            k  k  k 
+                                             X               3 n 3 n 3 n −(2k−2)
+                                    3|                                              3       ,                      (4.4)
+                                                       k
+                                                              3a       3b       3c
+                                        3·(a,b,c)∈S(n3 )
+                                                    k−1
+                                        (a,b,c)∈S(n3
+                                               /        )
+
+finishing the proof for this case. For each (a, b, c) in the summation range we define ∆1 = a2 − a3 mod 3,
+∆2 = b2 − b3 mod 3 and ∆3 = c2 − c3 mod 3. The condition 3 ∤ b2 + 2b3 + 2c2 + c3 is equivalent to
+∆2 6= ∆3 . Moreover, we have ∆1 + ∆2 + ∆3 = 0. This forces {∆1 , ∆2 , ∆3 } being a permutation of
+{0 mod 3, 1 mod 3, 2 mod 3}, and so if (a, b, c) is in the summation range, then (b, c, a) and (c, a, b) are two
+additional distinct tuples in the range, and evidently cyclic permutations of (b, c, a) contribute the same
+value to the right-hand side of (4.4), proving the congruence (4.4) holds.
+    It is left to deal with the case k = 1, which we deal with differently. We must prove that B3n ≡ Bn mod 9
+                                    P⌊n/3⌋              n
+                                                            3k 2k
+for 3 ∤ n. By the formula Bn = k=0 (−1)k 3n−3k 3k             2k   k , dating back to Zagier’s paper [57], we have
+                n 3n
+                                               ⌊n ⌋ n−3⌊ n
+                                                            ⌋   n
+                                                                        3⌊ n3⌋
+                                                                                     
+B3n ≡ (−1) n,n,n mod 9 and Bn ≡ (−1) 3 3                  3
+                                                              3⌊ n   ⌊n     n     n    mod 9. For n = 1, it is easy to
+                                                                 3⌋   3 ⌋,⌊ 3 ⌋,⌊ 3 ⌋
+check that both expression are 3 mod 9. For n > 1 (with 3 ∤ n), both expressions are 0 modulo 9 by e.g.
+Kummer’s theorem [32].
+
+                                                              15
+5      Legendrian and hypergeometric sequences
+Zagier [57] and Almkvist and Zudilin [5] have found the following Legendrian and hypergeometric Apéry-like
+sequences:
+                             n               2                          n     2     2
+                             X      −α            α−1                       X   −α     α−1
+                  un = Cαn   (−1)    k
+                                                      ,          un = Cαn                            ,
+                                   n−k             k                    n−k                   k
+                          k=0                                               k=0
+                                                               
+                        n −α     α−1                         −α α − 1 2n
+                  un = Cα             ,            un = Cαn
+                            n     n                           n   n    n
+
+for α ∈ {1/2, 1/3, 1/4, 1/6}, where Cα = α−3 if α ∈ {1/3, 1/4} and Cα = 2α−3 if α ∈ {1/2, 1/6}. It is
+relatively easy to find constant-term representations for the hypergeometric sequences, several are listed in the
+                                                             Pn               2 −1/2 Pn                 2 2k
+OEIS. For the second-order Legendrian sequence un = 16n k=0 (−1)k −1/2   n−k      k   = k=0 4k 2n−2k n−k       k
+we have found and verified the representation un = CT(Λn ) with
+
+                       Λ = (−xy)−1 (x2 y 2 − 2x2 y − 2xy 2 + x2 − 12xy + y 2 − 2x − 2y + 1).
+
+The only interior point of Λ’s Newton polytope is the origin, and Λ becomes a ‘good’ Laurent poly-
+nomial upon substituting x2 , y 2 in place of x, y. Similarly, for the second-order Legendrian sequence
+        Pn               2 −2/3
+un = 27n k=0 (−1)k −1/3
+                     n−k      k     we have a representation with
+
+                     Λ = (xy)−1 (x3 + 3x2 y + 3xy 2 + y 3 − 3x2 + 21xy − 3y 2 + 3x + 3y − 1)
+
+which has no interior points other than the origin, and which factorizes upon substituting x3 , y 3 for x, y.
+                                                       Pn         2 −1/22 Pn             2 2k2
+   For the third-order Legendrian sequence un = 16n k=0 −1/2  n−k      k    = k=0 2n−2kn−k      k    , we have
+found a constant-term representation with
+
+                  Λ = (xyz)−1 (−x + y + z + 1)(x − y + z + 1)(x + y − z + 1)(x + y + z − 1),
+
+with no interior points other than the origin. It would be interesting to find useful representations for all
+the Legendrian solutions.
+
+
+6      Future directions
+    1. Suppose an integer sequence {un }n≥0 is given in terms of a binomial sum, or as the diagonal of rational
+       function. Is there an algorithm deciding whether un = CT(Λn ) for some Laurent polynomial Λ, and
+       for finding such a Λ? Is there an efficient algorithm which produces Λ such that the only integral point
+       in its interior is the origin, in case such Λ exists?
+       Positive answers to these questions would lead to an alternative proof of Theorem 1.1. The first
+       question is a special case of a question raised by Zagier [58, p. 769, Q1], asking how to recognize that
+       a differential equation has geometric origin.
+    2. Fix d ∈ {2, 3}. Can one classify integer sequences {un }n≥0 such that y = n≥0 un z n satisfies (1.6) (if
+                                                                                    P
+       d = 2) or (1.7) (if d = 3), and in addition un = CT(Λn ) for some Laurent polynomial Λ in d variables?
+       Such a classification might give support to the conjecture that the 15 sporadic sequences that were
+       discovered are the only integral solutions to (1.6) and (1.7).
+    3. Can one find new Calabi-Yau equations by considering the annihilating operator of CTS(Λ) for various
+       good Laurent polynomials Λ? Here ‘good’ is used as in §3.4.
+    4. Straub generalized the third-order Gauss congruences for the Apéry nmbers (γ) as follows. He proved
+       [51, Thm. 1.2] that for every n = (n1 , n2 , n3 , n4 ) ∈ Z4 , A(pr n) ≡ A(pr−1 n) mod p3r holds for all r ≥ 1
+       and primes p ≥ 5. Here A(n) is the coefficient of xn1 1 xn2 2 xn3 3 xn4 4 in the Taylor expansion of (3.4). Since
+       A(n, n, n, n) = an , this recovers anpr ≡ anpr−1 mod p3r .
+
+
+                                                           16
+     Given a Laurent polynomial Λ ∈ Z[x1 , x−1                 −1
+                                             1 , . . . , xd , xd ], we may consider the rational function A =
+           Qd+1
+     1/(1 − i=1 xi Λ) with Taylor coefficients A(n). Generalizing observation (3.1), note that
+                                                                d
+                                                                       n       −ni 
+                                                                Y
+                                                         nd+1
+                                          A(n) = CT Λ                 xi d+1
+                                                                i=1
+
+     for n ∈ Zd+1 . Thus, a family of congruences A(pr n) ≡ A(pr−1 n) mod pkr , of the form considered by
+     Straub, becomes
+                                      d                      d          
+                                  pr n    pr ni          pr−1 n    pr−1 ni
+                                       Y                        Y
+                           CT Λ          xi       ≡ CT Λ          xi         mod pkr .               (6.1)
+                                        i=1                           i=1
+
+     Can one prove (6.1) for the Laurent polynomials in Proposition 3.3, with k = 2 or k = 3?
+
+
+Acknowledgments
+In addition to useful comments, corrections and suggestions, I would like to thank Armin Straub for crucial
+computational help in the proof of Proposition 3.3 for (η), and Wadin Zudilin for letting me know of the
+survey [58]. I am grateful for the referee’s helpful comments regarding the exposition.
+
+
+Funding
+This project has received funding from the European Research Council (ERC) under the European Union’s
+Horizon 2020 research and innovation programme (grant agreement No 851318).
+
+
+References
+ [1] Roger Apéry. Irrationalité de ζ(2) et ζ(3). Astérisque, 61:11–13, 1979.
+ [2] Roger Apéry. Interpolation de fractions continues et irrationalité de certaines constantes. In Mathemat-
+     ics, CTHS: Bull. Sec. Sci., III, pages 37–53. Bib. Nat., Paris, 1981.
+ [3] Tewodros Amdeberhan and Roberto Tauraso. Supercongruences for the Almkvist-Zudilin numbers.
+     Acta Arith., 173(3):255–268, 2016.
+ [4] Gert Almkvist, Duco van Straten, and Wadim Zudilin. Generalizations of Clausen’s formula and alge-
+     braic transformations of Calabi-Yau differential equations. Proc. Edinb. Math. Soc. (2), 54(2):273–295,
+     2011.
+ [5] Gert Almkvist and Wadim Zudilin. Differential equations, mirror maps and zeta values. In Mirror
+     symmetry. V, volume 38 of AMS/IP Stud. Adv. Math., pages 481–515. Amer. Math. Soc., Providence,
+     RI, 2006.
+ [6] A. Bostan, S. Boukraa, G. Christol, S. Hassani, and J.-M. Maillard. Ising n-fold integrals as diagonals
+     of rational functions and integrality of series expansions. J. Phys. A, 46(18):185202, 44, 2013.
+ [7] A. Bostan, S. Boukraa, J.-M. Maillard, and J.-A. Weil. Diagonals of rational functions and selected
+     differential Galois groups. J. Phys. A, 48(50):504001, 29, 2015.
+ [8] Alin Bostan, Frédéric Chyzak, Mark van Hoeij, and Lucien Pech. Explicit formula for the generating
+     series of diagonal 3D rook paths. Sém. Lothar. Combin., 66:Art. B66a, 27, 2011/12.
+ [9] F. Beukers. Another congruence for the Apéry numbers. J. Number Theory, 25(2):201–210, 1987.
+[10] F. Beukers. Irrationality proofs using modular forms. Astérisque, (147-148):271–283, 345, 1987. Journées
+     arithmétiques de Besançon (Besançon, 1985).
+
+
+                                                       17
+[11] Alin Bostan, Pierre Lairez, and Bruno Salvy. Multiple binomial sums. J. Symbolic Comput., 80(part
+     2):351–386, 2017.
+[12] Jonathan M. Borwein, Dirk Nuyens, Armin Straub, and James Wan. Some arithmetic properties of
+     short random walk integrals. Ramanujan J., 26(1):109–132, 2011.
+[13] Viggo Brun, J. O. Stubban, J. E. Fjeldstad, R. Tambs Lyche, K. E. Aubert, W. Ljunggren, and
+     E. Jacobsthal. On the divisibility of the difference between two binomial coefficients. In Den 11te
+     Skandinaviske Matematikerkongress, Trondheim, 1949, pages 42–54. Johan Grundt Tanums Forlag,
+     Oslo, 1952.
+[14] Jonathan M. Borwein, Armin Straub, and Christophe Vignat. Densities of short uniform random walks
+     in higher dimensions. J. Math. Anal. Appl., 437(1):668–707, 2016.
+[15] Jonathan M. Borwein, Armin Straub, and James Wan. Three-step and four-step random walk integrals.
+     Exp. Math., 22(1):1–14, 2013.
+[16] S. Chowla, J. Cowles, and M. Cowles. Congruence properties of Apéry numbers. J. Number Theory,
+     12(2):188–190, 1980.
+[17] Heng Huat Chan, Shaun Cooper, and Francesco Sica. Congruences satisfied by Apéry-like numbers.
+     Int. J. Number Theory, 6(1):89–97, 2010.
+[18] Gilles Christol. Diagonales de fractions rationnelles et equations différentielles. In Study group on
+     ultrametric analysis, 10th year: 1982/83, No. 2, pages Exp. No. 18, 10. Inst. Henri Poincaré, Paris,
+     1984.
+[19] Gilles Christol. Diagonales de fractions rationnelles et équations de Picard-Fuchs. In Study group on
+     ultrametric analysis, 12th year, 1984/85, No. 1, pages Exp. No. 13, 12. Secrétariat Math., Paris, 1985.
+[20] Frédéric Chyzak. An extension of Zeilberger’s fast algorithm to general holonomic functions. volume
+     217, pages 115–134. 2000. Formal power series and algebraic combinatorics (Vienna, 1997).
+[21] Shaun Cooper. Sporadic sequences, modular forms and new series for 1/π. Ramanujan J., 29(1-3):163–
+     183, 2012.
+[22] Shaun Cooper. Ramanujan’s theta functions. Springer, Cham, 2017.
+[23] Matthijs Johannes Coster. Supercongruences. PhD thesis, University of Leiden, 1988.
+[24] Heng Huat Chan, Yoshio Tanigawa, Yifan Yang, and Wadim Zudilin. New analogues of Clausen’s
+     identities arising from the theory of modular forms. Adv. Math., 228(2):1294–1314, 2011.
+[25] Heng Huat Chan and Wadim Zudilin. New representations for Apéry-like sequences. Mathematika,
+     56(1):107–117, 2010.
+[26] É. Delaygue. Arithmetic properties of Apéry-like numbers. Compos. Math., 154(2):249–274, 2018.
+[27] Emeric Deutsch and Bruce E. Sagan. Congruences for Catalan and Motzkin numbers and related
+     sequences. J. Number Theory, 117(1):191–215, 2006.
+[28] B. Dwork. p-adic cycles. Inst. Hautes Études Sci. Publ. Math., (37):27–115, 1969.
+[29] Ira Gessel. Some congruences for Apéry numbers. J. Number Theory, 14(3):362–368, 1982.
+
+[30] Ofir Gorodetsky. q-congruences, with applications to supercongruences and the cyclic sieving phe-
+     nomenon. International Journal of Number Theory, 15(09):1919–1968, 2019.
+[31] G. S. Kazandzidis. On congruences in number-theory. Bull. Soc. Math. Grèce (N.S.), 10(fasc., fasc.
+     1):35–40, 1969.
+
+
+
+                                                     18
+[32] E. E. Kummer. Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen. J. Reine Angew.
+     Math., 44:93–146, 1852.
+[33] L. Lipshitz. The diagonal of a D-finite power series is D-finite. J. Algebra, 113(2):373–378, 1988.
+[34] E. Lucas. Sur les congruences des nombres eulériens et les coefficients différentiels des functions
+     trigonométriques suivant un module premier. Bull. Soc. Math. Fr., 6:49–54, 1878.
+[35] Percy A. MacMahon. Combinatory analysis. Two volumes (bound as one). Chelsea Publishing Co.,
+     New York, 1960.
+[36] Richard J. McIntosh. A generalization of a congruential property of Lucas. Amer. Math. Monthly,
+     99(3):231–238, 1992.
+[37] Yoshio Mimura. Congruence properties of Apéry numbers. J. Number Theory, 16(1):138–146, 1983.
+[38] Richard Moy. Congruences among power series coefficients of modular forms. Int. J. Number Theory,
+     9(6):1447–1474, 2013.
+[39] Amita Malik and Armin Straub. Divisibility properties of sporadic Apéry-like numbers. Res. Number
+     Theory, 2:Art. 5, 26, 2016.
+[40] Anton Mellit and Masha Vlasenko. Dwork’s congruences for the constant terms of powers of a Laurent
+     polynomial. Int. J. Number Theory, 12(2):313–321, 2016.
+[41] Robert Osburn and Brundaban Sahu. Congruences via modular forms. Proc. Amer. Math. Soc.,
+     139(7):2375–2381, 2011.
+[42] Robert Osburn and Brundaban Sahu. Supercongruences for Apéry-like numbers. Adv. in Appl. Math.,
+     47(3):631–638, 2011.
+[43] Robert Osburn and Brundaban Sahu. A supercongruence for generalized Domb numbers. Funct. Approx.
+     Comment. Math., 48(part 1):29–36, 2013.
+[44] Robert Osburn, Brundaban Sahu, and Armin Straub. Supercongruences for sporadic sequences. Proc.
+     Edinb. Math. Soc. (2), 59(2):503–518, 2016.
+[45] C. Peters and J. Stienstra. A pencil of K3-surfaces related to Apéry’s recurrence for ζ(3) and Fermi
+     surfaces for potential zero. In Arithmetic of complex manifolds (Erlangen, 1988), volume 1399 of Lecture
+     Notes in Math., pages 110–127. Springer, Berlin, 1989.
+[46] Alain M. Robert. A course in p-adic analysis, volume 198 of Graduate Texts in Mathematics. Springer-
+     Verlag, New York, 2000.
+[47] Jan Stienstra and Frits Beukers. On the Picard-Fuchs equation and the formal Brauer group of certain
+     elliptic K3-surfaces. Math. Ann., 271(2):269–304, 1985.
+[48] Asmus L. Schmidt. Legendre transforms and Apéry’s sequences. J. Austral. Math. Soc. Ser. A,
+     58(3):358–375, 1995.
+[49] N. J. A. Sloane. The on-line encyclopedia of integer sequences. https://oeis.org, 1996.
+[50] Volker Strehl. Binomial identities—combinatorial and algorithmic aspects. Discrete Math., 136(1-
+     3):309–346, 1994. Trends in discrete mathematics.
+
+[51] Armin Straub. Multivariate Apéry numbers and supercongruences of rational functions. Algebra Number
+     Theory, 8(8):1985–2007, 2014.
+[52] Kira Samol and Duco van Straten. Dwork congruences and reflexive polytopes. Ann. Math. Qué.,
+     39(2):185–203, 2015.
+
+
+
+                                                     19
+[53] Armin Straub and Wadim Zudilin. Positivity of rational functions and their diagonals. J. Approx.
+     Theory, 195:57–69, 2015.
+[54] H. A. Verrill. Some congruences related to modular forms. 1999. Preprint.
+[55] H. A. Verrill. Picard-Fuchs equations of some families of elliptic curves. In Proceedings on Moonshine
+     and related topics (Montréal, QC, 1999), volume 30 of CRM Proc. Lecture Notes, pages 253–268. Amer.
+     Math. Soc., Providence, RI, 2001.
+[56] H. A. Verrill. Congruences related to modular forms. Int. J. Number Theory, 6(6):1367–1390, 2010.
+[57] Don Zagier. Integral solutions of Apéry-like recurrence equations. In Groups and symmetries, volume 47
+     of CRM Proc. Lecture Notes, pages 349–366. Amer. Math. Soc., Providence, RI, 2009.
+[58] Don Zagier. The arithmetic and topology of differential equations. In European Congress of Mathematics,
+     pages 717–776. Eur. Math. Soc., Zürich, 2018.
+[59] Doron Zeilberger. The method of creative telescoping. J. Symbolic Comput., 11(3):195–204, 1991.
+
+
+   Mathematical Institute, University of Oxford, Oxford, OX2 6GG, UK
+   E-mail address: ofir.goro@gmail.com
+
+
+
+
+                                                    20
+
