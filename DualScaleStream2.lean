@@ -31,3 +31,6 @@ import DualScaleStream2.Flux.FluxQuantisation
 import DualScaleStream2.Orientifold.CrystallographicOrders
 import DualScaleStream2.Orientifold.CrystallographicArithmetic
 import DualScaleStream2.Flux.ISDFiniteness
+import DualScaleStream2.FrontierDS.Window
+import DualScaleStream2.FrontierDS.Controls
+import DualScaleStream2.FrontierDS.DeSitterContract
