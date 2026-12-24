@@ -34,3 +34,5 @@ import DualScaleStream2.Flux.ISDFiniteness
 import DualScaleStream2.FrontierDS.Window
 import DualScaleStream2.FrontierDS.Controls
 import DualScaleStream2.FrontierDS.DeSitterContract
+import DualScaleStream2.FrontierDS.TwistedCasimir
+import DualScaleStream2.FrontierDS.CoupledWindow
