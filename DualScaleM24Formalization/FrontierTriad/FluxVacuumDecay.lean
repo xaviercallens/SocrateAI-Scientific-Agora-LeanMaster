@@ -27,7 +27,7 @@ This negative variation ($\Delta c < 0$) establishes that gravitational vacuum d
 - **Holographic RG Flows:** Guarantees that holographic renormalization group flows cannot exhibit periodic cycles or increase the UV degrees of freedom.
 - **Cosmological Evolution:** Establishes the direction of cosmic time in multiverse tunneling models.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.FrontierTriad

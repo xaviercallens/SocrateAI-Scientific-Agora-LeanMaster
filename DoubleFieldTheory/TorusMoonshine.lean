@@ -35,7 +35,7 @@ The dimension 24 is the central hinge linking:
 - **Mathieu Moonshine Discovery:** As shown by Eguchi, Ooguri, and Tachikawa (2010), the elliptic genus of $K3$ decomposes into irreducible representations of the sporadic simple group $M_{24}$.
 - **Black Hole Microstates:** The rank 24 Mukai lattice classifies BPS D-brane charges and reproduces the Bekenstein-Hawking entropy $S_{BH} = \pi \sqrt{q_e^2 q_m^2 - (q_e \cdot q_m)^2}$ of 4D $N=4$ black holes.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.TorusMoonshine

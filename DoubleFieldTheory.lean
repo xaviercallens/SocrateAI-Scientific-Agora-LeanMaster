@@ -21,3 +21,7 @@ import DoubleFieldTheory.K3Topology
 import DoubleFieldTheory.TorusMoonshine
 import DoubleFieldTheory.PhysicsDSL
 import DoubleFieldTheory.OddMetricInvariance
+import DoubleFieldTheory.ODDIntegerClassification
+import DoubleFieldTheory.RationalTDuality
+import DoubleFieldTheory.ODD22Matrix
+import DoubleFieldTheory.NarainLattice
