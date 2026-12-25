@@ -37,3 +37,4 @@ import DualScaleStream2.FrontierDS.DeSitterContract
 import DualScaleStream2.FrontierDS.TwistedCasimir
 import DualScaleStream2.FrontierDS.CoupledWindow
 import DualScaleStream2.FrontierDS.CoupledSaddleNode
+import DualScaleStream2.FrontierDS.BlockSchurBridge
