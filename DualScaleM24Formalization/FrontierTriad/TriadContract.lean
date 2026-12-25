@@ -32,7 +32,7 @@ The 376 independent 1-cycles correspond to topologically protected non-contracti
 - **Topological Invariant Signatures:** The invariant Betti number $\beta_1 = 376$ serves as a topological fingerprint distinguishing the true vacuum from artifactual numerical basins.
 - **Precision Fifth-Force Bounds:** Establishes compliance with empirical solar-system tests of gravity.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.FrontierTriad

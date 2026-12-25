@@ -28,7 +28,7 @@ Because the Grothendieck subtraction is an exact morphism in K-theory, the net R
 - **Vacuum Energy Cancellation:** Shows how tachyon condensation completely dissipates excess vacuum energy into closed string radiation without leaving unphysical negative-energy remnants.
 - **Topological Defect Formation:** Mechanism for cosmic string and domain wall formation in the early universe.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.FrontierTriad
