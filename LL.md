@@ -1,6 +1,6 @@
 # Lessons Learned (LL)
 
-**Most recent session first** — read §S13 (G11, the rank-jump rows: a basis nobody had checked, 2026-09-27), then §S12 (closing Stream 9: the estimate nobody examined, 2026-09-21), then §S11 (G10, the two-repository exchange and the audit-the-auditor pass, 2026-09-21), then
+**Most recent session first** — read §S14 (ds-frontier × LeanMaster: volume vs energy ratio, Lean 4.35 opaque proof traversal, `set`-unfolding timeouts, and Rust/Arb cross-checks, 2026-12-23), then §S13 (G11, the rank-jump rows: a basis nobody had checked, 2026-09-27), then §S12 (closing Stream 9: the estimate nobody examined, 2026-09-21), then §S11 (G10, the two-repository exchange and the audit-the-auditor pass, 2026-09-21), then
 §S10 (Stream 9, the orientifold control, 2026-09-20), then §S9
 (toolchain migration to v4.34.0-rc2, 2026-09-19) and §S8 (Stream 8,
 2026-09-19), then §S2 and §S2-I (Stream 2 run + improvements,
@@ -14,6 +14,30 @@ foundation-theory coverage. Treat every number below the divider as unverified u
 independently re-checked (the pattern is the same one `FOUNDATIONS.md`'s own correction
 note and the root `README.md`'s "note on this revision" already flag elsewhere in this
 repo) rather than as ground truth to build the next session's narrative on.
+
+---
+
+# §S14. ds-frontier × LeanMaster: independent bridge, Arb certification, and `nanoda` replay (2026-12-23)
+
+Session: `DualScaleStream2/FrontierDS/{Window,Controls,DeSitterContract}.lean` (`v4.34.0-rc2`), `bridges/ds-frontier/FrontierBridge/{Window,Lattice,Radial,Witness}.lean` (`v4.35.0`), and independent audit of `gbdl/ds-frontier` (`17e778f1a80e3e3f0ec495c77283360f00e2feb4`). Four lessons worth keeping.
+
+## S14.1 Read the label before quoting a ratio (`2.19` vs `1.0155`)
+
+In `gbdl/ds-frontier/VolumeBarrier/expected.txt` (line 2) and `section5/spectrum-output.txt` (line 86), the printed pair is:
+`Reference volume ratio, barrier / minimum 2.194495325119293 1.0154726473558047` (resummed: `2.1945043286779` and `1.0155101032082`).
+The **`2.19`** is the **volume ratio** $\mathrm{Vol}_7(\text{saddle})/\mathrm{Vol}_7(\text{min})$; the **energy barrier-to-minimum ratio** $B_0/V_{\min} = (V_{\text{ref}}(s) - V_{\text{ref}}(m))/V_{\text{ref}}(m)$ is **`1.0155`** (about 1.55% above $V_{\min}$ for $V_{\text{ref}}(s) \approx 2.0155\,V_{\text{ref}}(m)$, whereas an earlier rough Tier-X estimate had misread `2.19` as the energy barrier/minimum ratio, placing $AC/B^2$ at `0.2515` instead of the actual `0.25107` at `witnessLengths`). **Rule:** never infer a physical ratio from a single printed number without reading the exact column header and verifying the formula in the source script (`section5/check_spectrum.py:259`).
+
+## S14.2 Lean 4.35 `module`s hide proof terms from `ConstantInfo.value?` by default
+
+When auditing transitive constant dependencies of `gbdl/ds-frontier`'s 13 theorems via a Lean metaprogram, a first pass calling `env.find?` + `info.value?` reported `hasValue=false` on every `theorem` (traversing only types and exported `def` bodies) AND silently reported `total_const_deps=1` when `WallInvariantForms.normalized_traces_equal` was queried without its namespace prefix! Fixing both — asserting `env.find? d` succeeds (`throwError` if missing) AND running under `withoutExporting` with `info.value? (allowOpaque := true)` — walked all 9,743–46,184 transitive constants (types AND opaque proof bodies), confirmed `hasProofTerm=true` on all 13, confirmed zero dependency on `OM5.Casimir.latticeSum`, and passed positive controls on `OM5.Homogeneous.referenceEnergy` and `wilson_endpoint`. **Rule:** every metaprogram audit must assert `found=true` and `hasProofTerm=true` and include a positive control that MUST trigger.
+
+## S14.3 Transparent `set` bindings and monolithic `nlinarith` trigger deterministic 200k-heartbeat timeouts
+
+In `FrontierBridge/Lattice.lean` (`term_summable`) and `FrontierBridge/Witness.lean` (`witness_in_window`), two proofs timed out at 200,000 heartbeats on trivial real inequalities (`gcongr`, `rw [mul_inv]`, `nlinarith`) because transparent `set` let-bindings (`lam`, `S`, `hu..hz`) were unfolded repeatedly during `isDefEq`/`whnf`, and 25 accumulated `have` hypotheses were scanned together by `linarith`/`nlinarith`. Extracting pure real helpers with **opaque parameters** (`inv_sqrt_pow11_bound`, `witness_coef{A,B,C}_bounds`) and using `linarith only [...]` / `nlinarith only [...]` dropped compile time from timeout (>35s) to 8.6s with zero `maxHeartbeats` overrides.
+
+## S14.4 Cross-check every Rust hot-loop against Arb before trusting an enclosure
+
+The first draft of `casimir_interval_sum.rs` computed `l4 = l2.sq(); l5 = l4.mul_pos(l2); l11 = l5.mul_pos(l1)` — accidentally computing $L^{-7}$ instead of $L^{-11}$ (forgetting `l2` was already $L^2$). The mandatory $K = 10$ containment check against 128-bit `python-flint` Arb caught the bug on the first run (`2.53e-15` vs `1.72e-24`). After fixing to `l8 = l4.sq(); l10 = l8.mul_pos(l2); l11 = l10.mul_pos(l1)`, Rust ($K=10$, `0.014s`) strictly enclosed Arb (`0.57s`) with relative width $2.8 \times 10^{-13}$, and at $K=40$ (`2.89s`) strictly enclosed `ds-frontier`'s resummed `check_spectrum.py --convergence` value to $1.6 \times 10^{-34}$ above the certified lower bound. Also note a subtle truncation indexing difference: `verify_abc.py` uses `np.arange(-K, K) + 0.5` ($|n+\tfrac{1}{2}|_\infty \le K - \tfrac{1}{2}$), whereas §5.3 specifies $|n+\tfrac{1}{2}|_\infty \le K + \tfrac{1}{2}$ (one extra shell).
 
 ---
 
