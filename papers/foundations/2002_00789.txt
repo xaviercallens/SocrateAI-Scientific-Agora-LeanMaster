@@ -1,0 +1,2673 @@
+                                           Diagonals of rational functions: from differential
+                                           algebra to effective algebraic geometry (unabridged
+arXiv:2002.00789v2 [math.AG] 26 Apr 2022
+
+
+
+
+                                           version)
+
+                                                           Y. Abdelaziz† S. Boukraa£ , C. Koutschan¶ , J-M. Maillard†
+                                                           † LPTMC, UMR 7600 CNRS, Université Pierre et Marie Curie, Sorbonne
+
+                                                           Université, Tour 23, 5ème étage, case 121, 4 Place Jussieu, 75252 Paris Cedex
+                                                           05, France
+                                                           £ LSA, IAESB, Université de Blida 1, Algeria
+                                                           ¶ Johann Radon Institute for Computational and Applied Mathematics,
+
+                                                           RICAM, Altenberger Strasse 69, A-4040 Linz, Austria
+
+
+                                                           Abstract.
+                                                               We show that the results we had obtained on diagonals of nine and ten
+                                                           parameters families of rational functions using creative telescoping, yielding
+                                                           modular forms expressed as pullbacked 2 F1 hypergeometric functions, can be
+                                                           obtained, much more efficiently, calculating the j-invariant of an elliptic curve
+                                                           canonically associated with the denominator of the rational functions. In the
+                                                           case where creative telescoping yields pullbacked 2 F1 hypergeometric functions,
+                                                           we generalise this result to other families of rational functions in three, and even
+                                                           more than three, variables. We also generalise this result to rational functions
+                                                           in more than three variables when the denominator can be associated to an
+                                                           algebraic variety corresponding to products of elliptic curves, foliation in elliptic
+                                                           curves. We also extend these results to rational functions in three variables when
+                                                           the denominator is associated with a genus-two curve such that its Jacobian
+                                                           is a split Jacobian corresponding to the product of two elliptic curves. We
+                                                           sketch the situation where the denominator of the rational function is associated
+                                                           with algebraic varieties that are not of the general type, having an infinite
+                                                           set of birational automorphisms. We finally provide some examples of rational
+                                                           functions in more than three variables, where the telescopers have pullbacked 2 F1
+                                                           hypergeometric solutions, the denominator corresponding to an algebraic variety
+                                                           being not simply foliated in elliptic curves, but having a selected elliptic curve in
+                                                           the variety explaining the pullbacked 2 F1 hypergeometric solution.
+
+
+
+
+                                           PACS: 05.50.+q, 05.10.-a, 02.30.Hq, 02.30.Gp, 02.40.Xx
+                                           AMS Classification scheme numbers: 34M55, 47E05, 81Qxx, 32G34, 34Lxx,
+                                           34Mxx, 14Kxx
+                                                Key-words: Diagonals of rational functions, pullbacked hypergeometric
+                                           functions, modular forms, modular equations, Hauptmoduls, creative telescoping,
+                                           telescopers, birational transformations, elliptic curves, j-invariant, Hauptmodul, K3
+                                           surfaces, split Jacobian, Igusa-Shiode invariants, Shioda-Inose structure, extremal
+                                           rational surfaces, Hilbert modular surfaces, algebraic varieties of the general type.
+Algebraic Geometry approach of Diagonals                                                              2
+
+1. Introduction
+
+In a previous paper [1, 2], using creative telescoping [3], we have obtained diagonals‡
+of nine and ten parameters families of rational functions, given by (classical)
+modular forms expressed as pullbacked 2 F1 hypergeometric functions††. The natural
+emergence of diagonal of rational functions in lattice statistical mechanics is explained
+in [18, 19]. This can be seen as the reason of the frequent occurrence of modular forms,
+Calabi-Yau operators in lattice statistical mechanics [20, 21, 22, 23, 24, 25]. In another
+previous paper [16, 17], dedicated to Heun functions that are diagonals of simple
+rational functions, or only solutions of telescopers [26, 27] of simple rational functions
+of three variables, but most of the time four variables, we have obtained many solutions
+of order-three telescopers having squares of Heun functions as solutions that turn out
+to be squares of pullbacked 2 F1 hypergeometric solutions corresponding to classical
+modular forms and even Shimura automorphic forms [28, 29], strongly reminiscent of
+periods of extremal rational surfaces [30, 31], and other foliation of K3 surfaces in
+elliptic curves. In other words one finds experimentally that the 2 F1 hypergeometric
+functions emerging in the calculation of diagonal of rational functions, or of solutions
+of the telescopers of rational functions, seem to be only special 2 F1 ([a, b], [c], x)
+hypergeometric functions with a selected set of parameters [a, b], [c] (see the list (B.1)
+in Appendix B of [16], corresponding to classical modular forms†, together with a finite
+set of parameters, like [7/24, 11/24], [5/4], corresponding to Shimura automorphic
+forms [28, 29]), pullbacked by selected pullbacks. This last paper [16] also underlined
+the difference between the diagonal of a rational function Diag(R), and the solutions
+of the telescoper of the same rational function. These results strongly suggested to
+find an algebraic geometry interpretation for all these results, and, more generally,
+suggested to provide an alternative algebraic geometry approach of the results emerging
+from the creative telescoping¶. This is the purpose of the present paper. In particular,
+we are going to show that most of these pullbacked 2 F1 hypergeometric functions
+can be obtained efficiently though algebraic geometry calculations, thus providing a
+more intrinsic algebraic geometry interpretation of the creative telescoping calculations
+which are typically differential algebra calculations [26, 27, 33, 34].
+     Creative telescoping [26, 27, 33, 35] is a methodology to deal with parametrized
+symbolic sums and integrals that yields differential/recurrence equations for such
+expressions. This methodology became popular in computer algebra in the past twenty
+five years. By “telescoper” of a rational function, say R(x, y, z), we here refer to the
+output of the creative telescoping program [3], applied to the transformed rational
+function R̃ = R(x/y, y/z, z)/(yz). Such a telescoper is a linear differential operator T
+            ∂
+in x and ∂x   , such that T + ∂U     ∂V
+                               ∂y + ∂z annihilates R̃, where U, V are rational functions
+in x, y, z. In other words, the telescoper T represents a linear ODE that is satisfied
+by Diag(R).
+     The paper is essentially dedicated to solutions of telescopers of rational functions
+which are not necessarily diagonals of rational functions. These solutions correspond
+to periods [36] of algebraic varieties over some cycles which are not necessarily
+‡ For the introduction of the concept of diagonals of rational functions see [4, 5, 6, 7, 8, 9, 10, 11].
+†† The lattice Green functions are the simplest examples of such diagonal of rational functions [12,
+13, 14, 15, 16, 17].
+† See for instance Felix Klein’s connection of the 2 F1 ([1/12, 5/12], [1], x) Gauss hypergeometric
+function with modular forms, for instance in the very pedagogical and heuristic paper [32].
+¶ The reader may refer to [33] for an extensive survey of “creative telescoping” approaches.
+Algebraic Geometry approach of Diagonals                                                            3
+
+vanishing [37] cycles¶ like in the case of diagonals of rational functions. The reader
+interested in the connection between the process of taking diagonals, calculating
+telescopers, and the notion of Periods, deRham cohomology (i.e. differential forms)
+and other Picard-Fuchs equations can read in detail the thesis of Pierre Lairez [34]
+(see also [40]). We just sketch some of these ideas in Appendix A.
+     The purpose of this paper is not to give an introduction on creative telescoping [26,
+27], but to provide many pedagogical (non-trivial) examples of telescopers using††
+extensively the “HolonomicFunctions” Mathematica package [3].
+     Let us first recall the exact results of [1, 2].
+
+2. Classical modular forms and diagonals of nine and ten parameters
+family of rational functions
+
+In a previous paper [1, 2], using creative telescoping [3], we have obtained diagonals
+of nine and ten parameters families of rational functions, given by (classical) modular
+forms expressed as pullbacked 2 F1 hypergeometric functions. Let us recall these
+results.
+
+2.1. Nine-parameters rational functions giving pullbacked 2 F1 hypergeometric
+functions for their diagonals
+Let us recall the nine-parameters rational function in three variables x, y and z:
+                                              1
+                                                                                 . (1)
+     a + b1 x + b2 y + b3 z + c1 y z + c2 x z + c3 x y + d y 2 z + e z x2
+Calculating† the telescoper of this rational function (1), one gets an order-two
+linear differential operator annihilating the diagonal of the rational function (1).
+The diagonal of the rational function (1) can be written [1, 2] as a pullbacked
+hypergeometric function
+                      1               1 5                P6 (x)2 
+                             ·  2 F1  [   ,   ], [1], 1 −           ,              (2)
+                  P4 (x)1/4             12 12             P4 (x)3
+where P4 (x) and P6 (x) are two polynomials of degree four and six in x respectively.
+The Hauptmodul pullback in (2) has the form
+                            1728               P6 (x)2        1728 · x3 P8 (x)
+                   H =               = 1 −               =                     ,   (3)
+                               j               P4 (x)3            P4 (x)3
+where P8 (x) is a polynomial of degree eight in x. Such a pullbacked 2 F1
+hypergeometric function (2) corresponds to a classical modular forms [1, 2].
+
+2.2. Ten-parameters rational functions giving pullbacked 2 F1 hypergeometric
+functions for their diagonals.
+Let us recall the ten-parameters rational function in three variables x, y and z:
+R(x, y, z) =                                                                      (4)
+                                          1
+                                                                                    .
+a + b1 x + b2 y + b3 z + c1 y z + c2 x z + c3 x y + d1 x2 y + d2 y 2 z + d3 z 2 x
+¶ In french “cycles évanescents” [38, 39].
+†† One can obtain these telescopers using Chyzak’s algorithm [41] or Koutschan’s semi-algorithm [3,
+42] (the termination is not proven). For the examples displayed in this paper, Koutschan’s package [3]
+is more efficient.
+† Using the “HolonomicFunctions” Mathematica package [3].
+Algebraic Geometry approach of Diagonals                                                4
+
+Calculating‡ the telescoper of this rational function (4), one gets an order-two
+linear differential operator annihilating the diagonal of the rational function (4).
+The diagonal of the rational function (4) can be written [1, 2] as a pullbacked
+hypergeometric function
+                      1             1 5                P6 (x)2 
+                            · 2 F1  [   ,   ], [1], 1 −           ,              (5)
+                  P3 (x)1/4           12 12             P3 (x)3
+where P3 (x) and P6 (x) are two polynomials of degree three and six in x respectively.
+Furthermore, the Hauptmodul pullback in (5) is seen to be of the form:
+                          1728       P6 (x)2            1728 · x3 · P9 (x)
+                  H =          = 1 −                =                      .          (6)
+                            j        P3 (x)3                 P3 (x)3
+where P9 (x) is a polynomial of degree nine in x. Again, (5) corresponds to a classical
+modular form [1, 2].
+
+3. Deducing creative telescoping results from effective algebraic geometry
+
+Obtaining the previous pullbacked hypergeometric results (2) and (5) required [1, 2]
+an accumulation of creative telescoping calculations, and a lot of “guessing” using
+all the symmetries of the diagonals of these rational functions (1) and (4). We are
+looking for a more efficient and intrinsic way of obtaining these exact results. These
+two pullbacked hypergeometric results (2) and (5), are essentially “encoded” by their
+Hauptmodul pullbacks (3) and (6), or, equivalently, their corresponding j-invariants.
+The interesting question, which will be addressed in this paper, is whether it is possible
+to canonically associate an elliptic curve with precisely j-invariants corresponding to
+these Hauptmoduls H = 1728    j .
+
+
+3.1. Revisiting the pullbacked hypergeometric results in an algebraic geometry
+perspective.
+One expects such an elliptic curve to correspond to the singular part of the rational
+function, namely the denominator of the rational function. Let us recall that the
+diagonal of a rational function is obtained through the multi-Taylor expansion of the
+rational function [18, 19]
+                                  XXX
+                  R(x, y, z) =                am, n, l · xm y n z l ,             (7)
+                                    m   n       l
+by extracting the ”diagonal” terms, i.e. the powers of the product p = xyz:
+                                       X
+                 Diag R(x, y, z) =           am, m, m · xn .                          (8)
+                                            m
+Consequently, it is natural to consider the algebraic curve corresponding to the
+intersection of the surface corresponding to the vanishing condition D(x, y, z) = 0 of
+the denominator D(x, y, z) of these rational functions (1) and (4), with the hyperbola
+p = x y z (where p is seen, here, as a constant). This amounts, for instance, to
+eliminating the variable z, substituting z = p/x/y in D(x, y, z) = 0.
+‡ Using the “HolonomicFunctions” program [3].
+Algebraic Geometry approach of Diagonals                                                           5
+
+3.1.1. Nine-parameters case: In the case of the rational functions (1) this corresponds
+to the (planar) algebraic curve
+                                   p           p           p
+            a + b1 x + b2 y + b3      + c1 y      + c2 x      + c3 x y
+                                  xy          xy          xy
+                           p        p 2
+                   + d y2       +e    x = 0,                                        (9)
+                          xy       xy
+which can be rewritten as a (general, nine-parameters) biquadratic:
+             a x y + b1 x2 y + b2 x y 2 + b3 p + c1 p y + c2 p x + c3 x2 y 2
+                          + d p y 2 + e p x2 = 0.                                               (10)
+Using formal calculations† one can easily calculate the genus of the planar algebraic
+curve (10), and find that this planar algebraic curve is actually an elliptic curve (genus-
+one). Furthermore, one can (almost instantaneously) find the exact expression of
+the j-invariant of this elliptic curve as a rational function of the nine parameters
+a, b1 , b2 , · · · , e in (1). One actually finds that this j-invariant is precisely the j-
+invariant j such that the Hauptmodul H = 1728           j  is the exact expression (3). In
+other words, the classical modular form result (2) could have been obtained, almost
+instantaneously, calculating the j-invariant of an elliptic curve canonically associated
+with the denominator of the rational function (1). The algebraic planar curve (10)
+corresponds to the most general biquadratic of two variables, which depends on nine
+homogeneous parameters. Such general biquadratic is well-known to be an elliptic
+curve for generic values of the nine parameters‡.
+     Thus, the nine-parameters exact result (2) can be seen as a simple consequence
+of the fact that the most general nine-parameters biquadratic is an elliptic curve.
+
+3.1.2. Ten-parameters case: In the case of the rational function (4), one must
+consider the (planar) algebraic curve
+                                    p            p           p
+              a + b1 x + b2 y + b3       + c1 y      + c2 x    + c3 x y
+                                   xy           xy          xy
+                                       p          p2
+                   + d1 x2 y + d2 y 2     + d3 2 2 x = 0,                 (11)
+                                      xy        x y
+i.e. the ten-parameters bicubic:
+             a x y 2 + b1 x2 y 2 + b2 x y 3 + b3 p y + c1 p y 2 + c2 px y + c3 x2 y 3
+                       + d1 x3 y 3 + d2 y 3 + d3 p2 = 0.                                        (12)
+Using formal calculations, one can easily calculate the genus of this selected planar
+algebraic curve (12), and find that this planar algebraic curve is actually an elliptic
+curve§ (genus-one). Again one can find¶ the exact expression of the j-invariant of
+this elliptic curve as a rational function of the ten parameters a, b1 , b2 , · · · , d3 in (4).
+One actually finds that this j-invariant is precisely the j-invariant j such that the
+† Namely using with(algcurves) in Maple, and, in particular, the command j invariant.
+‡ So many results in integrable models correspond to this most general biquadratic: the Bethe ansatz
+of the Baxter model [43, 44], the elliptic curve foliating the sixteen-vertex model [44], so many QRT
+birational maps [45], etc ...
+§ Generically, the most general planar bicubic is not a genus-one algebraic curve. It is a genus-four
+curve.
+¶ For the bicubic (12) the calculation of the j-invariant using the command j invariant using
+with(algcurves) in Maple, requires much more computing time.
+Algebraic Geometry approach of Diagonals                                                6
+
+Hauptmodul H = 1728      j   is the exact expression (6). In other words, the classical
+modular form result (5) could have been obtained, much more simply, calculating the
+j-invariant of an elliptic curve canonically associated with the denominator of the
+rational function (4).
+      Thus, this ten-parameters result (5) can again be seen as a simple consequence
+of the fact that there exists a family of ten-parameters bicubics (see (12)) which are
+elliptic curves for generic values of the ten parameters.
+      These preliminary calculations are a strong incentive to try to replace the
+differential algebra calculations of the creative telescoping, by more intrinsic algebraic
+geometry calculations, or, at least, perform effective algebraic geometry calculations
+to provide an algebraic geometry interpretation of the exact results obtained from
+creative telescoping.
+
+3.2. Finding creative telescoping results from j-invariant calculations.
+One might think that these results are a consequence of the simplicity of the
+denominators of the rational functions (1) or (4), being associated with biquadratics
+or selected bicubics.
+     Let us consider a nine-parameters family of planar algebraic curves that are not
+biquadratics or (selected) bicubics:
+  a1 x4 + a2 x3 + a3 x2 + a4 x + a5 + a6 x2 y + a7 y 2 + a8 y + a9 x y = 0.          (13)
+One can easily calculate the genus of this planar curve and see that this genus is
+actually one for arbitrary values of the an ’s. Thus the planar curve (13) is an elliptic
+curve for generic values of the nine parameters a1 , · · · , a9 . It is straightforward to
+see that the algebraic surface S(x, y, z) = 0, corresponding to
+                                                                        p
+   a1 x4 + a2 x3 + a3 x2 + a4 x + a5 + a6 x2 y + a7 y 2 + a8 y + a9        = 0,       (14)
+                                                                        z
+or
+z · (a1 x4 + a2 x3 + a3 x2 + a4 x + a5 + a6 x2 y + a7 y 2 + a8 y) + a9 p = 0,        (15)
+will automatically be such that its intersection with the hyperbola p = x y z gives
+back the elliptic curve (13).
+     Using this kind of “reverse engineering” yields to consider the rational function
+in three variables x, y and z
+   R(x, y, z) =
+                                      1
+                                                                           ,         (16)
+     1 + z · (a1 x4 + a2 x3 + a3 x2 + a4 x + a5 + a6 x2 y + a7 y 2 + a8 y)
+which will be such that its denominator is canonically associated with an elliptic curve.
+Again we can immediately calculate the j-invariant of that elliptic curve. If one
+calculates the telescoper of this eight-parameters family of rational functions (16), one
+finds that this telescoper is an order-two linear differential operator with pullbacked
+hypergeometric solutions of the form
+                                   1 5             
+                      A(x) · 2 F1 [ ,      ], [1], H ,                               (17)
+                                    12 12
+where A(x) is an algebraic function and, where again, the pullback-Hauptmodul
+H = 1728/j, precisely corresponds to the j-invariant of the elliptic curve. In
+Appendix B, we give another example of a (planar) elliptic curve corresponding to
+Algebraic Geometry approach of Diagonals                                                           7
+
+the intersection of two quadrics♯ where, again, one can get the (creative telescoping)
+pullbacked 2 F1 result from a simple calculation of a j-invariant.
+     More generally, seeking for planar elliptic curves, one can look for planar algebraic
+curves
+                      n=N
+                      X m=MX
+                                 am, n · xn y m = 0,                                  (18)
+                         n=0 m=0
+defined by the set of am, n ’s which are equal to zero, apart of N homogeneous
+parameters am, n being, as in (10) or (12) or (15), independent parameters. Finding
+such an N -parameters family of (planar) elliptic curves automatically provides an N -
+parameters family of rational functions such that their telescopers have a pullbacked
+2 F1 hypergeometric solution we can simply deduce from the j-invariant of that elliptic
+curve.
+      Question: Recalling section 2.2, is it possible to find families of such (planar)
+elliptic curves which depend on more than ten independent parameters?
+      Before addressing this question, let us recall the concept of birationally equivalent
+elliptic curves. Let us consider for example the following monomial transformation:
+                    (x, y)       −→           (x12 y 11 , x205 y 188 ).                         (19)
+Its compositional inverse is the monomial transformation:
+                                       x188 y 12 
+                 (x, y)      −→             ,       .                                           (20)
+                                        y 11 x205
+This monomial transformation (19) is thus a birational† transformation. A birational
+transformation transforms an elliptic curve, like (13), into another elliptic curve with
+the same j-invariant: these two elliptic curves are called birationally equivalent. In
+the case of the birational and monomial transformation (19), the elliptic curve (13) is
+changed into††:
+        a1 x48 y 44 + a2 x36 y 33 + a3 x24 y 22 + a4 x12 y 11 + a5
+            + a6 x229 y 210 + a7 x410 y 376 + a8 x205 y 108 + a9 x217 y 199 = 0.                (21)
+With this kind of birational monomial transformation (19), we see that one can find
+families of elliptic curves (21) of arbitrary large degrees in x and y. Consequently one
+can find nine or ten parameters families of rational functions of arbitrary large degrees
+yielding pullbacked 2 F1 hypergeometric functions. There is no constraint on the
+degree of the planar algebraic curves (21): the only relevant question is the question
+of the maximum number of (linearly) independent parameters of families of planar
+elliptic curves. In fact, it is possible to show that the maximum number of independent
+parameters is actually ten. We sketch the demonstration¶ in Appendix C.
+
+3.3. Pullbacked 2 F1 functions for higher genus curves: monomial transformations.
+We have already remarked in [1, 2] that once we have an exact result for a diagonal
+of a rational function R(x, y, z), we immediately get another exact result for the
+diagonal of the rational function R(xn , y n , z n ) for any positive integer n. As a result
+♯ Intersections of quadrics are well-known to give elliptic curves [46, 44].
+† This transformation is rational and its compositional inverse is also rational (here monomial).
+†† One can easily verify for particular values of the ak ’s, using with(algcurves) in Maple, that the
+j-invariants of (13) and (21) are actually equal.
+¶ We thank Josef Schicho for providing this demonstration.
+Algebraic Geometry approach of Diagonals                                                   8
+
+we obtain a new expression for the diagonal changing x into xn . In fact, this is
+also a result on the telescoper of the rational function R(x, y, z): the telescoper of
+the rational function R(xn , y n , z n ) is the x → xn pullback of the telescoper of the
+rational function R(x, y, z). Having a pullbacked 2 F1 solution for the telescoper of the
+rational function R(x, y, z) (resp. the diagonal of the rational function R(x, y, z)),
+we will immediately deduce a pullbacked 2 F1 solution for the telescoper of the rational
+function R(xn , y n , z n ) (resp. the diagonal of the rational function R(xn , y n , z n )).
+      Along this line, let us change in the rational function (1), (x, y, z) into
+(x2 , y 2 , z 2 ):
+   R2 (x, y, z) =                                                                        (22)
+                                              1
+                                                                                            .
+ a + b1 x2 + b2 y 2 + b3 z 2    + c1 y 2 z 2 + c2 x2 z 2 + c3 x2 y 2 + d y 4 z 2 + e z 2 x4
+The diagonal of this new rational function (22) will be the pullbacked 2 F1 exact
+expression (2) where we change x → x2 . The intersection of the algebraic surface
+corresponding to the vanishing condition of the denominator of the new rational
+function (22), with the hyperbola p = x y z (i.e. z = p/x/y), is nothing but the
+equation (10) where we have changed (x, y; p) into (x2 , y 2 ; p2 )
+        a x2 y 2 + b1 x4 y 2 + b2 x2 y 4 + b3 p2 + c1 p2 y 2 + c2 p2 x2 + c3 x4 y 4
+                     + d p2 y 4 + e p2 x4 = 0,                                      (23)
+which is no longer‡ an elliptic curve but a curve of genus 9.
+     With that example we see that classical modular form results, or pullbacked 2 F1
+exact expressions like (2), can actually emerge from higher genus curves like (23). As
+far as these diagonals, or telescopers, of rational function calculations are concerned,
+higher genus curves like (23) must in fact be seen as “almost” elliptic curves up to a
+x → xn covering.
+     Such results for monomial transformations like (x, y, z) → (xn , y n , z n ) can, in
+fact, be generalised to more general (non birational†) monomial transformations. This
+is sketched in Appendix D.
+
+3.4. Changing the parameters into functions of the product p = x y z.
+All these results for many parameters families of rational functions can be drastically
+generalised when one remarks that allowing any of these parameters to be a function of
+the product p = x y z also yields to the previous pullbacked 2 F1 exact expression, like
+(2), where the parameter is changed into that function of x (see [1]). Let us consider a
+simple (two-parameters) illustration of this general result. Let us consider a subcase of
+the previous nine or ten parameters families, introducing the two parameters rational
+function:
+                                         1
+                                                                .                   (24)
+                    1 + 2 x + b 2 · y + 5 y z + x z + c3 · x y
+The diagonal of this rational function (24) is the pullbacked hypergeometric function:
+                    1             1 5
+                                                           4   P4 (x) 
+                          · 2 F1  [   ,   ], [1], 43200 · x  ·         ,          (25)
+                P2 (x)1/4           12 12                      P2 (x)3
+‡ If we perform the same calculations with the ten-parameters rational function (4) we get an
+algebraic curve of genus 10 instead of 9.
+† In contrast with transformations like (19).
+Algebraic Geometry approach of Diagonals                                                             9
+
+where
+       P2 (x) = 1 − 8 · (b2 + 10) · x + 8 · (2 b22 − 20 b2 + 15 c3 + 200) · x2 ,                  (26)
+and
+       P4 (x) = −675 c43 · x4 + 4 c23 · (b2 + 10) · (4 b22 − 100 b2 + 45 c3 + 400) · x3
+              + (64 b42 − 32 b32 c3 − 8 b22 c23 − 1280 b32 + 1280 b22 c3
+                       − 460 b2 c23 − 5 c33 + 6400 b22 − 3200 b2 c3 − 800 c23 ) · x2        (27)
+                                               2               2
+                          − (b2 + 10) · (32 b2 − 16 b2 c3 − c3 ) · x + 2 b2 · (2 b2 − c3 ),
+     Let us now consider the previous rational function (24) where the two parameters
+b2 and c3 become some rational functions of the product p = x y z, for instance:
+               1 +3p                      1 + p2
+      b2 (p) =          ,     c 3 (p) =                   where:     p = x y z.      (28)
+              1 + 7 p2                    1 +2p
+The new corresponding rational function becomes more involved but one can easily
+calculate the telescoper of this new rational function of three variables x, y and z, and
+find that it is, again, an order-two linear differential operator having the pullbacked
+hypergeometric solution (25) where b2 and c3 are, now, replaced by ( p is now x) the
+functions:
+                             1 + 3x                       1 + x2
+                  b2 (x) =            2
+                                        ,        c3 (x) =        .                   (29)
+                            1 +7x                         1 +2x
+In that case (24) with (28), one gets a diagonal which is the pullbacked hypergeometric
+solution
+                                                   −1/4
+                 (1 + 2 x)1/4 · (1 + 7 x2 )1/4 · q8
+                                  1 5             43200 · x4 · (1 + 7 x2 )2 · q20 
+                         × 2 F1 [ ,        ], [1],                                   ,            (30)
+                                   12 12                   (1 + 2 x) · q83
+where:
+         q8 = 5880 x8 + 156800 x7 + 71400 x6 + 35330 x5 + 19985 x4
+              + 1332 x3 + 1390 x2 − 86 x + 1,
+         q20 = −1620675 x20 + 1234800 x18 + 158332230 x17 + 153642195 x16
+               + 427157990 x15 + 344201585 x14 + 367632300 x13 + 293263834 x12
+                    + 229496405 x11 + 188180096 x10 + 107454499 x9 + 51936025 x8
+                    + 21019296 x7 + 6259829 x6 + 1645018 x5 + 266619 x4
+                          + 40629 x3 − 1110 x2 − 127 x + 2,                                       (31)
+which is nothing but (25) (with (26) and (27)) where b2 and c3 have been replaced
+by the functions (29). Similar calculations can be performed for more general rational
+functions (1) or (4), when all the (nine or ten) parameters are more involved rational
+functions.
+    When performing our creative telescoping symbolic calculations using the
+HolonomicFunctions package [3], such results may look quite impressive. From the
+algebraic geometry viewpoint, it is almost tautological‡, if one takes for granted
+the result of our previous subsections 3.1 and 3.2, namely that the pullbacked
+‡ An algebraic geometer will probably see this as a trivial remark: diagonalization is an algebraic
+procedure and nothing really happens to the coefficients. Therefore if one replaces the coefficients by
+anything else, one will find those replaced coefficients in the end result.
+Algebraic Geometry approach of Diagonals                                                        10
+
+hypergeometric solution of the telescoper corresponds to the Hauptmodul 1728/j,
+where j is the j-invariant of the elliptic curve corresponding to the intersection of
+the algebraic surface corresponding to the vanishing condition of the denominator,
+with the hyperbola p = x y z: this calculation of the j-invariant is performed for p
+fixed, and arbitrary (nine or ten) parameters a, b1 , · · · . It is clearly possible to force
+the parameters to be functions† of p, the j-invariant being changed accordingly. Of
+course, in that case, the parameters in the rational function are the same functions
+but of the product p = x y z.
+     One thus gets pullbacked hypergeometric solutions (classical modular forms) for
+an (unreasonably ...) large set of rational functions in three variables, namely the
+families of rational functions (1) or (4), but where, now, the nine or ten parameters
+are nine, or ten, totally arbitrary rational functions of the product p = x y z.
+     Remark: When the rational function depends on parameters, one can
+straightforwardly deduce the solutions of the telescoper of the rational function where
+the parameters are changed into functions. In this example (see (24), (25), (28),
+(30)), the solution (25) or (30) of the telescoper of the rational function is actually the
+diagonal of the rational function.
+     We see experimentally that changing the parameters of the rational function
+into functions, actually works for diagonals of rational functions. Let us sketch the
+demonstration.
+
+3.4.1. Sketching the demonstration. Let us introduce the multi-Taylor expansion
+of the rational function (24) where b2 and c3 are parameters (not functions of the
+product p = x y z):
+                            XXX                       
+             R(x, y, z) =              am, n, l b2 , c3 · xn y m z l .        (32)
+                                 m    n   l
+The diagonal of this rational function (24) reads:
+                                    X
+              Diag R(x, y, z) =            am, m, m (b2 , c3 ) · xn .                         (33)
+                                               m
+Let us assume that we have an exact closed expression E(b2 , c3 ; x) for this diagonal
+(33), like the previous pullbacked hypergeometric functions (2) or (5) (or possibly
+some Heun functions [17], or more involved exact expressions, like Appell functions,
+Lauricella functions, ...).
+     Let us assume that the coefficients am, m, m , seen as functions of b2 and c3 , have
+a multi-Taylor expansion in b2 and c3 :
+                                         X
+                   am, m, m (b2 , c3 ) =     AM, n · bM    N
+                                                        2 c3 .                       (34)
+                                               M, N
+
+     Let us now assume that b2 and c3 are functions of the product p = x y z (or more
+generally functions with Taylor series expansions at p = 0). The rational function
+(24), where b2 and c3 are now functions of the product p = x y z, has the multi-series
+expansion:
+                            XXX                               
+             R(x, y, z) =               am, n, l b2 (p), c3 (p) · xn y m z l .   (35)
+                                  m   n    l
+
+† The functions should be rational functions if one wants to stick with diagonals and telescopers
+of rational functions, but the result remains valid for algebraic functions, or even transcendental
+functions with reasonable series expansions at x = 0.
+Algebraic Geometry approach of Diagonals                                                           11
+
+    Let us assume that these two functions b2 (p) and c3 (p) both have a Taylor series
+expansion near p = 0.
+    Consequently the coefficients am, m, m in the multi-Taylor expansion (35) have a
+Taylor series expansion near p = 0:
+                                          X (q)
+                 am, m, m b2 (p), c3 (p) =      αM, n · pq .                     (36)
+                                                      q
+
+The diagonal of the rational function (35) is actually (33) where the two parameters
+b2 and c3 are changed into two functions b2 (x) and c3 (x) (like (29)):
+                                    X                         
+               Diag R(x, y, z) =          am, m, m b2 (x), c3 (x) · xn .        (37)
+                                              m
+
+This multi-series (37) has a Taylor series expansion which can be seen to be the Taylor
+series expansion of the exact closed expression E(b2 (x), c3 (x); x).
+    Of course this demonstration can be generalised to an arbitrary number of
+parameters and for an arbitrary numbers of variables.
+
+4. Creative telescoping on rational functions of more than three variables
+associated with products or foliations of elliptic curves
+
+Let us show that such an algebraic geometry approach of the creative telescoping can
+be generalised to rational functions of more than three variables, when the vanishing
+condition of the denominator can be associated with products of elliptic curves, or
+more generally, algebraic varieties with foliations in elliptic curves.
+     • The telescoper of the rational function in the four variables x, y, z and w
+                                       xyz
+                                                                             ,   (38)
+        (1 + z)2 − x · (1 − x) · (x − x y z w) · y · (1 − y) · (y − x y z w)
+gives an order-three self-adjoint linear differential operator which is, thus, the
+symmetric square of an order-two linear differential operator. This order-two linear
+differential operator has the pullbacked hypergeometric solution:
+                                         1 5           27 x2 · (1 − x)2 
+          S1 = (1 − x + x2 )−1/4 · 2 F1 [ ,     ], [1],   ·               .     (39)
+                                          12 12         4 (x2 − x + 1)3
+This pullbacked hypergeometric solution (39) can also be simply written:
+                           1 1            
+                       2 F1 [ ,   ], [1], x .                                    (40)
+                             2 2
+In [17] we underlined the difference between the diagonal of a rational function and
+solutions of the telescoper of the same rational function. In this case, the diagonal
+of the rational function (38), is zero† and is thus different from the pullbacked
+hypergeometric solution (39), which is a “Period” [36] of the algebraic variety
+corresponding to the denominator over some (non-vanishing‡) cycle. From now, we
+will have a similar situation in most of the following examples of this paper.
+† The reason is that the integration takes place over a cycle homologically equivalent to the
+trivial cycle. The cycle becomes trivial after taking the limit p → 0. Integrals over non
+vanishing cycles usually give logarithms of p, like the second solution to the hypergeometric function
+2 F1 ([1/2, 1/2], [1], , x).
+‡ Diagonals of the rational functions correspond to periods over vanishing cycles [37, 39].
+Algebraic Geometry approach of Diagonals                                                       12
+
+    This example is a simple illustration of what we expect for products of elliptic
+curves, or algebraic varieties with foliations in elliptic curves. Introducing the product
+p = xyzw, the vanishing condition of the denominator of the rational function (38)
+reads the surface S(x, y, z) = 0:
+           (1 + z)2 − x · (1 − x) · (x − p) · y · (1 − y) · (y − p) = 0.                     (41)
+For fixed p and fixed y, equation (41) can be seen as an algebraic curve
+              (1 + z)2 − λ · x · (1 − x) · (x − p) = 0                                       (42)
+                      for:             λ = y · (1 − y) · (y − p).
+For fixed p and fixed y, λ can be seen as a constant, the algebraic curve (42) being
+an elliptic curve with an obvious Weierstrass form:
+                      Z 2 − x · (1 − x) · (x − p) = 0.                                       (43)
+The j-invariant of (42), or‡ (43), is well-known and yields the Hauptmodul H:
+                              1728   27 p2 · (1 − p)2
+                   H =             =   ·              .                                      (44)
+                                j    4 (p2 − p + 1)3
+For fixed p and fixed x, equation (41) can be seen as an algebraic curve
+                 (1 + z)2 − µ · y · (1 − y) · (y − p) = 0                                    (45)
+                      for:               µ = x · (1 − x) · (x − p),
+which is also an elliptic curve with an obvious Weierstrass form and the same
+Hauptmodul (44).
+    More generally, the rational function of the four variables x, y, z and w
+                                        xyz
+                                                                             , (46)
+          (1 + z)2 − x · (1 − x) · (x − R1 (p)) · y · (1 − y) · (y − R2 (p))
+where p = x y z w, and where R1 (p) and R2 (p) are two arbitrary rational functions of
+the product p = x y z w, yields a telescoper which has an order-four linear differential
+operator which is the symmetric product¶ of two order-two linear differential operators
+having respectively the pullbacked hypergeometric solutions (39) where x is replaced
+by R1 (x) and R2 (x). These two hypergeometric solutions thus have the two
+Hauptmodul pullbacks:
+                                                  2
+                             1728   27 R1 (p) · (1 − R1 (p))2
+                 H1 =             =   ·                       ,                              (47)
+                              j1    4 (R1 (p)2 − R1 (p) + 1)3
+                                                  2
+                             1728   27 R2 (p) · (1 − R2 (p))2
+                 H2 =             =   ·                       .                              (48)
+                              j2    4 (R2 (p)2 − R2 (p) + 1)3
+A solution of the telescoper of (46) is thus the product of these two pullbacked
+hypergeometric functions. Let us give two simple illustrations of this general result,
+with the two next examples.
+‡ A shift z → z + 1 or a rescaling z 2 → z 2 /λ does not change the j-invariant of the Weierstrass
+elliptic form.
+¶ This paper belonging to the symbolic computation literature and not pure mathematics for
+algebraic geometers, we use the standard Maple (DEtools) terminology of symmetric powers and
+symmetric products of linear differential operators [47]. Note that ”symmetric product” is not a
+proper mathematical name for this construction on the solution space; it is a homomorphic image of
+the tensor product. The (Maple/DEtools) reason for choosing the name symmetric product is the
+resemblance with the function symmetric power.
+Algebraic Geometry approach of Diagonals                                                         13
+
+     • The telescoper of the rational function in the four variables x, y, z and w
+                                       xyz
+                                                                                  , (49)
+      (1 + z)2 − x · (1 − x) · (x − x y z w) · y · (1 − y) · (y − x2 y 2 z 2 w2 )
+gives an order-four linear differential operator which is the symmetric product
+of two order-two linear differential operators having respectively the pullbacked
+hypergeometric solution (39) and the solution (39) where x has been changed into
+x2 :
+                                  1 5           27 x4 · (1 − x2 )2 
+        (1 − x2 + x4 )−1/4 · 2 F1 [ ,    ], [1],   ·                 .       (50)
+                                   12 12         4 (x4 − x2 + 1)3
+     • The telescoper of the rational function in the four variables x, y, z and w
+                                       xyz
+                                                                              ,  (51)
+       (1 + z)2 − x · (1 − x) · (x − x y z w) · y · (1 − y) · (y − 3 x y z w)
+gives an order-four linear differential operator which is the symmetric product of two
+order-two operators having respectively the pullbacked hypergeometric solution (39)
+and the solution (39) where the variable x has been changed into 3 x:
+                                        1 5           243    x2 · (1 − 3 x)2 
+   S2 = (1 − 3 x + 9 x2 )−1/4 · 2 F1 [ ,       ], [1],     ·                    . (52)
+                                         12 12          4    (1 − 3 x + 9 x2 )3
+
+4.1. Creative telescoping on rational functions of five variables associated with
+products or foliations of three elliptic curves
+Let us, now, introduce the rational function in five variables x, y, z, v and w
+                             xyzv
+                                         ,                                      (53)
+                        D(x, y, z, v, w)
+where the denominator D(x, y, z, v, w) reads:
+Dp =                                                                                      (54)
+  (1 + v)2      − x · (1 − x) · (x − p) · y · (1 − y) · (y − 3 p) · z · (1 − z) · (z − 5 p),
+                where:                  p = x y z v w.
+The telescoper of the rational function (53) of five variables gives‡ an order-eight
+linear differential operator which is the symmetric product of three order-two linear
+differential operators having respectively the pullbacked hypergeometric solution (39),
+the solution (39) where x has been changed into 3 x, namely (52), and the solution
+(39), where x has been changed into 5 x:
+                                      1 5             675     x2 · (1 − 5 x)2 
+  S3 = (1 − 5 x + 25 x2 )−1/4 · 2 F1 [ ,       ], [1],     ·                     . (55)
+                                        12 12           4    (1 − 5 x + 25 x2 )3
+In other words, the order-eight linear differential telescoper of the rational function
+(53) has the product S = S1 · S2 · S3 , of (39), (52) and (55) as a solution. From an
+algebraic geometry viewpoint this is a consequence of the fact that, for fixed p, the
+algebraic variety Dp = 0, where Dp is given by (54), can be seen, for fixed y and z,
+as an elliptic curve E1 of equation Dy,z,p (v, x) = 0, for fixed x and z as an elliptic
+curve E2 of equation Dx,z,p (v, y) = 0, and for fixed x and y also as an elliptic
+curve E3 of equation Dx,y,p (v, z) = 0, the j-invariants jk , k = 1, 2, 3 of these
+‡ Such a creative telescoping calculation requires “some” computing time to achieve the result ...
+Algebraic Geometry approach of Diagonals                                                        14
+
+three elliptic curves Ek yielding (in terms of p), precisely, the three Hauptmoduls
+Hk = 1728/jk
+ 27 x2 · (1 − x)2          243    x2 · (1 − 3 x)2          675     x2 · (1 − 5 x)2
+   ·              ,            ·                    ,          ·                     ,        (56)
+ 4 (x2 − x + 1)3            4    (1 − 3 x + 9 x2 )3         4    (1 − 5 x + 25 x2 )3
+occurring as pullbacks in the three Sk ’s of the solution S = S1 · S2 · S3 , of the
+telescoper of (53).
+
+4.2. Weierstrass and Legendre forms
+The telescoper of the rational function in three variables
+                                    xy
+                           2
+                                                         ,                                    (57)
+                    (1 + y) − x · (1 − x) · (x − x y z)
+associated§ with the elliptic curve in a Weierstrass form:
+                      (1 + y)2     − x · (1 − x) · (x − p)     =    0,                        (58)
+is the order-two linear differential operator
+              L2 = −1 + 4 · (1 − 2 x) · Dx + 4 · x · (1 − x) · Dx2 ,                          (59)
+which has the hypergeometric solution:
+                1 1          
+           2 F1 [ ,  ], [1], x                                                   (60)
+                 2 2
+                                                                   2         2 
+                                                1 5           27 x · (1 − x)
+                     = (1 − x + x2 )−1/4 · 2 F1 [ ,    ], [1],   ·              .
+                                                 12 12         4 (1 − x + x2 )3
+The elliptic curve (58) has the Hauptmodul
+                                    27 p2 · (1 − p)2
+                           H =        ·              .                                        (61)
+                                    4 (1 − p + p2 )3
+in agreement with the pullback in (60).
+
+4.2.1. K3 surfaces as products or foliations of two elliptic curves. All the previous
+examples of this section correspond to denominators which are algebraic varieties that
+can be seen as Weierstrass elliptic curves for fixed values of all the variables except
+two. Let us show that one also gets simple telescopers for rational functions with
+denominators which are algebraic varieties with some foliation in elliptic curves‡.
+     • The telescoper of the rational function in four variables
+                                       xyz
+                                                                    ,              (62)
+               (1 + z)2 − x · (1 − x) · y · (x − y) · (y − x y z w)
+associated with the K3 surface written in a Legendre formk
+                 (1 + z)2 − x · (1 − x) · y · (x − y) · (y − p)          =    0,              (63)
+is an order-three self-adjoint†† linear differential operator L3
+                     L3 =      x · (2 θ + 1)3 − 8 · θ3 ,                                      (64)
+§ The diagonal extracts the terms function of the product p = x y z in the multi-Taylor series.
+‡ Like K3 surfaces, or three-fold Calabi-Yau manifolds.
+k Along this line see the first equation page 19 of [48].
+†† The order-three linear differential operator is thus the symmetric square of an order-two linear
+differential operator.
+Algebraic Geometry approach of Diagonals                                                         15
+
+which has the following 3 F2 solution (which is also, because of a Clausen formula the
+square of a 2 F1 function):
+                  1 1 1                       1 1           2
+              3 F2 [ ,  , ], [1, 1], x = 2 F1 [ , ], [1], x .                     (65)
+                    2 2 2                          4 4
+The K3 surface (63) can be seen as associated with the product of two Weierstrass
+elliptic curves† of Hauptmoduls respectively:
+                    27 p2 · (1 − p)2                         27 y 2 · (1 − y)2
+          Hx =        ·              ,            Hy =         ·               .               (66)
+                    4 (1 − p + p2 )3                         4 (1 − y + y 2 )3
+This order-three linear differential operator L3 is the symmetric square of the order-
+two linear differential operator
+             M2 = −1 + 8 · (2 − 3 x) · Dx + 16 · x · (1 − x) · Dx2 ,                           (67)
+which has the hypergeometric solutions:
+         1 1                  x −1/4        1 5              27 · x2 
+    2 F1 [ ,  ], [1], x = 1 −            · 2 F1 [ ,    ], [1], −            .                  (68)
+          4 4                    4               12 12           (x − 4)3
+One thus finds that the telescoping procedure associates to the K3 surface, “encoded”
+by (Hx , Hy ), the Hauptmodul given in (68):
+ 27 p2 · (1 − p)2      27 y 2 · (1 − y)2            27 · p2         27 · p2 
+    ·                ,      ·                 −→      −           , −            . (69)
+  4 (1 − p + p2 )3       4 (1 − y + y 2 )3               (p − 4)3     (p − 4)3
+
+Remark: The telescoper of
+                                            xy
+                                                                         ,                     (70)
+                    (1 + z)2 − x · (1 − x) · y · (x − y) · (y − x y z w)
+is a huge (48990 characters ...)           order-eleven linear differential operator.          The
+telescoper of
+                                             1
+                                                                         ,                     (71)
+                    (1 + z)2 − x · (1 − x) · y · (x − y) · (y − x y z w)
+is a huge (58702 characters ...)           order-twelve linear differential operator.          The
+telescoper of
+                                       xz w
+                                                                      ,                        (72)
+                 (1 + z)2 − x · (1 − x) · y · (x − y) · (y − x y z w)
+is a huge ( 59754 characters ...) order-eleven linear differential operator. This raises
+the question of how telescopers of rational functions are changed when one modifies
+the numerator of the rational function, keeping the same denominator. This is a quite
+involved question that we will address in forthcoming papers.
+      • Let us now introduce the telescoper of the rational function in four variables
+x, y, z and w
+                                        xyz
+                                                                          ,       (73)
+             (1 + z)2 − x · (1 − x) · y · (x − y) · (y − 4 · p · (1 − p))
+where p denotes the product p = x y z w. This rational function is nothing but (62)
+where p has been changed into 4 · p · (1 − p). The telescoper of the rational function
+of four variables (73) is a self-adjoint order-three linear differential operator which is,
+† K3 surfaces are not abelian varieties, but they are “close” to abelian varieties: they can be seen
+as essentially products of two elliptic curves.
+Algebraic Geometry approach of Diagonals                                                              16
+
+thus, the symmetric square of an order-two linear differential operator. This order-two
+linear differential operator has the solution:
+                1 1           
+           2 F1 [ ,   ], [1], x                                                    (74)
+                 2 2
+                                −1/4         1 5           27 x2 · (1 − x)2 
+                 = 1 − x + x2           · 2 F1 [ ,    ], [1],   ·                .
+                                                12 12         4 (1 − x + x2 )3
+The relation of this result (74) with the previous result (68) corresponds to the
+following identity for X = 4 · x · (1 − x):
+          1 1                    1 1                                  1 1      
+     2 F1 [ ,   ], [1], X = 2 F1 [ , ], [1], 4 x (1 − x) = 2 F1 [ , ], [1], x
+           4 4                        4 4                                  2 2
+                         X −1/4        1 5                  27 · X 2 
+               = 1−               · 2 F1 [ ,     ], [1], −                          (75)
+                          4                12 12             (X − 4)3
+                               −1/4         1 5              27 x2 · (1 − x)2 
+               = 1 − x + x2            · 2 F1 [ ,      ], [1],      ·             .
+                                               12 12             4 (1 − x + x2 )3
+
+    We thus get exactly the same solution (39) or (40) than the one for the telescoper
+of the rational function (38), where the algebraic surface, corresponding to the
+vanishing condition of the denominator, was clearly the product of two identical elliptic
+curves with the same Hauptmodul (44).
+      Question: Could it be possible that the two algebraic surfaces
+                                                                  
+         (1 + z)2 − x · (1 − x) · y · (x − y) · y − 4 · p · (1 − p) = 0,                           (76)
+and
+            (1 + z)2     − x · (1 − x) · (x − p) · y · (1 − y) · (y − p) =            0.           (77)
+be† birationally equivalent?
+
+4.2.2.    Calabi-Yau three-fold manifolds as foliation in three elliptic curves. The
+telescoper of the rational function in five variables x, y, z, v and w
+                                         xyzv
+                2
+                                                                                , (78)
+        (1 + w)     − x · (1 − x) · y · (x − y) · z · (y − z) · (z − x y z v w)
+associated†† with the Calabi-Yau three-fold written in a Legendre form
+         (1 + w)2 − x · (1 − x) · y · (x − y) · z · (y − z) · (z − p) = 0,                         (79)
+is an order-four (self-adjoint) linear differential operator L4
+                          L4 = 16 · θ4         − x · (2 θ + 1)4 ,                                  (80)
+which is a Calabi-Yau operator¶ with the 4 F3 solution:
+                       1 1 1 1                 
+                   4 F3 [ ,  , , ], [1, 1, 1], x .                              (81)
+                         2 2 2 2
+For y and z fixed, the Calabi-Yau three-fold (79) is foliated in genus-one curves
+                     (1 + w)2 − λ · x · (1 − x) · (x − y) = 0,                                     (82)
+† For algebraic curves, the situation is simpler since two elliptic curves are birationally equivalent if
+and ony if they have the same j-invariant.
+†† The diagonal extracts the terms function of the product p = x y z v w in the multi-Taylor series.
+¶ This linear differential operator is self-adjoint, its exterior square is of order five, it is MUM
+(maximum unipotent monodromy [49, 50, 51]), ...
+Algebraic Geometry approach of Diagonals                                               17
+
+where λ is the constant expression (p is fixed):
+                          λ = y · z · (y − z) · (z − p).                             (83)
+The Hauptmodul of these genus-one curves is independent of p and z, reading:
+                                      27 y 2 · (1 − y)2
+                          Hy,z =        ·               .                            (84)
+                                      4 (1 − y + y 2 )3
+Similarly for x and z fixed, the Calabi-Yau three-fold (79) is foliated in genus-one
+curves
+                    (1 + w)2 − µ · y · (x − y) · (y − z) = 0,                        (85)
+where µ is the constant expression (p is fixed):
+                          µ = x · z · (1 − x) · (z − p).                             (86)
+The genus-one curves (85) can be written in a simpler Weierstrass form:
+                                                 z
+              (1 + w)2 − ρ · Y · 1 − Y · Y −            = 0,                 (87)
+                                                    x
+where the constant ρ reads ρ = µ · x3 , and the variable y has been rescaled into
+Y = y/x. The Hauptmodul of these genus-one curves (85) is the same as the
+Hauptmodul of the genus-one curves (82), and corresponds to expression (84) where
+y has been changed into z/x (see the canonical form (87)), namely:
+                                      27 x2 · z 2 · (x − z)2
+                          Hx,z =        ·                    .                       (88)
+                                       4 (x2 − x z + z 2 )3
+Similarly for x and y fixed, the Calabi-Yau three-fold (79) is foliated in genus-one
+curves,
+                    (1 + w)2 − ν · z · (y − z) · (z − p) = 0,                        (89)
+where ν reads:
+                         ν = x · (1 − x) · y · (x − y).                              (90)
+A reduction to a canonical Weierstrass form similar to (87) gives immediately the
+Hauptmodul of the genus-one curve (89) which reads:
+                                      27 y 2 · p2 · (y − p)2
+                          Hx,y =        ·                    .                       (91)
+                                       4 (y 2 − y p + p2 )3
+The Calabi-Yau three-fold (79) thus has a foliation in a triple of elliptic curves E1 , E2
+and E3 .
+
+5. Creative telescoping of rational functions in three variables associated
+with genus-two curves with split Jacobians
+
+In a paper [16, 17], dedicated to Heun functions that are solutions of telescopers of
+simple rational functions of three and four variables, we have obtained† an order-four
+telescoper of a rational function of three variables, which is the direct sum of two
+order-two linear differential operators, each having classical modular forms solutions
+which can be written as pullbacked 2 F1 hypergeometric solutions. Unfortunately, the
+intersection of the algebraic surface corresponding to the denominator of the rational
+† See equation (83) in section 2.2 of [17].
+Algebraic Geometry approach of Diagonals                                                         18
+
+function with the p = x y z hyperbola, yields a genus-two algebraic curve. Note that
+this is a “true” genus-two curve: it does not correspond to the “almost genus-one
+curves” situation mentioned in subsection 3.3.
+     Let us try to understand, in this section, how a genus-two curve can yield two
+classical modular forms. Let us first recall the results in section 2.2 of [17].
+
+5.1. Periods of extremal rational surfaces
+Let us recall the rational function in just three variables [17]:
+                                                     1
+             R(x, y, z) =                                              .            (92)
+                                1 + x + y + z + x y + y z − x3 y z
+Its telescoper is actually an order-four linear differential operator L4 which, not only
+factorizes into two order-two linear differential operators, but is actually the direct
+sum (LCLM) of two‡ order-two linear differential operators L4 = L2 ⊕ M2 . These
+two (non homomorphic) order-two linear differential operators have, respectively, the
+two pullbacked hypergeometric solutions:
+                           √          √
+                    1    i 3 1      i 3                3          √  
+      S1 = Heun        −       , −        , 1, 1, 1, 1,   · −3 + i 3 · x            (93)
+                     2      2 2       6                 2
+            =    (1 + 9 x)−1/4 · (1 + 3 x)−1/4 · (1 + 27 x2 )−1/4
+                               1 5               1728 · x3 · (1 + 9 x + 27 x2 )3     
+                        × 2 F1 [ , ], [1],                                              ,
+                                 12 12        (1 + 3 x)3 · (1 + 9 x)3 · (1 + 27 x2 )3
+and:
+                                        1
+           S2 =                                               ·                                (94)
+                    (1 + 4 x − 2 x2 − 36 x3 + 81 x4 )1/4
+                         1 5          1728 · x5 · (1 + 9 x + 27 x2 ) · (1 − 2 x)2 
+                 × 2 F1 [ , ], [1],                                                  .
+                          12 12            (1 + 4 x − 2 x2 − 36 x3 + 81 x4 )3
+The diagonal of (92) is actually the half-sum of the two series (93) and (94):
+                                             S1 + S2
+                      Diag R(x, y, z) =                .                               (95)
+                                                  2
+     As far as our algebraic geometry approach is concerned, the intersection of the
+algebraic surface corresponding to the denominator of the rational function (92) with
+the hyperbola p = x y z gives the planar algebraic curve (corresponding to the
+elimination of the z variable by the substitution z = p/x/y):
+                               p                p           p
+               1 +x +y +           + xy + y         − x3 y      = 0.                   (96)
+                              xy               xy          xy
+One easily finds that this algebraic curve is (for p fixed) a genus-two curve, and
+that this higher genus situation does not correspond to the ”almost elliptic curves”
+described in subsection 3.2 namely an elliptic curve transformed by a monomial
+transformation. How a “true” genus-two curve can give two j-invariants, namely
+a telescoper with two Hauptmodul pullbacked 2 F1 solutions? We are going to see
+that the answer is that the Jacobian of this genus-two curve† is in fact isogenous to a
+product E × E ′ of two elliptic curves (split Jacobian).
+‡ These two order-two linear differential operators L2 and M2 are not homomorphic.
+† An algebraic geometer will probably recall that it is very well-known that a genus two curve may
+have Jacobian isogeneous to a product of elliptic curves. This is not the case in general. The genus
+two curves that have a (nonconstant) map to an elliptic curve have this property. Our purpose in
+section (5.3) is to perform a creative telescoping calculation in such a selected situation.
+Algebraic Geometry approach of Diagonals                                                            19
+
+5.2. Split Jacobians
+Let us first recall the concept of split Jacobian with a very simple example. In [52],
+one has a crystal-clear example of a genus-two curve C
+                 y 2 − (x3 + 420 x − 5600) · (x3 + 42 x2 + 1120) =                0,              (97)
+such that its Jacobian J(C) is isogenous to a product of elliptic curves with j
+invariants j1 = −27 · 72 = −6272 and j2 = −25 · 7 · 173 = −1100512. These
+two values correspond to the following two values of the Hauptmodul H = 1728/j:
+H1 = −27/98 and H2 = −54/34391. Let us consider the genus-one elliptic curve
+                  v 2 = u3 + 4900 u2 + 7031500 u + 2401000000,                                    (98)
+of j-invariant j = j2 = −25 · 7 · 173 = −1100512. We consider the following
+transformation§:
+                 882000 · (x − 14)                   49000 · (x3 − 21 x2 − 140)
+      u = −                        ,         v =                                · y.              (99)
+                 x3 + 420 x − 5600                     (x3 + 420 x − 5600)2
+This change of variable (99) actually transforms the elliptic curve (98) into the genus-
+two curve (97). This provides a simple example of genus-two curve with split Jacobian
+through K3 surfaces.
+     More generally, let us consider the Jacobian of a genus-two curve C. The Jacobian
+is simple if it does not contain a proper abelian subvariety, otherwise the Jacobian is
+reducible, or decomposable or “split”. For this latter case, the only possibility for a
+genus-two curve is that its Jacobian is isogenous to a product E × E ′ of two elliptic
+curves‡. Equivalently, there is a degree n map C → E to some elliptic curves.
+Classically such pairs† C, E arose in the reduction of hyperelliptic integrals to elliptic
+ones [52]. The j-invariants correspond, here, to the two elliptic subfields: see [52].
+
+5.3. Creative telescoping on rational functions in three variables associated with
+genus-two curves with split Jacobians: a two-parameters example.
+Let us now consider the example with two-parameters, a and b, given in section 4.5
+page 12 of [52]. Let us substitute the rational parametrisation¶
+                           x2                                 y · (x3 − b x − 2)
+           u =                         ,            v =                            ,            (100)
+                   x3 + a x2 + b x + 1                      (x3 + a x2 + b x + 1)2
+in the elliptic curve
+      R · v2 =      R · u3 + 2 · (ab2 − 6 a2 + 9 b) · u2 + (12 a − b2 ) · u − 4,                (101)
+where
+                      R = 4 · (a3 + b3 ) − a2 b2 − 18 ab + 27.                                  (102)
+This gives the genus-two curve Ca, b (x, y) = 0 with:
+Ca, b (x, y) =      R · y 2 + (4 x3 + b2 x2 + 2 b x + 1) · (x3 + a x2 + b x + 1).               (103)
+§ This transformation is rational but not birational. If it were birational, then it would preserve the
+genus. Here, one goes from genus one to genus two.
+‡ Along these lines, see also the concepts of Igusa-Clebsch invariants and Hilbert modular
+surfaces [52, 53, 54, 55].
+† One also has an anti-isometry Galois invariant E ′ ≃ E under Weil pairing. The decomposition
+corresponds to real multiplication by quadratic ring of discriminant n2 .
+¶ See also [56] section 6 page 48.
+Algebraic Geometry approach of Diagonals                                                                  20
+
+The j-invariant of the elliptic curve (101) reads:
+                  16 · (a2 b4 + 12 b5 − 126 ab3 + 216 ba2 + 405 b2 − 972 a)3
+         j =                                                                     .                 (104)
+                (4 a3 + 4 b3 − a2 b2 − 18 ab + 27)2 · (b − 3)3 · (b2 + 3 b + 9)3
+The Hauptmodul H = 1728/j thus reads
+            108 · (b − 3)3 · (4 a3 + 4 b3 − a2 b2 − 18 ab + 27)2 · (b2 + 3 b + 9)3
+   H =                                                                             .               (105)
+                   (a2 b4 + 12 b5 − 126 ab3 + 216 ba2 + 405 b2 − 972 a)3
+For b = 3 + x this Hauptmodul (105) reads
+                                    108 · x3 · (x2 + 9 x + 27)3 · P22
+                         Hx =                                         ,                            (106)
+                                                   P43
+where:
+P2 = 4 x3 − (a − 6) · (a + 6) · x2 − 6 · (a + 6) · (a − 3) · x + (4 a + 15) · (a − 3)2 ,
+P4 = 12 x5 + (a2 + 180) · x4 + 6 · (2 a2 − 21 a + 180) · x3
+                 + 27 · (2 a2 − 42 a + 135) · x2                                                   (107)
+                                                                                      2
+                        + 162 · (a − 3) · (2 a − 15) · x           + 729 · (a − 3) .
+     Let us consider the telescoper of the rational function of three variables
+x y/Da (x, y, z) where the denominator Da (x, y, z) is Ca, b (x, y) given by (103),
+but for b = 3 + x y z:
+  Da (x, y, z) = Ca, 3 + xyz (x, y)
+       = x6 y 3 z 3 + x7 y 2 z 2 + 4 x3 y 5 z 3 + 9 x5 y 2 z 2 + 6 x6 yz + 3 x4 y 2 z 2 + 36 y 4 x2 z 2
+               + 6 x5 yz + 4 x6 + 27 x4 yz + 9 x5 + 18 x3 yz + 108 xy 3z + 18 x4 + 3 x2 yz
+                     + 32 x3 + 27 x2 + 135 y 2 + 9 x + 1
+      + (x6 y 2 z 2 + 6 x5 yz + 2 x4 yz + 4 x5 − 18 xy 3 z + 9 x4 + 6 x3 + x2 − 54 y 2) · a
+                        − y 2 · (xyz + 3)2 · a2 + 4 y 2 · a3 .                           (108)
+This telescoper of the rational function
+                                      xy
+                Ra (x, y, z) =                 ,                                                   (109)
+                                  Da (x, y, z)
+is an order-four linear differential operator L4 which is actually the direct-sum,
+L4 = LCLM (L2 , M2 ) = L2 ⊕ M2 , of two order-two linear differential operators,
+having two pullbacked hypergeometric solutions (see Appendix E). One finds out that
+one of the two pullbacks precisely corresponds to the Hauptmodul Hx given by (106).
+This general case is detailed in Appendix E.
+     Let us consider the a = 3 subcase†. For a = 3, the Hauptmodul H = 1728/j,
+corresponding to the j-invariant (104), reads:
+                           4 · (b − 3) · (4 b + 15)2 · (b2 + 3 b + 9)3
+                H =                                                    .                           (110)
+                                  (b + 6)3 · (4 b2 + 3 b − 18)3
+This Hauptmodul becomes for b = 3 + x
+                              4 · x · (27 + 4 x)2 · (x2 + 9 x + 27)3
+                   H =                                               .                             (111)
+                                  (9 + x)3 · (4 x2 + 27 x + 27)3
+† The discriminant in b of 4 a3 + 4 b3 − a2 b2 − 18 ab + 27 reads: (a − 3)3 · (a2 + 3 a + 9)3 ,
+consequently the exact expressions are simpler at a = 3.
+Algebraic Geometry approach of Diagonals                                                       21
+
+    The telescoper of the rational function (109) with Da (x, y, z) given by (108) for
+a = 3, is an order-four linear differential operator which is the direct-sum of two
+order-two linear differential operators L4 = LCLM (L2 , M2 ) = L2 ⊕ M2 , these two
+order-two linear differential operators having the pullbacked hypergeometric solutions
+                                                1 5                27 
+               (27 + 4 x)−1/2 · x−5/4 · 2 F1 [ ,        ], [1], 1 +     ,         (112)
+                                                 12 12              4x
+for L2 , and
+                                   3+x
+        (9 + x)1/4 · (4 x2 + 27 x + 27)1/4 · x3/2 · (27 + 4 x)1/2
+                      1 5             4 · x · (27 + 4 x)2 · (x2 + 9 x + 27)3 
+              × 2 F1 [ ,       ], [1],                                          , (113)
+                        12 12              (9 + x)3 · (4 x2 + 27 x + 27)3
+for M2 , where we see clearly that the Hauptmodul in (113) is precisely the Hauptmodul
+(111). The Jacobian of the genus-two curve is a split Jacobian corresponding to the
+product E1 ×E2 of two elliptic curves, the j-invariant of the second elliptic curve being
+(104), when the j-invariant of the first elliptic curve reads
+                                    6912 x
+                          j1 =             ,                                        (114)
+                                  27 + 4 x
+corresponding to the Hauptmodul 1728/j1 = 1 + 427x in (112). This second invariant
+is, as it should, exactly the j-invariant of the second elliptic curve E ′ , given page 48
+in [56]:
+                                  256 · (3 b − a2 )3
+                  j(E ′ ) =                                   ,                             (115)
+                       4 a3 c − a2 b2 − 18 abc + 4 b3 + 27 c2
+for c = 1, a = 3 and b = 3 + x.
+     This subcase a = 3 is very special. The general case of arbitrary value a is
+sketched in Appendix E.
+     For some general facts‡ about algebraic curves, their Jacobians and algebraic
+correspondences, see [57, 58, 59] and page 301 in [60]: the multiplier equation is seen
+to contain the modular equation as a particular case. In [61] Felix Klein also defined
+the associated idea of modular correspondence¶.
+
+5.4. Creative telescoping on rational functions of three variables associated with
+genus-two curves with split Jacobians: a simple example
+Let us consider another simpler example of genus-two curve with pullbacked 2 F1
+solution (not product of pullbacked 2 F1 ) of the telescoper.
+     Let us consider the genus-two algebraic curve Cp (x, y) = 0 given in lemma 7
+of [63] (see also [64, 65])
+                     Cp (x, y) =     x5 + x3 + p · x − y 2 ,                                (116)
+where Cp (x, y) is given in lemma 7 of [63]. Let us introduce the rational function
+x y/D(x, y, z) where the denominator D(x, y, z) is given by:
+             D(x, y, z) = Cp = xyz (x, y) =           x5 + x3 + x2 y z − y 2 .              (117)
+‡ Explicit calculations require to use various tools in Magma: AnalyticJacobian, EndomorphismRing,
+ToAnalyticJacobian, FromAnalyticJacobian, ...
+¶ See also F. Klein and R. Fricke in [62]
+Algebraic Geometry approach of Diagonals                                                                              22
+
+The telescoper of this rational function is an order-two linear differential operator
+which has the two hypergeometric solutions
+                                     1 5 3           
+                         x−1/4 · 2 F1 [ , ], [ ], 4 x                           (118)
+                                       8 8 4
+which is a Puiseux series at x = 0 and:
+                                    1 5                
+                       x−1/4 · 2 F1 [ , ], [1], 1 − 4 x .                       (119)
+                                     8 8
+These two hypergeometric solutions can be rewritten as†
+                                   1 5           1728 
+                      A(x) · 2 F1 [ ,     ], [1],       ,                       (120)
+                                    12 12          J
+where the j-invariant J, in the Hauptmodul 1728/J in (120), corresponds exactly to
+the degree-two elliptic subfields
+                    (2000 x2 + 1440 x + 27)              (100 x − 9)3
+     J 2 − 128 ·                            · J − 4096 ·              =                                     0,    (121)
+                           (1 − 4 x)2                     (1 − 4 x)3
+given in the first equation of page 6 of [63].
+     Of course, if we change p into p → (1 − p)/4 in subsection 5.3, the telescoper of
+the rational function x y/D(x, y, z) where the denominator D(x, y, z) is given by:
+                                                     1 − x y z 
+     D(x, y, z) = Cp = xyz (x, y) = x5 + x3 +                     · x − y2,     (122)
+                                                          4
+is the order-two linear differential operator corresponding to the x → (1 − x)/4
+pullback of the previous one. It has the two hypergeometric solutions
+                                         1 5         
+                      (1 − x)−1/4 · 2 F1 [ , ], [1], x ,                        (123)
+                                           8 8
+and:
+                                         1 5 3            
+                      (1 − x)−1/4 · 2 F1 [ , ], [ ], 1 − x .                    (124)
+                                           8 8 4
+     Remark: In contrast with the previous example of subsection 5.3 where we had
+two j-invariants corresponding to the two order-two linear differential operators L2
+and M2 of the direct-sum decomposition of the order-four telescoper, we have, here,
+just one order-two telescoper, which is enough to “encapsulate” two j-invariants (121).
+One order-two linear differential operator is enough because the two j-invariants are
+Galois-conjugate (see (121)).
+
+5.5. Creative telescoping on rational functions of three variables associated with
+genus-two curves with split Jacobians: another simple example
+Another similar example of genus-two algebraic curve Cp (x, y) = 0 given in equation
+(5) of lemma 4 of [63]
+                     Cp (x, y) =                        x6 + x3 + p − y 2 ,                                       (125)
+with a split Jacobian, yields an order-two telescoper for the corresponding rational
+function, with pullbacked hypergeometric solutions, where, again, the j-invariant J,
+in the Hauptmodul 1728/J corresponds exactly to the degree-two elliptic subfields of
+the split Jacobian of the genus-two curve. More details are sketched in Appendix F.
+                                                                                                            
+† The fact that    2 F1       [ 81 , 85 ], [1], z       can be rewritten as   2 F1
+                                                                                            1
+                                                                                         [ 12    5
+                                                                                              , 12 ], [1], H(z) where the
+Hauptmodul H(z) is solution of a quadratic equation is given in equation (H.14) of Appendix H
+of [17].
+Algebraic Geometry approach of Diagonals                                                23
+
+5.6. Creative telescoping on rational functions of three variables associated with
+genus-two curves with split Jacobians: another example
+Let us now recall the paper [66] by K. Diarra. Similarly to subsection 5.3, we consider
+the one-parameter a-example given in section 6 page 52 of [66]. Let us substitute the
+rational parametrisation
+                           x2 + a                      y
+                   u = − 2         ,        v =            2,                     (126)
+                           x −1                      2
+                                                  (x − 1)
+in the elliptic curve P (u, v) = 0
+                         u3 + 1 − v 2 =      0,                                       (127)
+which j-invariant is 0 (and thus the Hauptmodul is ∞). This gives the genus-two
+curve Ca (x, y) = 0 with:
+       Ca (x, y) =                                                                    (128)
+                                                                                
+                   2
+               y       + (a + 1) · (x − 1) · 3 x4 + 3 · (a − 1) · x2 + a2 − a + 1 .
+                                    2
+
+
+Let us denote C(x, y, z) the previous polynomial (128) where the parameter a
+becomes the product a = x y z. The telescoper of the rational function
+                                          xy
+                      R(x, y, z) =                ,                     (129)
+                                       C(x, y, z)
+is an order-two linear differential operator
+     L2 =     3 · (3 x − 1) + 4 · (4 x2 − x + 1) · Dx + 4 · (1 + x3 ) · Dx2 ,         (130)
+which has the following 2 F1 hypergeometric solutions
+                                         1 3                3     
+         (1 + x)−1 · (1 − 2 x)−1/2 · 2 F1 [ , ], [1], −              ,                (131)
+                                           4 4          (1 − 2 x)2
+or:
+                                         1 3         4 · (x2 − x + 1) 
+         (1 + x)−1 · (1 − 2 x)−1/2 · 2 F1 [ , ], [1],                   ,             (132)
+                                           4 4           (1 − 2 x)2
+and:
+            (1 + x)−5/4 · (x − 2)−1/4
+                             1 5                   81 · (x2 − x + 1)2 
+                     × 2 F1 [ ,        ], [1], −                           .         (133)
+                              12 12              4 · (x − 2)3 · (x + 1)3
+Again the telescoper is not an order-four operator but an order-two operator. This
+is a consequence of the fact that, among the two j-invariants of the split Jacobian,
+one is trivial (j = 0). Note that the Hauptmodul in (133) is simply related to the
+Hauptmodul 1728 z/(z + 16)3 in [32] (see N = 2 in Table 4 page 11 in [32]):
+        81 · (x2 − x + 1)2            1728 z                               − 48
+  −                           =                       when:       z = 2            . (134)
+     4 · (x − 2)3 · (x + 1)3       (z + 16)3                            x −x +1
+Consequently we can also write (see N = 2 in Table 5 page 12 in [32]) the solution
+of the order-two telescoper (130) in terms of the alternative Hauptmodul:
+      972 · (x2 − x + 1)          1728 z 2                               − 48
+          2               3
+                            =                       with:       z = 2           .    (135)
+    (16 x − 16 x + 13)          (z + 256)3                            x −x +1
+This alternative writing of the solution reads:
+       (16 x2 − 16 x + 13)−1/4           1 5               972 · (x2 − x + 1) 
+                                 · 2 F1 [ ,        ], [1],                       .   (136)
+                 1+x                       12 12           (16 x2 − 16 x + 13)3
+Algebraic Geometry approach of Diagonals                                                              24
+
+6. Rational functions with tri-quadratic denominator and N -quadratic
+denominator.
+
+We try to find telescopers of rational functions corresponding to (factors of) linear
+differential operators of small orders, for instance order-two linear differential operators
+with pullbacked 2 F1 hypergeometric functions, classical modular forms, or their
+modular generalisations (order-four Calabi-Yau linear differential operators [50], etc
+...). As we saw in the previous sections, this corresponds to the fact that the
+denominator of these rational functions is associated with an elliptic curve, or
+products of elliptic curves, with K3 surfaces or with threefold Calabi-Yau manifolds
+corresponding to algebraic varieties with foliations in elliptic curvesk. Since this
+paper tries to reduce the differential algebra creative telescoping calculations to
+effective algebraic geometry calculations§ and structures, we want to focus on rational
+functions with denominators that correspond to selected algebraic varieties [44, 69],
+beyond algebraic varieties corresponding to products of elliptic curves or foliations
+in elliptic curves♯, namely algebraic varieties with an infinite number of birational
+automorphisms†. This infinite number of birational symmetries, excludes algebraic
+varieties of the “general type” (with finite numbers‡ of birational symmetries). For
+algebraic surfaces, this amounts to discarding the surfaces of the “general type” which
+have Kodaira dimension 2, focusing on Kodaira dimension one (elliptic surfaces), or
+Kodaira dimension zero (abelian surfaces, hyperelliptic surfaces, K3 surfaces, Enriques
+surfaces), or even Kodaira dimension −∞ (ruled surfaces, rational surfaces).
+      In contrast with algebraic curves where one can easily, and very efficiently,
+calculate the genus of the curves to discard the algebraic curves of higher genus
+and, in the case of genus-one, obtain the j-invariant using formal calculations¶, it
+is, in practice, quite difficult to see for higher dimensional algebraic varieties, that the
+algebraic variety is not of the “general type”, because it has an infinite number of
+birational symmetries. For these “selected cases” we are interested in, calculating the
+generalisation of the j-invariant (Igusa-Shiode invariants, etc ...) is quite hard.
+      Along this line we want to underline that there exists a remarkable set of algebraic
+surfaces, namely the algebraic surfaces corresponding to tri-quadratic equations:
+                   X        X       X
+                                          am,n,l · xm y n z l = 0,                     (137)
+                  m=0,1,2 n=0,1,2 l=0,1,2
+
+depending on 27 = 33 parameters am,n,l . More generally, one can introduce algebraic
+k Even if K3 surfaces, or threefold Calabi-Yau manifolds, are not abelian varieties, the Weierstrass-
+Legendre forms introduced in the previous section, amounts to saying that K3 surfaces can be
+“essentially viewed” (as far as creative telescoping is concerned) as foliation in two elliptic curves,
+and threefold Calabi-Yau manifolds as foliation in three elliptic curves.
+§ One has birational automorphisms in projective spaces [67, 68], but since this paper is dedicated to
+(efficient) formal calculations we work exclusively in affine coordinates (see for instance (160), (176),
+(177) below). For algebraic geometers an ellitic curve is a smooth complete genus 1 curve with a
+choice of a base point. Here our elliptic curves are, in fact, an affine piece of a genus 1 curve with no
+base point, but this does not really matter because the j-invariant which is all we care about in this
+kind of creative telescoping calculations, is determined by that much information.
+♯ K3 surfaces, threefold Calabi-Yau manifolds, higher curves with split Jacobian corresponding to
+products of elliptic curves, ...
+† The best explicit illustration of this situation emerges in integrable models [44, 69, 70, 71]
+‡ There are even precise bounds for the number of automorphisms. The upper bound is 84 (g − 1) for
+curves of genus g and these bounds have been extensively studied in higher dimensions [72, 73, 74].
+¶ Use with(algcurves) in Maple and the command “genus” and “j invariant”.
+Algebraic Geometry approach of Diagonals                                                         25
+
+varieties corresponding to N -quadratic equations:
+       X        X          X
+                     ···          am1 , m2 ,··· , mN · xm
+                                                        1 x2
+                                                          1 m2
+                                                               · · · xm
+                                                                      N
+                                                                        N
+                                                                          =          0.      (138)
+    m1 =0,1,2 m2 =0,1,2      mN =0,1,2
+
+With these tri-quadratic (137), or N -quadratic (138) equations, we will see, in
+subsection 6.3, that we have automatically (selected) algebraic varieties that are not
+of the “general type” having an infinite number of birational symmetries, which is
+precisely our requirement for the denominator of rational functions with remarkable
+telescopers†.
+     Let us first, as a warm-up, consider, in the next subsection, a remarkable example
+of tri-quadratic (137), where the underlying foliation in elliptic curves is crystal clear.
+
+6.1. Rational functions with tri-Quadratic denominator simply corresponding to
+elliptic curves.
+Let us first recall the tri-quadratic equation in three variables x, y and z:
+           x2 y 2 z 2 − 2 · M · xyz · (x + y + z) + 4 · M · (M + 1) · xyz
+                 + M 2 · (x2 + y 2 + z 2 ) − 2 M 2 · (xy + xz + yz) = 0,                     (139)
+already introduced in Appendix C of [75]. This algebraic surface, symmetric in x, y
+and z, can be seen for z (resp. x or y) fixed, as an elliptic curve which j-invariant
+is independent of z and reads
+                                         (M 2 − M + 1)3
+                          j = 256 ·                     ,                                    (140)
+                                         M 2 · (M − 1)2
+the corresponding Hauptmodul reading:
+                                 27 · M 2 · (M − 1)2
+                          H =                        .                                       (141)
+                                 4 · (M 2 − M + 1)3
+This corresponds to the fact that this algebraic surface (139) can be seen as a product
+of two times the same elliptic curve with the j-invariant (140) or the Hauptmodul
+(141). This is a consequence of the fact that, introducing x = sn(u)2 , y = sn(v)2
+and z = sn(u + v)2 , and M = 1/k 2 , this algebraic surface (139) corresponds to the
+well-known formula for the addition on elliptic sine¶:
+                                 sn(u) cn(v) dn(v) + sn(v) cn(u) dn(u)
+              sn(u + v) =                                              .                     (142)
+                                          1 − k 2 sn(u)2 sn(v)2
+For M = x y z w, the LHS of the tri-quadratic equation (139) yields a polynomial of
+four variables x, y, z and w, that we denote T (x, y, z, w):
+        T (x, y, z, w) =                                                   (143)
+                2 2 2       2 2 2                                    2 2 2
+               x y z − 2 · x y z w · (x + y + z) + 4 · (xyzw + 1) · x y z w
+                      + x2 y 2 z 2 w2 · (x2 + y 2 + z 2 ) − 2 x2 y 2 z 2 w2 · (xy + xz + yz).
+The telescoper of the rational function in four variables x, y, z and w,
+                              xyz
+                                        ,                                                    (144)
+                         T (x, y, z, w)
+† Telescopers with factors of small enough order, possibly yielding classical modular forms, Calabi-
+Yau operators, ... Rational functions with denominators of the “general type” will yield telescopers
+of very large orders.
+¶ See equation (C.3) in Appendix C of [75].
+Algebraic Geometry approach of Diagonals                                              26
+
+is an order-three (self-adjoint) linear differential operator which is the symmetric
+square of the order-two linear differential operator having the following pullbacked
+2 F1 hypergeometric solution:
+
+               x−1/2 · (x2 − x + 1)−1/4 ·
+                                1     5          27 · x2 · (x − 1)2 
+                         × 2 F1 [ ,       ], [1],                     .             (145)
+                                  12 12           4 · (x2 − x + 1)3
+As it should the Hauptmodul in (145) is the same as the Hauptmodul (141). The
+algebraic surface (139) can be seen as the product of two times the same elliptic
+curve with the Hauptmodul (141). As expected the solution of the order-three
+telescoper is the square of the pullbacked 2 F1 hypergeometric function (145) with
+that Hauptmodul.
+     More generally, we can also introduce the tri-quadratic equation of three variables
+x, y and z and two parameters M and N :
+          x2 y 2 z 2    − 2 M · xyz · (x + y + z) + N · xyz                         (146)
+                       + M 2 · (x2 + y 2 + z 2 ) − 2 M 2 · (xy + xz + yz) = 0.
+This surface, symmetric in x, y and z, can be seen for z (resp. x or y) fixed as an
+elliptic curve which j-invariant is, again, independent of z and reads
+                                    (48 M 3 − N 2 )3
+                             j =                         .                          (147)
+                                   M 6 · (64 M 3 − N 2 )
+the corresponding Hauptmodul reading:
+                                    1728 · M 6 · (64 M 3 − N 2 )
+                             H =                                 .                  (148)
+                                          (48 M 3 − N 2 )3
+Let us consider the following change of variables M = m2 and N = 8 · m3 + p
+in (146). For p = x y z w, the LHS of the tri-quadratic equation (146) yields a
+polynomial in four variables x, y, z and w, that we denote Tm (x, y, z, w):
+          Tm (x, y, z, w) =
+                 x2 y 2 z 2 − 2 m2 · xyz · (x + y + z) + (8 · m3 + x y z w) · xyz
+                         + m4 · (x2 + y 2 + z 2 ) − 2 m4 · (xy + xz + yz).          (149)
+For z (resp. x or y) fixed the corresponding Hauptmodul (148) reads:
+                              1728 · m12 · p · (16 m3 + p)
+                       H =                                 .                        (150)
+                               (16 m6 + 16 m3 · p + p2 )3
+The telescoper of the rational function in four variables x, y, z and w,
+                                xyz
+                                           ,                                        (151)
+                           Tm (x, y, z, w)
+is an order-three (self-adjoint) linear differential operator which is the symmetric
+square of an order-two linear differential operator having the following pullbacked
+2 F1 hypergeometric solution:
+
+              (16 m6 + 16 m3 · x + x2 )−1/4 ·
+                           1    5         1728 · m12 · x · (16 m3 + x) 
+                    × 2 F1 [ ,     ], [1],                               .          (152)
+                            12 12           (16 m6 + 16 m3 · x + x2 )3
+As it should the Hauptmodul in (152) is the same as the Hauptmodul (150). The
+algebraic surface (146) can be seen as the product of two times the same elliptic curve
+Algebraic Geometry approach of Diagonals                                                            27
+
+with the Hauptmodul (148) (or (150)). As expected the solution of the order-three
+telescoper is the square of the pullbacked 2 F1 hypergeometric function (152) with the
+Hauptmodul (150).
+     Remark: Let us perform some deformation of the rational function (144),
+changing the first −2 coefficient in (143) into a −3 coefficient. The polynomial
+T (x, y, z, w):
+       T (x, y, z, w) =                                                                        (153)
+                2 2 2             2 2 2                                               2 2 2
+              x y z      − 3 · x y z w · (x + y + z) + 4 · (xyzw + 1) · x y z w
+                        + x2 y 2 z 2 w2 · (x2 + y 2 + z 2 ) − 2 · x2 y 2 z 2 w2 · (xy + xz + yz).
+The telescoper of the rational function in four variables,
+                              xyz
+                                        ,                                                      (154)
+                         T (x, y, z, w)
+is an (irreducible) of (only) order-four linear differential operator L4 which is non-
+trivially homomorphic to its adjoint‡. A priori, we cannot exclude the fact that L4
+could be homomorphic to the symmetric cube of a second-order linear differential
+operator, or to a symmetric product of two second-order operators. Furthermore, it
+could also be, in principle, that these second-order operators admit classical modular
+forms as solutions (pullbacks of special 2 F1 hypergeometric functions). However,
+these options can both be excluded by using some results from differential Galois
+theory [76], specifically from [77, Prop. 7, p. 50] for the symmetric cube case, and
+from [77, Prop. 10, p. 69] for the symmetric product case, see also [79, §3]. Indeed,
+if L4 were either a symmetric cube or a symmetric product of order-two operators,
+then its symmetric square would contain a (direct) factor of order 3 or 1. This is
+ruled out by a factorization procedure which shows that the symmetric square of L4
+is (LCLM-)irreducible.
+     This example does not correspond to an addition formula like (142), but the
+polynomial T (x, y, z, w) still corresponds to a tri-quadratic (and thus an algebraic
+variety with an infinite number of birational automorphisms).
+
+6.2. Rational functions with tri-quadratic denominator: another example.
+The telescoper of the rational function in four variables x, y, z and w,
+                              xyz
+                                        ,                                                      (155)
+                         T (x, y, z, w)
+where the polynomial T (x, y, z, w) almost corresponds to the tri-quadratic (146):
+            T (x, y, z, w) = x2 y 2 z 2 − 2 · xyz · (x + y + z) + 8 · xyz
+                   + (x2 + y 2 + z 2 ) − 2 · (xy + xz + yz) + x y z w.                         (156)
+is an order-four linear differential operator non-trivially¶ homomorphic to its adjoint.
+     Remark: If one (slightly) changes the first coefficient −2 into −3 in (156)
+              T (x, y, z, w) = x2 y 2 z 2     − 3 · xyz · (x + y + z)        + 8 · xyz
+                     + (x2 + y 2 + z 2 )    − 2 · (xy + xz + yz) + x y z w.                    (157)
+‡ Its exterior square has a rational solution. However this order-four linear differential operator is
+not MUM (maximum unipotent monodromy [49, 50, 51])
+¶ The intertwiners are of order one and order three. This order-four linear differential operator is
+not MUM (maximum unipotent monodromy [49, 50, 51]).
+Algebraic Geometry approach of Diagonals                                                             28
+
+one obtains an order-six telescoper for rational function of four variables (155). This
+order-six linear differential operator is non trivially‡ homomorphic to its adjoint.
+
+6.3. Rational functions with tri-quadratic denominator.
+Let us consider the most general tri-quadratic surface
+                    X     X       X
+                                       am,n,l · xm y n z l =               0,                    (158)
+                     m=0,1,2 n=0,1,2 l=0,1,2
+
+depending on 27 = 33 parameters am,n,l . It can be rewritten as:
+                     A(x, y) · z 2 + B(x, y) · z + C(x, y) =               0.                    (159)
+It is straightforward to see that condition (159) is preserved by the birational involution
+Iz
+                                                     C(x, y) 1 
+               Iz :     x, y, z       −→        x, y,            ·   ,                (160)
+                                                        A(x, y) z
+and we have of course two other similar birational involutions Ix and Iy that single
+out x and y respectively. The (generically) infinite-order birational transformations
+Kx = Iy · Iz , Ky = Iz · Ix and Kz = Ix · Iy are birational symmetries of the
+surface (158) or (159). They are related by Kx · Ky · Kz = identity. Note that the
+birational transformation Kx preserves x. The iteration of the (generically) infinite-
+order birational transformation Kx gives elliptic curves. Since equation (158) or
+(159) is preserved by Kx , which also preserves x, the equation of the elliptic curves
+corresponding to the iteration† of Kx is (158) for fixed values of x. Equation (158),
+for fixed values of x, is a (general) biquadratic curve in y and z and is thus an elliptic
+curve depending on x. Therefore one has a canonical foliation of the algebraic surface
+(158) in elliptic curves. Of course the iteration of Ky (resp. Kz ) also yields elliptic
+curves, and similarly yields two other foliations in elliptic curves.
+    We have a foliation in two families of elliptic curves E and E ′ of the surface.
+Consequently, this tri-quadratic surface (158), having an infinite set of birational
+automorphisms, an infinite set of birational symmetries, cannot be of the “general
+type” (it has Kodaira dimension less than 2).
+
+6.4. Rational functions with tri-Quadratic denominator: Fricke cubics examples
+associated with Painlevé VI equations
+Let us consider more very simple examples of tri-quadratic surfaces that occur in
+different domains of mathematics and physics.
+     Among the Fricke families of cubic surfaces, the family [81, 82, 83]
+              x y z + x2 + y 2 + z 2 + b1 x + b2 y + b3 z + c = 0,                               (161)
+of affine cubic surfaces parametrised by the four constants (b1 , b2 , b3 , c) is known [82]
+to be a deformation of a D4 singularity which occurs at the symmetric (Manin’s) case
+b1 = b2 = b3 = −8, c = 28.
+‡ The intertwiners are of order three and order five. This order-six linear differential operator is not
+MUM [49, 50, 51].
+† The birational transformation Kx maps the elliptic curve onto itself (self-map). One can use the
+iteration of the birational transformation Kx to actually visualise the elliptic curve [44, 80].
+Algebraic Geometry approach of Diagonals                                                         29
+
+      Among the symmetric b1 = b2 = b3 cases some selected sets of the four constants
+(b1 , b2 , b3 , c) emerge: the Markov cubic b1 = b2 = b3 = c = 0, Cayley’s nodal cubic
+b1 = b2 = b3 = 0, c = −4, Clebsch diagonal cubic b1 = b2 = b3 = 0, c = −20,
+and Klein’s cubic b1 = b2 = b3 = −1, c = 0.
+      Some of these symmetric cubics play can be seen as the monodromy manifold of
+the Painlevé VI equation (see equation (1.7) in [84], see also equations (1.2) and (1.4)
+in [83]): the Picard-Hitchin cases (0, 0, 0, 4), (0, 0, 0, −4), (0, 0, 0, −32), the Kitaev’s
+cases (0, 0, 0, 0), (−8, −8, −8, −64), and especially the Manin’s case (−8, −8, −8, 28).
+     Let us consider the Picard-Hitchin example (0, 0, 0, −4) as a denominator of a
+rational function [82]. Let us consider the rational function in three variables x, y
+and z [82]:
+                                                1
+                 R(x, y, z) =                                .                  (162)
+                                  x2 + y 2 + z 2 + x y z − 4
+The telescoper of the rational function (162) is actually an order-two linear differential
+operator L2
+      L2 =     2 + x + (3 x2 + 14 x − 8) · Dx + x · (x + 8) · (x − 1) · Dx2 ,               (163)
+which has the pullbacked hypergeometric solution†:
+      1          1 2           27 x             2           1 2             27 x2 
+          · 2 F1 [ , ], [1],         3
+                                          = −          · 2 F1 [ , ], [1], −
+   x +2           3 3         (x + 2)           x −4           3 3           (x − 4)3
+                                                −1/4
+           = (x + 2) · (x3 + 6 x2 − 12 x + 8)                                       (164)
+                              1 5              1728 · x3 · (x + 8) · (x − 1)2 
+                     × 2 F1 [ ,       ], [1],
+                               12 12          (x + 2)3 · (x3 + 6 x2 − 12 x + 8)3
+                                                     −1/4
+            = 2 · (x − 4) · ((x3 + 12 x2 + 48 x − 64)                             (165)
+                             1 5                 1728 · x6 · (x − 1) · (x + 8)2    
+                     × 2 F1 [ ,      ], [1], −                                        .
+                              12 12            (x − 4)3 · (x3 + 12 x2 + 48 x − 64)3
+
+     Remark: Note that the two Hauptmoduls in (164) and (165) are related by the
+involution x ←→ −8/x. This symmetry of the problem corresponds to the fact that
+the order-two telescoper L2 is simply conjugated to its pullback by x −→ −8/x.
+    Eliminating z = p/x/y in the denominator of (162) gives the genus-four
+algebraic curve:
+                  x4 y 2 + x2 y 4 + (p − 4) · x2 y 2 + p2 = 0.                              (166)
+The question is to see whether the Jacobian of this genus-four algebraic curve (166)
+could also correspond to a split Jacobian, with a j-invariant corresponding to the
+Hauptmoduls in (164) or (165).
+
+     More generally the symmetric rational function in three variables x, y and z [82]:
+                                                         1
+                    R(x, y, z) =                                         ,                  (167)
+                                        x2 + y 2 + z 2       + xyz + c
+† Note the emergence of the pullback −27 x2 /(x − 4)3 that we already saw in (68) and in (75).
+Algebraic Geometry approach of Diagonals                                                       30
+
+which takes into account the other Picard-Hitchin cases‡ (0, 0, 0, 4), (0, 0, 0, −4),
+(0, 0, 0, 32), also has an order-two telescoper which has a simple pullbacked
+hypergeometric solution:
+            1          1 2            27 x2 
+                · 2 F1 [ , ], [1], −                                                  (168)
+          x +c          3 3          (x + c)3
+                                    1 7            1728 · x6 · p3 (x) 
+               = p6 (x)−1/6 · 2 F1 [ ,      ], [1],
+                                      12 12              p6 (x)2
+                                                   1 5              1728 · x6 · p3 (x) 
+               = (x + c)−1/4 · q3 (x)−1/4 · 2 F1 [ ,       ], [1], −                     ,
+                                                    12 12            (x + c)3 · q3 (x)3
+where†:
+        p3 (x) = x3 + 3 · (c + 8) · x2 + 3 · c2 · x + c3 ,
+        q3 (x) = x3 + 3 · (c + 9) · x2 + 3 · c2 · x + c3 ,
+        p6 (x) = x6 + 6 · (c + 6) · x5 + (216 + 108 c + 15 c2 ) · x4
+                 + (20 c + 108) · c2 · x3 + (15 c + 36) · c3 · x2 + 6 · c5 x + c6 .
+Eliminating z = p/x/y in the denominator of (162) gives the genus-four algebraic
+curve:
+                     x2 y 2 · (x2 + y 2 ) + (p + c) · x2 y 2 + p2 = 0.                      (169)
+Again, the question is to see whether the Jacobian of this genus-four algebraic curve
+(169) could also correspond to a split Jacobian, with a j-invariant corresponding to
+the Hauptmodul in (168).
+    Remark: Note after [82] that the value c = −4 is particular. It is such that
+the denominator
+                   f (x, y, z; c) = x2 + y 2 + z 2      + xyz      + c,                     (170)
+when transformed by the simple quadratic transformation
+                                                               
+             (x, y, z)    −→          2 − x2 , 2 − y 2 , 2 − z 2 ,                          (171)
+factorises nicely:
+                                    
+    f 2 − x2 , 2 − y 2 , 2 − z 2 ; −4 = f (x, y, z; −4) · f (−x, y, z; −4).                 (172)
+In other words we have an endomorphism of the Cayley cubic surface.
+
+6.4.1. Singular symmetric Fricke surface. Let us consider the rational function
+                                              1
+            R(x, y, z) =                                            .          (173)
+                         xyz + x2 + y 2 + z 2 + b · (x + y + z) + c
+The vanishing condition of the denominator of (173) is a symmetric Fricke surface
+which, according to Lemma 9 in [82], is singular for
+                      b2 − 8 b − 16 − 4 c = 0,                                              (174)
+‡ As well as the Markov cubic b1 = b2 = b3 = c = 0, Cayley’s nodal cubic b1 = b2 = b3 = 0, c =
+−4, and Clebsch diagonal cubic b1 = b2 = b3 = 0, c = −20 cases.
+† The values c = 0 and c = −4 are the only values such that the discriminant in x of p3 (x) can be
+zero.
+Algebraic Geometry approach of Diagonals                                                           31
+
+and:
+                    4 b3 − 3 b2 − 6 b c + c2 + 4 c = 0.                                        (175)
+For instance, for b = −8, the first condition (174) gives c = 28 (i.e. Manin’s case)
+and the second condition (175) gives c = 28 and c = −80.
+     The calculation of the telescoper of (173) in the singular (b, c) = (−8, 28) case
+gives an (irreducible) order-four linear differential operator which is (non-trivially)
+homomorphic to its adjoint‡.
+
+6.5. Rational functions with N -Quadratic denominator.
+The calculations of subsection 6.3 can straightforwardly be generalised to N -
+quadratic equations, writing the N -quadratic (138) as
+                  A(x1 , x2 , · · · , xN −1 ) · x2N   + B(x1 , x2 , · · · , xN −1 ) · xN
+                                + C(x1 , x2 , · · · , xN −1 )   =    0,                        (176)
+and introducing the birational involution IN
+                                    
+     IN :       x1 , x2 , · · · , xN                                                           (177)
+                                                        C(x1 , x2 , · · · , xN −1 ) 1 
+                −→             x1 , x2 , · · · , xN −1 ,                            ·    .
+                                                         A(x1 , x2 , · · · xN −1 ) xN
+Similarly to subsection 6.3, we can introduce N involutive birational transformations
+Im and consider the products of two such involutive birational transformations
+Km,n = Im · In .          These Km,n ’s are (generically) infinite order birational
+transformations preserving the N − 2 variables that are not xm and xn .
+     Using such remarkable N variables algebraic varieties, with an infinite set of
+birational automorphisms, one can build rational functions of N + 1 variables, any of
+the parameter of the algebraic variety, becoming an arbitrary rational† function of the
+product p = x1 x2 · · · xN in order to build the denominator of the rational function.
+The telescopers of such rational functions is seen (experimentally using creative
+telescoping) to be of substantially smaller order than the one for rational functions
+where their denominators are, after reduction by p = x1 x2 · · · xN , associated with
+algebraic varieties of the “general type”.
+
+7. Telescopers of rational functions of several variables
+
+In our previous paper [16, 17], dedicated to Heun functions that are solutions
+of telescopers of simple rational functions of (most of the time) four variables,
+we have obtained many order-three telescopers having square of pullbacked 2 F1
+hypergeometric solutions. Recalling sections 4, 4.2, or even 5.3 in [17], it is
+natural to imagine, for these examples in [16, 17] yielding square of pullbacked 2 F1
+hypergeometric functions, a scenario where, after elimination of the fourth variable
+‡ The intertwiners are of order-two. The exterior square of that operator has a simple rational
+solution (x2 + 39 x − 168)/(x + 343)/x/(x − 8)2 /(x − 9). We have a similar result for (b, c) =
+(−8, −80), the exterior square of that operator having the rational solution p3 (x)/x/(x + 64)/(x −
+125)/q3 (x), where p3 (x) = x3 − 149 x2 + 34080 x − 3010560 and q3 (x) = x3 − 349 x2 + 38656 x −
+1032192.
+† Or even an arbitrary algebraic function of the product p = x1 x2 · · · xN , or a transcendent series
+analytic at p = 0.
+Algebraic Geometry approach of Diagonals                                                            32
+
+(w = p/x/y/z) in the denominator of the rational function of four variables, the
+corresponding algebraic surface S(x, y, z) = 0, in the remaining three variables,
+could be seen as K3 surface (63) which can be seen as associated with the product of
+two times the same elliptic curve, or other “Periods [36] of extremal rational surfaces”
+scenario. Some other cases of similar rather simple rational functions of four variables,
+yield order-two telescopers with pullbacked 2 F1 hypergeometric functions (but not
+square or products of pullbacked 2 F1 hypergeometric functions).
+     • Let us consider the rational function in four variables x, y, z, u:
+                                                   1
+             R(x, y, z, u) =                                             .         (178)
+                               1 + 3 y + z + 9 y z + 11 z 2 y + 3 u x
+The telescoper of this rational function of four variables is an order-two linear
+differential operator L2 which has the pullbacked hypergeometric solution:
+    (1 − 2592 x2 )−1/4                                                           (179)
+              1 5               419904 · x3 · (5 − 12 x − 19440 x2 + 2665872 x3) 
+       × 2 F1 [ ,      ], [1], −                                                   .
+               12 12                              (1 − 2592 x2)3
+The diagonal of (178) is the expansion of this pullbacked hypergeometric function
+(179):
+    1 + 648 x2 − 72900 x3 + 1224720 x4 − 330674400 x5 + 23370413220 x6                          (180)
+        − 1276733858400 x7 + 180019474034400 x8 − 12013427240614800 x9 + · · ·
+If one considers the intersection of the vanishing condition of the denominator of
+(178) with the hyperbola p = x y z u, eliminating for instance u = p/x/y/z in the
+vanishing condition of the denominator of (178), one gets a condition, independent of
+x, which corresponds to a genus-one curve
+                    11 y 2 z 3 + 9 y 2 z 2 + 3 y 2 z + yz 2 + yz + 3 p = 0.                     (181)
+The Hauptmodul of this elliptic curve (181) reads:
+                          419904 · p3 · (5 − 12 p − 19440 p2 + 2665872 p3)
+               H = −                                                       ,                    (182)
+                                           (1 − 2592 p2)3
+which corresponds precisely to the Hauptmodul pullback in (179).
+
+     • Let us, now, generalize the rational function (178) of four variables x, y, z, u,
+introducing the rational function of N + 3 variables x, y, z, u1 , u2 , · · · , uN :
+            R(x, y, z, u1 , u2 , · · · , uN )                                    (183)
+                                                   1
+                   =                                                          .
+                        1 + 3 y + z + 9 y z + 11 z 2 y + 3 x · u1 u2 · · · uN
+The telescoper of this rational function of N + 3 variables is the same order-two
+telescoper as for (178), which has the pullbacked hypergeometric solution (179). Again
+one can verify that the diagonal of (183) is the expansion (180) of the pullbacked
+hypergeometric function‡ (179). If one considers the intersection of the vanishing
+condition of the denominator of (183) with the hyperbola p = x y z u1 u2 · · · uN ,
+eliminating for instance uN = p/x/y/z/u1/ · · · /uN −1 in the vanishing condition
+‡ A pure algebraic geometer will probably consider this result as trivial from the computational point
+of view, saying that the variety is a fiber bundle over a family of elliptic curves with constant fiber
+(see also below).
+Algebraic Geometry approach of Diagonals                                               33
+
+of the denominator of (183), one gets again a condition, independent of x, which
+corresponds to a genus-one curve (181):
+                  11 y 2 z 3 + 9 y 2 z 2 + 3 y 2 z + yz 2 + yz + 3 p = 0.           (184)
+The Hauptmodul of this elliptic curve (184), or (181) reads again the Hauptmlodul
+(182) which corresponds precisely to the Hauptmodul pullback in (179).
+     Remark: Recalling subsections 2.1 and 2.2, one can consider a nine-parameters
+biquadratic in two variables, or a selected ten-parameters bicubic like (4), where the
+parameters are now functions of the product of N -variables p = x1 x2 · · · xN . This
+will yield an algebraic variety of N variables (that are not on the same footing) that
+will automatically be foliated in elliptic curves.
+     Simple other examples are displayed in Appendix G.3, and one sees
+(experimentally) that the Hauptmodul of the pullbacked 2 F1 hypergeometric functions
+can be seen as corresponding to some x → 0 limit of Hauptmoduls of the elliptic
+curves foliating the previous algebraic surface. In contrast with the other examples and
+results of this paper, we have no algebraic geometry interpretation of this experimental
+result yet.
+
+
+8. Conclusion
+
+We have shown that the results we had obtained on diagonals of nine and ten
+parameters families of rational functions, using creative telescoping yielding classical
+modular forms expressed as pullbacked 2 F1 hypergeometric functions [1, 2], can
+be obtained much more efficiently calculating the j-invariant of an elliptic curve
+canonically associated with the denominator of the rational functions. In the
+case where creative telescoping yields pullbacked 2 F1 hypergeometric functions, we
+generalize this result to other families of rational functions of three, and even more
+than three, variables, when the denominator can be associated with products of elliptic
+curves or foliation in terms of elliptic curves, or when the denominator is associated
+with a genus-two curve with a split Jacobian corresponding to products of elliptic
+curves.
+     We have seen different scenarii.          In the first cases, we have considered
+denominators corresponding to products of elliptic curves: in these cases the solutions
+of the telescoper were products of pullbacked 2 F1 hypergeometric functions. We have
+also considered denominators corresponding to genus-two curves with split Jacobians
+isogenous to products of two elliptic curves, and in these cases the solutions of the
+telescoper were sums of two pullbacked 2 F1 hypergeometric functions, sometimes one
+pullbacked 2 F1 hypergeometric function being enough to describe the two Galois-
+conjugate j-invariants (see 5.4). We also considered denominators corresponding to
+algebraic varieties with elliptic foliations, the Hauptmodul pullback in the pullbacked
+2 F1 hypergeometric functions emerging from a selected elliptic curve of the foliation
+(x = 0, see Appendix G.1, Appendix G.2). We also encountered denominators
+corresponding to algebraic manifolds with an infinite set of birational automorphisms
+and elliptic curves foliation yielding, no longer classical modular forms represented
+as pullbacked 2 F1 hypergeometric functions, but more general modular structures
+associated with selected linear differential operators like Calabi-Yau linear differential
+operators [49, 50] and their generalisations.
+Algebraic Geometry approach of Diagonals                                               34
+
+     The creative telescoping method on a rational function is a way to find the
+periods of an algebraic variety over all possible cycles‡. The fact that the solution
+of the telescoper corresponds to “Periods” [36] over all possible cycles is a simple
+consequence of the fact that creative telescoping corresponds to purely differential
+algebraic manipulations on the integrand independently of the cycles, thus being blind
+to analytical details. In this paper, we show that the final result emerging from
+differential algebra procedure (which can be cumbersome when the result depends
+on nine or ten parameters), can be obtained almost instantaneously from a more
+fundamental intrinsic pure algebraic geometry approach, calculating the j-invariant of
+some canonical elliptic curve. This corresponds to a shift Analysis → Differential
+Algebra → Algebraic Geometry. Ironically, algebraic geometry studies of more
+involved algebraic varieties than product of elliptic curves, foliation in elliptic curves
+(Calabi-Yau manifolds, ...) is often a tedious and/or difficult task (finding Igusa-
+Shiode invariants, ...), and formal calculations tools are not always available or user-
+friendly. For such involved algebraic varieties the creative telescoping may then
+become a simple and efficient tool to perform effective algebraic geometry studies.
+
+     Acknowledgments. J-M. M. would like to thank G. Christol for many
+enlightening discussions on diagonals of rational functions. J-M. M. would like to
+thank the School of Mathematics and Statistics of Melbourne University where part
+of this work has been performed. S. B. would like to thank the LPTMC and the
+CNRS for kind support. We thank Josef Schicho for providing the demonstration of
+the results of Appendix C. We would like to thank A. Bostan for useful discussions
+on creative telescoping. Y. A. and C.K. were supported by the Austrian Science Fund
+(FWF): F5011-N15. We thank the Research Institute for Symbolic Computation, for
+access to the RISC software packages. We thank M. Quaggetto for technical support.
+This work has been performed without any support of the ANR, the ERC or the MAE,
+or any PES of the CNRS.
+
+Appendix A. Diagonals of rational functions and Picard-Fuchs equations
+
+For simplicity let us consider a rational function of three variables. The diagonal of a
+rational function of three variables is obtained through its multi-Taylor expansion [18,
+19]
+                                  XXX
+                  R(x, y, z) =                 am, n, l · xm y n z l ,            (A.1)
+                                       m    n        l
+by extracting the ”diagonal” terms, i.e. the powers of the product p = xyz:
+                                       X
+                 Diag R(x, y, z) =           am, m, m · pm .                        (A.2)
+                                                 m
+Such diagonals are
+                  closely related to the integrals of rational functions. For example
+Diag R(x, y, z) is the constant term (in y, z) in the infinite expansion
+                  p               X
+               R     , y, z =              am, n, l · pm y n−m z l−m ,            (A.3)
+                  yz
+                                       m, n, l ≥ 0
+
+‡ Not only the vanishing cycles corresponding to diagonals of rational functions.
+Algebraic Geometry approach of Diagonals                                                            35
+
+which can be represented by the integral [34]
+                   1             p         dy  dz
+                         I I
+                       2
+                              R     , y, z      ∧ .                                             (A.4)
+                (2 π i)          yz           y   z
+The diagonal (A.2) is also the constant term (in y, z) of
+               p y               X
+              R , ,z =                    am, n, l · pm y n−m z l−n ,                           (A.5)
+                 y z
+                                       m, n, l ≥ 0
+
+wich is of the form
+                   1         Np (y, z) dy  dz
+                         I I
+                       2
+                                          ∧ ,                                                   (A.6)
+                (2 π i)      Dp (y, z) y   z
+where the numerator Np (y, z) and the denominator Dp (y, z) are polynomials. it is
+well-known that such integrals satisfy a linear differential equation with respect to
+p having rational functions in p as coefficients, called the Picard-Fuchs equation‡.
+the problem of determining such linear differential equations has been started by
+Griffiths [78] with the assumption that the variety Dp (y, z) = 0 is smooth, but
+later techniques were developed to include examples with singular points [34, 40].
+The linear differential equations (Gauss-Manin systems, telescopers) occuring in
+integrable models [15, 22, 23] are of order much larger than order two¶ and almost
+never correspond to smooth varieties. Creative telescoping† and more specifically
+the programs [3] corresponding to a fast approach to creative telescoping [42], are a
+powerfull way to find these linear differential operators annihilating these diagonal of
+rational functions in the cases emerging naturally in theoretical physics, integrable
+models, enumerative combinatorics, for which the order of the linear differential
+operators is quite large [15, 22, 23] and the variety Dp (y, z) = 0 is (most of the
+time) not a smooth one. All the pedagogical (but non-trivial) examples of telescopers
+displayed in this paper can be viewed by an algebraic geometer as a presentation of
+examples of families of varieties and their Picard-Fuchs equations.
+
+Appendix B. A simple example corresponding to planar elliptic curves
+obtained as intersection of quadrics
+
+Let us consider the rational function in three variables x, y and z
+                                            x y2
+                       R(x, y, z) =                  ,                                          (B.1)
+                                          D(x, y, z)
+where:
+          D(x, y, z) = 4 x4 · xyz + 16 y 2x2 + 16 xy 3 + 16 y 4 + 32 yx2 + 40 xy 2
+                      + 40 y 3 + 15 x2 + 25 yx + 41 y 2 + 40 y + 25,            (B.2)
+which corresponds (with p = x y z) to the elliptic curve
+         Cp (x, y) =      4 x4 · p + 16 y 2 x2 + 16 xy 3 + 16 y 4 + 32 yx2 + 40 xy 2
+                      + 40 y 3 + 15 x2 + 25 yx + 41 y 2 + 40 y + 25 =               0,          (B.3)
+‡ The order of this linear differential equation is generally equal to the rank of the algebraic deRham
+cohomology of Dp (y, z) = 0. For curves of genus g this rank is 2 g.
+¶ Since Felix Klein it is well-known that the Picard-Fuchs equation corresponding to the (Weierstrass)
+elliptic curve corresponds to the hypergeometric function 2 F1 ([1/12, 5/12], [1], 1/J).
+† For a detailed introduction to creative telescoping [35] see for instance [33].
+Algebraic Geometry approach of Diagonals                                            36
+
+corresponding to the intersection (elimination of u at z = 1) of the two quadrics
+     p · u2 + uz + x2 + y x + y 2 + z 2 = 0,        4 uy + 5 uz + 2 x2 = 0.      (B.4)
+The j-invariant of elliptic curve (B.3) reads:
+                                27 · (3523 + 10496 p)3
+       J =                                                           .           (B.5)
+               6724 · (2686976 p3 − 1614336 p2 + 4051257 p − 470096)
+The telescoper of the rational function (B.1) is an order-three linear differential
+operator which can be factorized as
+                                         41 x + 8     
+                 L 3 = L 2 · Dx +                       ,                    (B.6)
+                                      2 x · (41 x − 4)
+where the order-two linear differential operator L2 is homomorphic to an order-two
+linear differential operator Z2 such that
+       L2 · ρ(x) · X1 = Y1 · Z2             where:                               (B.7)
+                               5
+       ρ(x) =                                    ,
+              16 x · (41 x − 4) (6400 x − 11281)
+       X1 = (839680 x3 − 16606384 x2 − 6835099 x + 2350480) · Dx
+             + 656 · (2720 x2 − 9447 x − 2096),
+       Z2 = (2686976 x3 − 1614336 x2 + 4051257 x − 470096) (6400 x − 11281) · Dx2
+               + (34393292800 x3 − 101267079168 x2 + 36422648832 x           (B.8)
+               − 42693615817) · Dx + 1968 · (1638400 x2 − 6531584 x + 79633),
+where the order-two operator Z2 has the pullbacked 2 F1 hypergeometric solution
+                             −1/4        1 5            
+                3523 + 10496 x      · 2 F1 [ ,    ], [1], H ,                 (B.9)
+                                            12 12
+where the Hauptmodul H reads:
+                                  27 · (95457 − 262400 x)2
+                     H = 1 −                               ,                    (B.10)
+                                     (3523 + 10496 x)3
+which is nothing but the Hauptmodul associated to (B.5) (with, of course, p changed
+into x).
+
+Appendix C. Maximum number of parameters for families of planar
+elliptic curves.
+
+We have seen, in section 3, that the previous results on diagonals of nine or ten
+parameters families of rational functions of three variables being pullbacked 2 F1
+hypergeometric functions (and in fact classical modular forms) can actually be seen as
+corresponding to the (well-known in integrable models and integrable mappings) fact
+that the most general biquadratic corresponding to elliptic curves is a nine-parameters
+family and that the most general ternary cubic corresponding to elliptic curves is a
+ten-parameters family. One can, for instance recall page 238 of [85], which amounts to
+considering the collection of all cubic curves in CP2 with the homogeneous equation
+               a x3 + b x2 y + c x y 2 + d y 3 + e x2 z + f x z 2 + g y 2 z
+                        + h y z 2 + i z 3 + j x y z = 0,                         (C.1)
+Algebraic Geometry approach of Diagonals                                                        37
+
+and the associated problems of passing through nine given points. One can also recall
+the ternary cubics in [86, 87] and other problems of elliptic curves of high rank [88]
+(see the concept of Neron-Severy rank).
+     Since the rational functions of three variables we consider are essentially encoded
+by the denominator of these rational functions, and in the cases we have considered, the
+emergence of pullbacked 2 F1 hypergeometric functions (and in fact classical modular
+forms) corresponds to the fact that the intersection of these denominators with the
+hyperbola p = x y z corresponds to elliptic curves, one sees that these rational
+functions are essentially classified by the possible n-parameters families P (x, y) = 0
+of elliptic curves.
+     If one considers a polynomial
+                                   XX
+                     P (x, y) =             am,n · xm y n ,                         (C.2)
+                                       m     n
+with generic coefficients am,n ∈ C, then the genus of the algebraic curve defined by P
+is determined by the support supp(P ) = {(m, n) ∈ N2 : am,n 6= 0}. More precisely,
+the genus equals the number of interior integer lattice points inside the convex hull
+of supp(P ) [89] (see also the discussion in [90]). For example, the support of the
+ten-parameters family (12) consists of the following 10 points in N2 :
+
+             (0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)
+
+which form a right triangle of side length 3. Only one of these points is an interior
+point, namely (1, 2), hence the genus is 1.
+     Therefore we may ask: which integer lattice polytopes exist which have exactly
+one interior point and what is the largest such polytope? Not surprisingly, the answer
+is known: there are (up to transformations like translation, rotation, shearing) exactly
+16 different polytopes with a single interior point [91] (see also Figure 5, page 548
+in [92]), the above-mentioned right triangle being the one with the highest total
+number of lattice points.
+     This shows that there cannot be a family of elliptic curves with more than ten
+parameters.
+
+Appendix D. Monomial transformations preserving pullbacked
+hypergeometric results
+
+More generally, recalling subsection 4.2 in [2] and subsection 4.2 page 17 in [1], let us
+consider the monomial transformation
+           (x, y, z)  −→    M (x, y, z) = (xM , yM , zM )
+                                                                      
+                 = x · y · z A3 , xB1 · y B2 · z B3 , xC1 · y C2 · z C3 ,
+                     A1  A2
+                                                                                              (D.1)
+where the Ai ’s, Bi ’s and Ci ’s are positive integers such that A1 = A2 = A3 is
+excluded (as well as B1 = B2 = B3 as well as C1 = C2 = C3 ), and that the
+determinant of the 3 × 3 matrix [1, 2]
+                                           
+                            A1 B1 C1
+                                           
+                           A2 B2 C2  ,                                   (D.2)
+                                           
+                            A3 B3 C3
+Algebraic Geometry approach of Diagonals                                                              38
+
+is not equal to zero††, and that:
+               A1 + B1 + C1 = A2 + B2 + C2 = A3 + B3 + C3 .                                       (D.3)
+We will denote by n = Ai + Bi + Ci the integer† in these three equal sums (D.3).
+The condition (D.3) is introduced in order to impose that the product¶ of xM yM zM
+is an integer power of the product of x y z: xM yM zM = (x y z)n .
+     If we take a rational function R(x, y, z) in three variables and perform such a
+monomial transformation (D.1) (x, y, z) → M (x, y, z), on this rational function
+R(x, y, z), we get another rational function that we denote by R̃ = R(M (x, y, z)).
+Now the diagonal of R̃ is the diagonal of R(x, y, z) where we have changed x into
+xn :
+                                                      
+       Φ(x) = Diag R x, y, z ,              Diag R̃ x, y, z    = Φ(xn ).       (D.4)
+
+
+Appendix E. Telescopers of rational functions associated with a split
+Jacobian: the general case.
+
+Following calculations in subsection 5.3, we have seen that for arbitrary values of the
+parameter a and b = 3 + x, the Hauptmodul of one of the two elliptic curves of the
+split Jacobian reads (see eq. (106)):
+                                     108 · x3 · (x2 + 9 x + 27)3 · P22
+                          Hx =                                         ,                          (E.1)
+                                                    P43
+where:
+P2 = 4 x3 − (a − 6) · (a + 6) · x2 − 6 · (a + 6) · (a − 3) · x + (4 a + 15) · (a − 3)2 ,
+P4 = 12 x5 + (a2 + 180) · x4 + 6 · (2 a2 − 21 a + 180) · x3
+               + 27 · (2 a2 − 42 a + 135) · x2                                                     (E.2)
+                                                                                  2
+                        + 162 · (a − 3) · (2 a − 15) · x + 729 · (a − 3) .
+     Let us consider the telescoper of the rational function of three variables
+x y/Da (x, y, z) where the denominator Da (x, y, z) is Ca, b (x, y) given by (103)
+for b = 3 + x y z, namely (108). We have calculated this telescoper for an arbitrary
+value of the parameter a.
+     This telescoper is an order-four linear differential operator L4 which is actually
+the direct-sum of two order-two linear differential operators L4 = LCLM (L2 , M2 ) =
+L2 ⊕ M2 , these two order-two linear differential operators having respectively the head
+polynomials H(L2 ) and H(M2 ):
+                                                                                      
+    H(L2 ) = 4 · x · (x + 3)2 · a · x2 + 3 · (2 a − 15) · x + 3 · (4 a + 15) · (a − 3)
+                  × (x2 + 9 x + 27) · P22 ,                                                        (E.3)
+                                   
+    H(M2 ) = 4 · a · x + 3 · (a − 3) · P22 .                                                       (E.4)
+
+†† We want the rational function R̃ = R(M (x, y, z)) deduced from the monomial transformation
+(D.1) to remain a rational function of three variables and not of two, or one, variables.
+† Note a typo in the footnote 28 page 17 of [1] as well as in the second footnote page 18 in [2]. The
+sentence has been truncated. One should read: For n = 1, the 3 × 3 matrix (D.2) is stochastic and
+transformation (D.1) is a birational transformation if the determinant of the matrix (D.2) is ± 1.
+¶ Recall that taking the diagonal of a rational function of three variables extracts, in the multi-Taylor
+expansion, only the terms that are n-th power of the product x y z.
+Algebraic Geometry approach of Diagonals                                              39
+
+These two order-two linear differential operators cannot be homomorphic since they
+do not have exactly‡ the same singularities. In view of the x2 + 9 x + 27 term,
+we expect the order-two linear differential operator L2 to have a pullbacked 2 F1
+hypergeometric solution with a Hauptmodul (E.1), or, at least, related to (E.1) by
+some isogeny (modular correspondence) [61, 62].
+     Unfortunately the Maple command ”hypergeometricsols” of Mark van Hoeij [93]
+has not been able to find the pullbacked 2 F1 hypergeometric solution of L2 for values
+different from a = 3 and a = ∞. For a = ∞ we find the following pullbacked 2 F1
+hypergeometric solution for L2 :
+                         (x + 3)3         1/4
+             S =                                                                   (E.5)
+                    x3 + 9 x2 + 27 x + 3
+                           1 5                 1728 · x · (x2 + 9 x + 27)      
+                   × 2 F1 [ ,      ], [1],         3     3      2             3
+                                                                                 .
+                            12 12          (x + 3) · (x + 9 x + 27 x + 3)
+In the a = ∞ limit the Hauptmodul (E.1) reads:
+                                 1728 · x3 · (x2 + 9 x + 27)3
+                     H =                                         ,                 (E.6)
+                               (x + 9)3 · (x + 3)3 · (x2 + 27)3
+to be compared with the pullback in the pullbacked 2 F1 hypergeometric solution (E.5).
+This does not seem to match at first sight. In fact, we have a remarkable identity: the
+pullbacked 2 F1 hypergeometric solution (E.5) can also be written:
+                       (x + 3)3       1/4
+             S =                                                                   (E.7)
+                    x2 + 27) · (x + 9
+                           1 5               1728 x3 · (x2 + 9 x + 27)3 
+                   × 2 F1 [ ,      ], [1],                                  .
+                            12 12          (9 + x)3 · (3 + x)3 · (x2 + 27)3
+We have a modular correspondence between these two Hauptmoduls appearing in (E.5)
+and (E.7). The algebraic relation between these two Hauptmoduls corresponds to the
+mmodular equation:
+262144000000000 A3B 3 · (A + B) + 4096000000 A2B 2 · (27 A2 − 45946 AB + 27 B 2 )
+       + 15552000 · AB · (A + B) · (A2 + 241433 AB + B 2 )
+         + 729 · (A4 + B 4 ) − 779997924 · AB · (A2 + B 2 ) + 1886592284694 · A2 B 2
+           + 2811677184 · AB · (A + B) − 2176782336 · AB = 0,                      (E.8)
+which is a representation of τ → 3 τ where τ is the ratio of the periods.
+    In fact, we have been able to find the two pullbacked hypergeometric solutions of
+L2 and M2 . One can actually discover that the pullbacked hypergeometric solutions
+of L2 have the form
+          (x + 3)            1 5            108 · x3 · (x2 + 9 x + 27)3 · P22 
+                     · 2 F1  [   ,   ], [1],                                     , (E.9)
+        P
+          1/2
+              ·P
+                 1/4           12 12                        P43
+           2      4
+where the pullback in (E.9) is exactly the same Hauptmodul Hx as (E.1) corresponding
+to the j-invariant of the elliptic curve of the split Jacobian of the genus-two curve !!
+The pullbacked hypergeometric solutions of M2 reads:
+                    1
+           1/2
+                                                                                   (E.10)
+        P2 · (a − 9 − 3 x)1/4
+                 2
+                                                                               2
+                        1 5                  (a − 3) · (2 a2 + 6 a − 9) − 9 a x 
+                × 2 F1 [ ,       ], [1], 1 −                                        .
+                         12 12                        4 · (a2 − 9 − 3 x)3
+‡ They share, however, the singularities P2 = 0.
+Algebraic Geometry approach of Diagonals                                              40
+
+Note that this Hauptmodul in (E.10)
+                                                              2
+                             (a − 3) · (2 a2 + 6 a − 9) − 9 a x
+              H2 = 1 −                                            ,               (E.11)
+                                     4 · (a2 − 9 − 3 x)3
+is not expandable at x = 0. That way we finally find the second Hauptmodul
+corresponding to the second elliptic curve in the split Jacobian E1 × E2 . Note that, in
+terms of a and b this second j-invariant has a quite simple form:
+                                    256 · (a2 − 3 b)3
+                      j2 =                                    .                    (E.12)
+                            a2 b2 − 4 a3 − 4 b3 + 18 ab − 27
+     Let us denote A the first Hauptmodul (E.1) and B this last Hauptmodul in
+(E.10). For arbitrary values of the parameter a they are not related by a modular
+correspondence. The corresponding j-invariants must be seen as two independent† j-
+invariants. Of course, eliminating x one can find, for arbitrary values of the parameter
+a, some quite involved (non-symmetric) polynomial relation P (A, B) = 0 between
+these two Hauptmoduls. We have, however, rather simple relation for selected values
+of the parameter a, namely:
+                       27 · B 2 · (16 B 2 + 4 B + 7)3
+             A =                                      ,          for a = 3,       (E.13)
+                     (4 B − 1)3 · (4 B 2 + 19 B + 4)3
+
+                             B 2 · (4 B − 5)3
+                  A = −                       ,            for a = 0.             (E.14)
+                                (5 B − 4)3
+    Note that, in the a = ∞ limit, the second Hauptmodul (E.11) trivialises and
+becomes H2 = 0. The a = ∞ limit is, in fact, a bit tricky. The genus-two curve
+(103) becomes
+               4 · y 2 + α2 · (b2 x2 + 4 x3 + 2 b x + 1) · x2 = 0,                (E.15)
+where α = 1/a, a → ∞ (i.e. α → 0). Let us introduce Y = y/α = a · y (with
+a → ∞). The previous curve (E.15) becomes the elliptic curve
+                  4 · Y 2 + (b2 x2 + 4 x3 + 2 b x + 1) · x2 = 0,                  (E.16)
+with a j-invariant giving the Hauptmodul H = 1728/j:
+                             1728 · (b − 3) · (b2 + 3 b + 9)
+                     H =                                     ,                    (E.17)
+                                     b3 · (b3 − 24)3
+which, for b = 3 + x, gives exactly the Hauptmodul in (E.7), namely:
+                                   1728 · x · (x2 + 9 x + 27)
+                     Hx =                                         .               (E.18)
+                               (x + 3)3 · (x3 + 9 x2 + 27 x + 3)3
+In that a = ∞ limit, the genus-two curve (103) degenerates into a genus-one curve.
+As far as creative telescoping is concerned, this amounts to calculating the telescoper
+of the rational function
+                                         xy
+                                                                         .     (E.19)
+        4 · y + (3 + x y z) · x + 4 x3 + 2 · (3 + x y z) · x + 1 · x2
+             2                 2    2
+
+
+This telescoper is an order-three linear differential L3 which is the direct-sum L3 =
+Dx ⊕ L2 , where the order-two linear differential L2 is exactly the a = ∞ limit of the
+order-two linear differential operator L2 in the order-four linear differential operator
+† Emerging from the Igusa-Shiode invariants of the Jacobian.
+Algebraic Geometry approach of Diagonals                                                                             41
+
+L4 = LCLM (L2 , M2 ) = L2 ⊕ M2 , with head polynomial (E.3), and thus has (E.7)
+as a solution. With these calculations we see, quite clearly, how the split Jacobian,
+which is isogenous to the product of two elliptic curves, degenerates, in the a = ∞
+limit, into an elliptic curve.
+     Curiously, as a by-product of the calculation of the (non-symmetric) polynomial
+relation P (A, B) = 0 between these two Hauptmoduls, we find in the a = ∞ case,
+a (spurious) genus-zero algebraic symmetric artefact relation
+1953125 · A3 B 3 − 187500 · A2 B 2 · (A + B) + 375 · AB · (16 A2 − 4027 AB + 16 B 2 )
+          − 64 · (A + B) · (A2 + 1487 AB + B 2 ) + 110592 · AB = 0,          (E.20)
+which turns out to be the fundamental modular equation, parametrised by:
+                         1728 z                 1728 z 2
+                A =              ,     B  =              3.                                                     (E.21)
+                       (z + 16)3              (z + 256)
+
+Appendix F. Creative telescoping on rational functions of three variables
+associated with genus-two curves with split Jacobians: another example
+
+Let us consider the genus-two curve Cp (x, y) = 0 given in equation (5) of lemma 4
+of [63]:
+                    Cp (x, y) =                        x6 + x3 + p − y 2 .                                       (F.1)
+Let us introduce the rational function x y/D(x, y, z) where the denominator
+D(x, y, z) is given by:
+            D(x, y, z) = Cp = xyz (x, y) =                          x6 + x3 + x y z − y 2 .                      (F.2)
+The telescoper of this rational function is an order-two linear differential operator
+which has the two hypergeometric solutions
+                                  1 2 5            
+                     x−1/6 · 2 F1 [ , ], [ ], 4 x ,                             (F.3)
+                                   6 3 6
+which is a Puiseux series at x = 0 and:
+                                  1 2                   
+                     x−1/6 · 2 F1 [ , ], [1], 1 − 4 x .                         (F.4)
+                                   6 3
+These two hypergeometric solutions can be rewritten as‡
+                                 1 5             1728 
+                     A(x) · 2 F1 [ ,      ], [1],       .                       (F.5)
+                                  12 12            J
+where the j-invariant J, in the Hauptmodul 1728/J corresponds exactly to the degree-
+two elliptic subfields of the the split Jacobian of the genus-two curve.
+     Of course, if we change p into p → (1 − p)/4 in (F.1), the telescoper of the
+rational function x y/D(x, y, z) where the denominator D(x, y, z) is given by
+                                                           1 − x y z 
+        D(x, y, z) = Cp = xyz (x, y) = x6 + x3 +                        − y2,   (F.6)
+                                                               4
+is the order-two linear differential operator corresponding to the x → (1 − x)/4
+pullback of the previous one. It has the two hypergeometric solutions
+                                              1 2          
+                          (1 − x)−1/6 · 2 F1 [ , ], [1], x ,                    (F.7)
+                                                6 3
+                                                                                                           
+‡ The fact that   2 F1       [ 61 , 32 ], [1], z       can be rewritten as   2 F1
+                                                                                           1
+                                                                                        [ 12    5
+                                                                                             , 12 ], [1], H(z) where the
+Hauptmodul H(z) is solution of a quadratic equation is given in equation (H.16) of Appendix H
+of [17].
+Algebraic Geometry approach of Diagonals                                                          42
+
+and:
+                                          1 2 5             
+                       (1 − x)−1/6 · 2 F1 [ , ], [ ], 1 − x .                                  (F.8)
+                                           6 3 6
+The pullbacked hypergeometric solution (F.7) can also be written
+                     1 2                          1 5                  
+  (1 − x)−1/6 · 2 F1 [ , ], [1], x = A(x) · 2 F1 [ ,         ], [1], H(x) ,                    (F.9)
+                      6 3                             12 12
+where H(x) reads
+                  1458 − 1215 x + 125 x2            (27 − 11 x) · (27 − 25 x)
+H(x) = 4 · x ·                            + 8· x· √                           ,              (F.10)
+                       (25 x − 9)3                      1 − x · (9 − 25 x)3
+and where A(x) reads:
+                               81 1/8  5 · (1 − x)1/2 − 4 1/8
+     A(x) = (1 − x)−5/24 ·                   ·                          .                    (F.11)
+                                9 − 25 x        5 · (1 − x)1/2 + 4
+
+Appendix G. Telescopers of rational functions of several variables: some
+examples
+
+Appendix G.1. Telescopers of rational functions of several variables: a second
+example with four variables
+Let us now consider the rational function in four variables x, y, z, u:
+    R(x, y, z, u) =                                                              (G.1)
+                                                1
+                                                                                     .
+            1 + 9 x + 3 y + z + 9 y z + 3 u x + 2 x y + 5 x z + 7 x2 y + 11 z 2 y
+The telescoper of this rational function of four variables is the same order-two linear
+differential operator L2 as for the telescoper of (178). It has the same pullbacked
+hypergeometric solution (179).
+     Performing the intersection of the codimension-one algebraic variety
+       1 + 9 x + 3 y + z + 3 u x + 9 y z + 2 x y + 5 x z + 7 x2 y + 11 z 2 y = 0,
+corresponding to the denominator of (G.1), with the hyperbolae p = x y z u amounts
+to eliminating, for instance u (writing u = p/x/y/z). This gives Pu = 0 where Pu
+reads:
+             Pu = 7 x2 y 2 z + 11 y 2 z 3 + 2 xy 2 z + 5 xyz 2 + 9 y 2 z 2
+                          + 9 xyz + 3 y 2 z + yz 2 + yz + 3 p.                  (G.2)
+Assuming x to be constant† the previous condition Pu (y, z) = 0 is an algebraic
+curve. Calculating its genus, one finds immediately that it is genus-one. Calculating
+its j-invariant, one finds
+                               N3
+         J = −                                              where:              (G.3)
+                  27 · p3 · (7x2 + 2x + 3)2 · D
+        N = 81 · (280 p + 81) · x4 + 36 (376 p + 81) · x3
+                          − 18 · (1848 p2 + 292 p − 27) · x2
+                             − 36 · (264 p2 + 20 p − 1) · x − 2592 p2 + 1,
+† If one assumes z to be constant, the previous condition Pu (y, z) = 0 becomes a genus-zero curve.
+If one assumes y to be constant, the previous condition Pu (y, z) = 0 is again a genus-one curve, but
+the corresponding Hauptmodul, which depends on y is not simply related to (G.5) for any selected
+value of y.
+Algebraic Geometry approach of Diagonals                                                       43
+
+and where:
+          D = 70875 · (35 p + 9) · x8 + 97200 · (35 p + 8) · x7
+             + 270 · (38655 p + 9047) · x6 + 4 · (2000295 p + 393278) · x5
+                  − (21704760 p2 + 1329219 p − 446680) · x4
+                      − 36 · 332112 p2 + 28965 p − 1888 · x3
+                                                       
+                                                                                           (G.4)
+                                        3               2                        2
+                      + 2 · (8049888 p − 864324 p − 70038 p + 2903) · x
+                        + 24 · (191664 p3 − 16218 p2 − 246 p + 11) · x
+                                  + 2665872 p3 − 19440 p2 − 12 p + 5.
+In the x → 0 limit of the Hauptmodul Hp,x = 1728/J, one finds:
+                       419904 · p3 · (5 − 12 p − 19440 p2 + 2665872 p3))
+             Hp = −                                                      .                 (G.5)
+                                         (1 − 2592 p2)3
+which actually corresponds to the Hauptmodul in (179).
+
+Appendix G.2. Telescopers of rational functions of several variables: a third example
+with four variables
+Let us consider the rational function in four variables x, y, z, u:
+   R(x, y, z, u) =                                                                         (G.6)
+                                          1
+                                                                                               ,
+          1 + 3 y + z + 9 y z + 11 z 2 y + 3 u x            + x · P1 (y, z) + x2 · P2 (y, z)
+where P1 (y, z) and P2 (y, z) are the two simple polynomials P1 (y, z) = y 2 z 2 and
+P2 (y, z) = y 3 . The telescoper of this rational function of four variables is the same
+order-two linear differential operator L2 as for the telescoper of (178). It has the
+same pullbacked hypergeometric solution (179). Actually the diagonal of the rational
+function (178) is the expansion (180) of the pullbacked hypergeometric function (179).
+For P1 (y, z) = y 2 z 2 and P2 (y, z) = y 3 the elimination of u = p/x/y/z in the
+vanishing condition of the denominator (G.6) gives the algebraic curve:
+   x2 y 4 z + x y 3 z 3 + 11 y 2 z 3 + 9 y 2 z 2 + 3 y 2 z + y z 2 + y z + 3 p = 0.        (G.7)
+For x fixed (and of course p fixed) this algebraic curve (G.7) is a genus-five curve, but
+in the x → 0 limit it reduces to the same genus-one curve as for the first example
+(178), namely:
+               11 y 2 z 3 + 9 y 2 z 2 + 3 y 2 z + y z 2 + y z + 3 p = 0.                   (G.8)
+which corresponds to the Hauptmodul (G.5).
+    The generalisation of this result is straightforward. Let us consider the rational
+function in four variables x, y, z and u
+        R(x, y, z, u) =                                                           (G.9)
+                                               1
+                                                                              ,
+                  1 + 3 y + z + 9 y z + 11 z 2 y + 3 u x + x · P (x, y, z)
+where P (x, y, z) is an arbitrary polynomial of the three variables x, y and z. On a
+large set of examples one verifies that the diagonal of (G.9) is actually the expansion
+(180) of the pullbacked hypergeometric function (179):
+    1 + 648 x2 − 72900 x3 + 1224720 x4 − 330674400 x5 + 23370413220 x6                    (G.10)
+                           7                        8                                9
+       − 1276733858400 x + 180019474034400 x − 12013427240614800 x                       + ···
+Algebraic Geometry approach of Diagonals                                                44
+
+However, as far as creative telescoping calculations are concerned the telescoper
+corresponding to different polynomials P (x, y, z) becomes quickly a quite large non-
+minimal linear differential operator. For instance, even for the simple polynomial
+P (x, y, z) = x + y, one obtains a quite large order-ten telescoper. Of course, since
+this telescoper has the pullbacked hypergeometric function (179) as a solution, it is not
+minimal, it is rightdivisible by the order-two linear differential operator having (179) as
+a solution. It is straightforward to see that the previous elimination of u = p/x/y/z
+in the vanishing condition of the denominator (G.9) gives an algebraic curve†
+    11 y 2 z 3 + 9 y 2 z 2 + 3 y 2 z + y z 2 + y z + 3 p + y z · P (x, y, z) = 0.   (G.11)
+which reduces again, in the x → 0 limit, to the same genus-one curve (G.8).
+    With that general example (G.9) we see that there is an infinite set of rational
+functions depending on an arbitrary polynomials P (x, y, z) of three variables which
+diagonals are a pullbacked 2 F1 hypergeometric solution.
+
+Appendix G.3. Telescopers of rational functions of several variables: some examples
+More generally we find that the diagonal of the rational function in x, y, z, u
+R(x, y, z, u) =                                                              (G.12)
+                                         1
+                                                                                    ,
+a + b1 y + c1 /y + b2 z + c2 /z + d1 y z + e1 y/z + f1 z/y + g1 u x + xN · P (y, z)
+gives, for every integer N ≥ 1, a telescoper independent of the arbitrary polynomial
+P (y, z), namely the same telescoper that the rational function of x, y, z, u
+     R(x, y, z, u) =                                                                (G.13)
+                                               1
+                                                                                  .
+              a + b1 y + c1 /y + b2 z + c2 /z + d1 y z + e1 y/z + f1 z/y + g1 u x
+The telescoper annihilates the pullbacked hypergeometric function:
+                                      1 5            1728 
+                         −1/12
+                      DH       · 2 F1 [ ,     ], [1],       ,                   (G.14)
+                                       12 12           J
+where DH denotes the denominator of the Hauptmodul H = 1728/J and where the
+j-invariant J is the j-invariant of the elliptic curve corresponding to the x = 0 limit
+of
+                                      p 
+                         D x, y, z,           = 0,                              (G.15)
+                                      xyz
+namely the most general nine-parameters biquadratic B(y, z) = 0:
+d1 y 2 z 2 + b1 y 2 z + b2 y z 2 + a y z + e1 y 2 + f1 z 2 + c1 z + c2 y + g1 p = 0. (G.16)
+
+
+Appendix G.4. A simple u-extension of the bicubic case.
+Let us perform a similar “reversed engineering” with the (selected) ten-parameters
+bicubics like (12) that are elliptic curves. Let us consider one of these (selected)
+bicubic B(x, y):
+               B(x, y) = 2 x3 y 3 + 5 x2 y 3 + 3 x2 y 2
+                          + xy 3 + xy 2 + 3 y 3 + xy + 3 y 2 + 2 y + 5              (G.17)
+† Of arbitrary large genus for increasing degrees of the polynomial P (x, y, z).
+Algebraic Geometry approach of Diagonals                                                      45
+
+The bicubic equation B(x, y) + p = 0 is an elliptic curve. One can calculate its
+j-invariant and the corresponding Hauptmodul 1728/j:
+                                 p4 (p)
+          H = −1728                         3,             where:                      (G.18)
+                          (2424 p + 11305)
+          p4 (p) = 99015075 p4 + 1743092117 p3 + 11512110810 p2                        (G.19)
+                     + 33804556190 p + 37237506697.
+Let us now consider the rational function of four variables
+                                             x y2
+                  R(x, y, z, u) =                       .                              (G.20)
+                                     B(x, y) + u x y z
+Its telescoper is an order-two linear differential operator L2 with pullbacked 2 F1
+hypergeometric solutions
+                                1 5                       p4 (x)      
+    (2424 x + 11305)−1/4 · 2 F1 [ ,    ], [1], −1728                     ,
+                                 12 12               (2424 x + 11305)3
+ where:         p4 (x) = 99015075 x4 + 1743092117 x3 + 11512110810 x2                  (G.21)
+                        + 33804556190 x + 37237506697,
+which actually corresponds to the Hauptmodul (G.18) of the bicubic equation
+B(x, y) + p = 0.
+    Comment: if one considers, instead of (G.20), the rational function
+                                           xy
+                R(x, y, z, u) =                       ,                                (G.22)
+                                   B(x, y) + u x y z
+one finds an order-four telescoper which factorises into two order-two linear differential
+operators M4 = M2 · N2 , where N2 has algebraic functions solutions, and where M2
+is homomorphic to the previous order-two linear differential operator L2 .
+
+
+Appendix G.5. Another simple u-extension of the bicubic case.
+Let us consider the rational function in three variables
+       R(x, y, z) =                                                                    (G.23)
+                                               1
+                                                                                   .
+                1 + x + 2 y + 3 z + 2 y z + 5 x z + 7 x z + x2 y + y 2 z + 2 z 2 x
+If one substitute z = p/x/y in the rational function (G.23), one gets
+                               x y2
+             Rp (x, y) =                             where:                            (G.24)
+                             Bp (x, y)
+  Bp (x, y) =     2 p2 + y · (y 2 + 12 x + 2 y + 3) · p + x3 y 3 + x2 y 2 + 2 xy 3 + xy 2 .
+Let us now consider the rational function in four variables x, y, z and u which is
+Rp (x, y) given by (G.24) where p = x y z u:
+                                        x y2
+                                                                                      . (G.25)
+2 (x y z u)2 + y · (y 2 + 12 x + 2 y + 3) · x y z u + x3 y 3 + x2 y 2 + 2 xy 3 + xy 2
+The telescoper of the rational function in three variables (G.23), and the telescoper of
+the rational function of four variables (G.25), are actually equal, having the pullbacked
+Algebraic Geometry approach of Diagonals                                                 46
+
+2 F1 hypergeometric solution given by (5) in subsection 2.2. In this particular case the
+pullbacked 2 F1 hypergeometric solution reads
+         (1 − 64 x + 7552 x2 + 3600 x3)−1/4
+                       1 5                   1728 · x3 · p9 (x)        
+                × 2 F1 [ ,     ], [1],                                    ,        (G.26)
+                        12 12          (1 − 64 x + 7552 x2 + 3600 x3 )3
+where:
+   p9 (x) = 675 − 46908 x + 7579422 x2 − 256103188 x3 + 748623104 x4   (G.27)
+       − 1361870768 x + 554260968 x − 1071752256 x − 36904896 x − 314928 x9.
+                     5             6              7            8
+
+The Hauptmodul of the elliptic curve Bp (x, y) = 0 corresponds to the pullback in
+the pullbacked 2 F1 hypergeometric solution (G.26):
+                                        1728 · p3 · p9 (p)
+                         H =                                     .                 (G.28)
+                                 (1 − 64 p + 7552 p2 + 3600 p3)3
+
+Appendix G.6. One more simple u-extension of the bicubic case.
+Let us perform a similar “reversed engineering” with the (selected) ten-parameters
+bicubics like (12) that are elliptic curves. Let us recall the fact that the (selected)
+bicubic B(x, y) = 0 where B(x, y) reads:
+      B(x, y) = a x y 2 + b1 x2 y 2 + b2 x y 3 + b3 y + c1 y 2 + c2 px y + c3 x2 y 3
+                      + d1 x3 y 3 + d2 y 3 + d3 .                                  (G.29)
+is an elliptic curve. Let us consider the denominator of four variables x, y, z and u:
+                   D(x, y, z, u)) =    B(x, y) + u · x y z.                        (G.30)
+It is straightforward to see that, imposing that the product of the four variables
+x y z u = p is fixed, the elimination of the fourth variable u, by the substitution
+u = p/x/y/z, yields a bicubic B(x, y) + p = 0, which is an elliptic curve.
+Introducing the rational function of four variables
+                                                 x y2
+                        R(x, y, z, u)) =                 ,                     (G.31)
+                                          D(x, y, z, u))
+one finds that the telescoper of this rational function of four variables (G.31) is an
+order-two linear differential operator
+                                     1 5             
+                        A(x) · 2 F1 [ ,     ], [1], H                          (G.32)
+                                      12 12
+where the Hauptmodul H = 1728/j corresponds to the j-invariant of the elliptic
+curve B(x, y) + p = 0. Let us just give here a simple example.
+     The telescoper of (G.31) with
+     B(x, y) = 17xy 2 + x2 y 2 + 5xy 3 + 13y + y 2 + 7yx + x2 y 3 + 2x3 y 3 + y 3 + 3,
+is an order-two linear differential operator having as solution:
+          1                   1 5                 64 q4 (x)    
+                     · 2 F 1  [   ,   ], [1],                     ,   where:       (G.33)
+ (15373 + 1656 x)1/4            12 12         (15373 + 1656 x)3
+          q4 (x) = 1143420561541 − 475427554218 x + 67894132770 x2
+                  − 2161434807 x3 + 22211523 x4.
+The Hauptmodul appearing in this solution is, as it should, of the form 1728/j where
+j is the j-invariant of the bicubic B(x, y) + p = 0.
+Algebraic Geometry approach of Diagonals                                           47
+
+Appendix G.7. A simpler u-extension.
+The telescoper of the rational function
+                                                 1
+             R(x, y, z, u) =                                          ,        (G.34)
+                               1 + 2 y + 3 z + 5 yz + 4 y 2 z + 3 x u
+or the telescoper of the rational function
+   R(x, y, z, u)
+                                             1
+         =                                                                 ,   (G.35)
+              1 + 2 y + 3 z + 5 yz + 4 y 2 z + 3 xu + (α + β z + γ y) · xn
+for n = 1, 2, · · · , 5, · · · , are identical (whatever the values of α, β, γ).
+This telescoper is an order-two linear differential operator with the pullbacked
+hypergeometric solution:
+     (1 + 312 x − 1584 x2 )−1/4                                               (G.36)
+                                             3           3         2
+                   1 5             5038848 x · (13248 x + 2928 x + 368 x + 1) 
+            × 2 F1 [ ,      ], [1],                                              .
+                    12 12                      (1584 x2 − 312 x − 1)3
+One can verify that the diagonals of the rational functions (G.34) and (G.35) are
+actually equal and correspond to the expansion of the pullbacked hypergeometric
+solution (G.36):
+       1 − 78 x + 15606 x2 − 3888540 x3 + 1069866630 x4 − 311621002308 x5
+               + 94190901642684 x6 − 29220290149904568 x7 + · · ·       (G.37)
+    The elimination of u, with u = p/x/y/z in the vanishing condition of the
+denominator of (G.34) gives the elliptic curve
+                   4 y 3 z 2 + 5 y 2 z 2 + 2 y 2 z + 3 yz 2 + yz + 3 p = 0,    (G.38)
+which has a j-invariant yielding the Hauptmodul
+                           5038848 p3 · (13248 p3 + 2928 p2 + 368 p + 1)
+                   H =                                                   ,     (G.39)
+                                       1584 p2 − 312 p − 1)3
+which is precisely the pullback in (G.36).
+
+    Remark: note that the telescoper of
+                                                    1
+ R(x, y, z, u) =                                                           ,    (G.40)
+                    1    + 2 y + 3 z + 5 yz + 4 y 2 z
+                                                 + 3 xu + 11 z x2 + 7 y x
+is a pretty large order-seven linear differential operator, however, this operator is
+not the minimal order operator. The minimal order linear differential operator for
+the diagonal of (G.40) is actually the previous order-two linear differential operator
+having the pullbacked hypergeometric solution (G.36). One can verify directly that the
+diagonal of (G.40) is actually the expansion (G.37) for the pullbacked hypergeometric
+solution (G.36).
+
+Appendix G.8. Examples with five, six, ... variables.
+Let us generalise the four variables rational function (G.13) introducing the five and
+six variables rational functions
+     R(x, y, z, u, v) =                                                        (G.41)
+                                               1
+                                                                                   ,
+             a + b1 y + c1 /y + b2 z + c2 /z + d1 y z + e1 y/z + f1 z/y + g1 u v x
+Algebraic Geometry approach of Diagonals                                                              48
+
+and
+      R(x, y, z, u, v, w) =                                                     (G.42)
+                                               1
+                                                                                    .
+            a + b1 y + c1 /y + b2 z + c2 /z + d1 y z + e1 y/z + f1 z/y + g1 u v w x
+Their telescopers are the same as the telescoper of (G.13) which annihilates the
+pullbacked hypergeometric function (G.15) which Hauptmodul is associated with the
+elliptic (biquadratic) curve (G.16).
+
+References
+ [1] Y. Abdelaziz, S. Boukraa, C. Koutschan, J-M. Maillard, Diagonals of rational functions,
+        pullbacked 2 F1 hypergeometric functions and modular forms, J. Phys. A 51, Number 45
+        (2018) 455201 (30 pages)
+ [2] Y. Abdelaziz, S. Boukraa, C. Koutschan, J-M. Maillard, Diagonals of rational functions,
+        pullbacked 2 F1 hypergeometric functions and modular forms (unabridged version),
+        arXiv:1805.04711v1[math-ph] (2018)
+ [3] HolonomicFunctions Package version 1.7.1 (09-Oct-2013) written by Christoph Koutschan,
+        Copyright 2007-2013, Research Institute for Symbolic Computation (RISC), Johannes Kepler
+        University, Linz, Austria
+ [4] G. Christol, 1984 Diagonales de fractions rationnelles et équations différentielles Study group on
+        ultrametric analysis, 10th year: 1982/83, No. 2, Exp. No. 18 (Paris: Inst. Henri Poincaré)
+        pp 1–10 http://archive.numdam.org/article/GAU_1982-1983__10_2_A4_0.pdf
+ [5] G. Christol, 1985 Diagonales de fractions rationnelles et équations de Picard-Fuchs Study group
+        on ultrametric analysis, 12th year, 1984/85, No. 1, Exp. No. 13 (Paris: Secrétariat Math.)
+        pp 1–12 http://archive.numdam.org/article/GAU_1984-1985__12_1_A8_0.pdf
+ [6] G. Christol, 1988 Diagonales de fractions rationnelles Séminaire de Théorie des Nombres, Paris
+        1986–87 (Progr. Math. vol 75) (Boston, MA: Birkhäuser Boston) pp. 65-90
+ [7] G. Christol. 1990 Globally bounded solutions of differential equations, Analytic number
+        theory (Tokyo, 1988) (Lecture Notes in Math. 1434 (Berlin: Springer) pp. 45-64
+        http://dx.doi.org/10.1007/BFb0097124
+ [8] L. Lipshitz and A J van der Poorten, 1990 Rational functions, diagonals, automata and
+        arithmetic Number theory (Banff, AB, 1988) (Berlin: de Gruyter) pp. 339-358
+ [9] L. Lipshitz, 1988 The diagonal of a D-finite power series is D-finite J. Algebra 113 373–378
+        http://dx.doi.org/10.1016/0021-8693(88)90166-4
+[10] J. Denef and L. Lipshitz, 1987 Algebraic power series and diagonals J. Number Theory 26 46–67
+        http://dx.doi.org/10.1016/0022-314X(87)90095-3
+[11] A. Bostan, S. Boukraa, J-M. Maillard, J-A. Weil, Diagonal of rational functions and selected
+        differential Galois groups, (2015), J. Phys. A 48: Math. Theor. 504001 (29 pages)
+        arXiv:1507.03227v2 [math-ph]
+[12] M L. Glasser and A J. Guttmann, 1994 Lattice Green function (at 0) for the 4D hypercubic
+        lattice J. Phys. A 27 7011–7014, http://arxiv.org/abs/cond-mat/9408097
+[13] A J. Guttmann, 2010 Lattice Green’s functions in all dimensions J. Phys. A 43 305205, 26,
+        http://arxiv.org/abs/1004.1435
+[14] N. Zenine, S. Hassani, J-M. Maillard, Lattice Green Functions: the seven-dimensional
+        face-centred cubic lattice, (2015), J. Phys. A 48: Math. Theor 035205 (18 pages)
+        arXiv:1409.8615v1 [math-ph]
+[15] S. Hassani, C. Koutschan, J-M. Maillard and N. Zenine, Lattice Green Functions: the d-
+        dimensional face-centred cubic lattice, d = 8, 9, 10, 11, 12, (2016), J. Phys. A 49: Math.
+        Theor 164003 (30 pages) arXiv:1601.05657v2 [math-ph]
+[16] Y. Abdelaziz, S. Boukraa, C. Koutschan and J-M. Maillard, Heun functions and diagonals of
+        rational functions, 2020 J. Phys. A 53: Math. Theor. 075206 (24 pages).
+[17] Y. Abdelaziz, S. Boukraa, C. Koutschan and J-M. Maillard, Heun functions and diagonals of
+        rational functions (unabridged version), (2019), https://arxiv.org/abs/1910.10761
+[18] A. Bostan, S. Boukraa, G. Christol, S. Hassani, J-M. Maillard, Ising n-fold integrals as diagonals
+        of rational functions and integrality of series expansions, (2013), J. Phys. A 46: Math. Theor.
+        185202 (44 pages), http://arxiv.org/abs/1211.6645v2
+[19] A. Bostan, S. Boukraa, G. Christol, S. Hassani and J-M. Maillard, Ising n-fold integrals
+Algebraic Geometry approach of Diagonals                                                               49
+
+        as diagonals of rational functions and integrality of series expansions: integrality versus
+        modularity Preprint, http://arxiv.org/abs/1211.6031
+[20] M. Assis, S. Boukraa, S. Hassani, M. van Hoeij, J-M. Maillard and B M. McCoy, 2012 Diagonal
+        Ising susceptibility: elliptic integrals, modular forms and Calabi-Yau equations J. Phys. A
+        45 075205, 32 http://arxiv.org/abs/1110.1705
+[21] S. Boukraa, S. Hassani, J-M. Maillard, J-A. Weil, Differential algebra on lattice Green functions
+        and Calabi-Yau operators, (2014), J. Phys. A 48: Math. Theor. 095203 (37 pages)
+[22] A. Bostan, S. Boukraa, A-J. Guttmann, S. Hassani, I. Jensen, J-M. Maillard and N. Zenine,
+        2009 High order Fuchsian equations for the square lattice Ising model: χ̃(5) J. Phys. A 42
+        275209, 32, http://arxiv.org/abs/0904.1601
+[23] S. Boukraa, S. Hassani, I. Jensen, J-M. Maillard and N. Zenine, 2010 High-order
+        Fuchsian equations for the square lattice Ising model: χ(6) J. Phys. A 43 115201, 22,
+        http://arxiv.org/abs/0912.4968
+[24] S. Boukraa, S. Hassani, J-M. Maillard and N. Zenine, 2007 Singularities of n-fold integrals
+        of the Ising class and the theory of elliptic curves J. Phys. A 40 pp. 11713-11748,
+        http://arxiv.org/abs/0706.3367
+[25] M. Assis, M. van Hoeij, J-M. Maillard, The perimeter generating functions of three-choice,
+        imperfect, and one-punctured staircase polygons, (2016), J. Phys. A 49: Math. Theor.
+        214002 (29 pages), https://arxiv.org/abs/1602.00868
+[26] A. Bostan, P. Lairez and B. Salvy, Creative telescoping for rational functions using
+        the Griffiths-Dwork method, Proceedings ISSAC’13, pp. 93-100, ACM Press, 2013.
+        http://specfun.inria.fr/bostan/publications/BoLaSa13.pdf
+[27] S. Chen, M. Kauers and M.F. Singer, Telescopers for Rational and Algebraic Functions
+        via Residues, 2012, Proceeedings of the 37th International Symposium on Symbolic and
+        Algebraic Computation, ed. by Joris van der Hoeven and Mark van Hoeij, 2012 pp. 130-
+        137. https://arxiv.org/abs/1201.1954
+[28] K. Takeuchi, Commensurability classes of arithmetic triangle groups, J. Fac. Science Univ. Tokyo
+        Sec. IA. Math. 24, (1977) pp. 201-212.
+[29] J. Voight, Shimura curves of genus at most two, Math. Comp. 78 pp 1155-1172, (2009).
+[30] C. F. Doran and A. Malmendier, Calabi-Yau Manifols Realizing Symplectically Rigid
+        Monodromy Tuples, https://arxiv.org/pdf/1503.07500.pdf
+[31] A. Malmendier, T. Shaska, editors Higher Genus Curves in Mathematical Physics and
+        Arithmetic Geometry, Contemporary Mathematics, AMS Special Session Higher Genus
+        Curves and Fibrations in Mathematical Physics and Arithmetic Geometry January 2016.
+[32] R. S. Maier, (2009), On rationally parametrized modular equations, J. Ramanujan Math. Soc.
+        24 pp. 1-73 http://arxiv.org/abs/math/0611041
+[33] F. Chyzak, The ABC of Creative Telescoping - Algorithms, Bounds, Complexity, 2014,
+        https://hal.inria.fr/tel-01069831
+[34] Pierre Lairez, Périodes d’intégrales rationnelles: algorithmes et applications, Thèse de doctorat,
+        https://pierre.lairez.fr/these.pdf
+[35] D. Zeilberger, The Method of Creative Telescoping, J. Symbolic Computation (1991) 11, pp.
+        195-204
+[36] M.       Kontsevich        and       D.      Zagier,       Periods,       IHES/M/01/22         2001,
+        https://www.maths.ed.ac.uk/~ v1ranick/papers/kontzagi.pdf
+[37] J. I. Igusa, Abstract vanishing cycle theory, Proc. Japan Acad., 34, (1958) pp. 589-593.
+[38] Deligne, Intégration sur un cycle évanescent, (1983), Inventiones Math. 76, 1-29-1-43, Springer-
+        Verlag.
+[39] G. Christol, Diagonales de fractions rationnelles et équations de Picard-Fuchs, (1984), Groupe
+        de travail d’analyse ultramÃ©trique, Tome 12 (1984-1985) no. 1, ExposÃ© no. 13, 12 p.
+        http://www.numdam.org/item/GAU_1984-1985__12_1_A8_0/
+[40] P. Lairez, Computing periods of rational integrals, Mathematics of Computation, 85, Number
+        300, pp. 1719-1752 and arXiv:1404.5069v3 [cs.SC]
+[41] F. Chyzak, An extension of Zeilberger’s fast algorithm to general holonomic functions, Discrete
+        Math. 217 1-3 (2000) Formal power series and algebraic combinatorics (Vienna 1997) pp.
+        115-134
+[42] C. Koutschan, A fast approach to creative telescoping, Math. Comput. sci. 4, (2-3) pp. 259-266.
+[43] S. Boukraa and J-M. Maillard, Symmetries of lattice models in statistical mechanics and effective
+        algebraic geometry, J. Phys. I France, (1993) pp. 293-258.
+[44] M.P. Bellon, J-M. Maillard and C-M. Viallet, Quasi integrability of the sixteen-vertex model,
+        Phys. Letters B 281, (1992) pp. 315-319.
+[45] S. Boukraa, J-M. Maillard and G. Rollet, Determinantal identities on integrable mappings,
+Algebraic Geometry approach of Diagonals                                                         50
+
+        International Journal of Modern Physics B 8, (1994) pp. 2157-2201.
+[46] H. Knaff, E. Selder and K. Spindler, Explicit transformation of an intersection of qiadrics to
+        an elliptic curve in Weiertrass form, https://arxiv.org/pdf/1906.10230.pdf
+[47] M. Bronstein, T. Mudders and J-A. Weil, On Symmetric Powers of Differential Operators,
+        ISSAC ’97: Proceedings of the 1997 international symposium on Symbolic and algebraic
+        computation
+[48] S. Algreen, The Point of a Certain Fivefold over Finite Fields and the Twelfth Power of the
+        eta Function Finite Fields and Their applications 8, 18-33 (2002).
+[49] G. Almkvist, Ch. van Enckevort, D. van Straten and W. Zudilin, Tables of Calabi-Yau equations,
+        (2010), arXiv:math/0507430v2[math.AG]
+[50] D. van Straten, Calabi-Yau operators, (2017), arXiv:1704.00164v1[math.AG]
+[51] A. Bostan, S. Boukraa, S. Hassani, M. van Hoeij, J-M. Maillard, J-A. Weil, N. J. Zenine,
+        The Ising model: from elliptic curves to modular forms and Calabi-Yau equations, J.
+        Phys. A 44: Math. Theor. (2011) (43 pp) 045204 and arXiv:1007.69804v1[math-ph] and
+        hal-00684883,version1
+[52] A. Kumar, Hilbert Modular Surfaces for square discriminants and elliptic subfields of genus 2
+        function fields, Mathematical Sciences (2015) 2:24, Reserach in the mathematical Sciences, a
+        SpringerOpen Journal, arXiv:1412.2849v2[math.AG] (2016).
+[53] A. Kumar, Elliptic Fibrations on a Generic Jacobian Kummer Surface (2014),
+        arXiv:1105.1715v3[math.AG]
+[54] A. Kumar and R. Mukamel, Algebraic models and arithmetic geometry of Teichmüller curves
+        in genus two, https://arxiv.org/pdf/1406.7057.pdf
+[55] N. Elkies and A. Kumar, K3 surfaces and equations for Hilbert modular sur-
+        faces, Algebra and Number Theory 8 (2014), no. 10, 2297-2411.arXiv: 1209.3527
+        https://arxiv.org/pdf/1209.3527.pdf
+[56] R. M. Kuhn, Curves of genus 2 with split Jacobian (2014), Transactions of the American
+        Mathematical Society Vol. 307, No. 1 (May, 1988), pp. 41-49 Published by: American
+        Mathematical Society
+[57] A. Kumar and R. E. Mukamel, Real multiplication through explicit correspondences,
+        https://math.rice.edu/~ rm51/papers/correspondences.pdf
+[58] G. Shimura, Correspondances modulaires et les fonctions ζ de courbes algébriques, (1958)
+        Journal of the mathematical society of Japan, 10, pp. 1-28.
+[59] M. Eichler, Lectures on Modular Correspondences, Tata Institute of Fund. Research, 1957,
+        http://www.math.tifr.res.in/~ publ/ln/tifr09.pdf
+[60] R. Roy, Elliptic and Modular Functions from Gauss to Dedekind to Hecke, Cambridge University
+        Press, 2017
+[61] F. Klein, Zur [Systematik der] Theorie der ellitischen Modulfunctionen, Akad. Wiss. Münich,
+        1879, WA [348] pp. 169-178.
+[62] F. Klein and R. Fricke, (1890-1892), Vorlesungen über die Theorie der elliptischen
+        Modulfunktionen, vol 2, pp. 596-634.
+[63] T. Shaska, Genus 2 curves with (3,3)-split Jacobian and large automorphism group,
+        arXiv:math/0201008v1[math.AG], 1 Jan 2002.
+[64] T. Shaska, Genus 2 fields with degree 3 elliptic subfields, Forum Math. 16, (2004) pp. 263-280,
+        arXiv:math/0109155[math.AG]
+[65] T. Shaska and H. Völklein, Elliptic subfields and automorphisms of genus 2 function fields,
+        arXiv:math/0107142v1[math.AG], 19 Jul 2001.
+[66] K. Diarra, Solutions algébriques des équations isomonodromiques sur les courbes de genre 2,
+        Annales de la Faculté des Sciences de Toulouse, Mathématiques, Tome XXIV, (2015), p.39-
+        54.
+[67] E. Bedford, K. Kim, T. T. Truong, N. Abarenkova and J-M. Maillard, Degree Complexity of a
+        Family of Birational Maps, Math. Phys. Anal. Geom. Springer
+[68] J-Ch Anglès d’Auriac, J-M Maillard and C M Viallet, On the complexity of some birational
+        transformations, J. Phys. A 39: Math. Gen. (2006) pp. 3641-3654
+[69] J-M. Maillard, Automorphisms of algebraic varieties and Yang-Baxter equations, J. Math. Phys.
+        27, 2776, (1986), doi:10.1063/1.527303
+[70] M.P. Bellon, J-M. Maillard and C-M. Viallet, Infinite discrete symmetry group for the Yang-
+        Baxter equations: spin models, Phys. Lett. A 157 (1991) 343-353.
+[71] M.P. Bellon, J-M. Maillard and C-M. Viallet, Infinite discrete symmetry group for the Yang-
+        Baxter equations: vertex models, Phys. Lett. B 260 (1991) 87-100.
+[72] A. Corti, Polynomial bounds for the number of automorphisms of a surface of general type,
+        Ann. Sci. Ecole Norm. Sup. 24 (1991) pp. 113-137
+Algebraic Geometry approach of Diagonals                                                 51
+
+[73] E. Szabó, Bounding automorphism groups, Math. Ann. 304 (1996) pp. 801-811.
+[74] C.D. Hacon, J.McKernan and C. Xu, On the birational automorphisms of varieties of general
+        type, Annals of Mathematics 177, (2013) pp. 1077-1111 and arXiv:1011.1464v2 [math.AG]
+[75] Y. Abdelaziz, J-M. Maillard, Modular forms, Schwarzian conditions, and symmetries of
+        differential equations in physics, (2017), J. Phys. A 50: Math. Theor. 215203 (44 pages),
+        arXiv:1611.08493v3[math-ph]
+[76] M. F. Singer, Solving homogeneous linear differential equations in terms of second order linear
+        differential equations, Amer. J. Math. 107 (1985), no. 3, 663–696.
+[77] A. C. Person, Solving Homogeneous Linear Differential Equations of Order 4 in
+        Terms of Equations of Smaller Order, PhD thesis, Raleigh, North Carolina, 2002.
+        http://www.lib.ncsu.edu/resolver/1840.16/3059
+[78] P. A. Griffiths, On the periods of certain rational integrals I, II. Ann. of Math. (2) 90 (1969),
+        pp. 460-495 and pp. 496-541.
+[79] M. van Hoeij, Solving third order linear differential equations in terms of second order equations,
+        Proc. ISSAC’07, 355–360, ACM, 2007.
+[80] S. Boukraa, S. Hassani and J.-M. Maillard, Noetherian mappings, Physica D 185 (2003) pp.
+        3-44
+[81] R. Fricke and F. Klein, Vorlesungen über die Theorie der automorphen Funktionen. I, Druckund
+        Verlag von B. G. Teubner, Leipzig, 1897, p. 366
+[82] P. Boalch and R. Paluba, Symmetric cubic surfaces and G2 character varieties,
+        arXiv:1305.6594v2[math.AG]
+[83] S. Cantat and F. Loray, Holomorphic dynamics, PainlevÃ© VI equation and Character
+        Varieties, https://hal.archives-ouvertes.fr/hal-00186558v2
+[84] M. Mazzocco and R. Vidunas, Cubic and Quartic Transformations of the Sixth Painlev é
+        Equation in Terms of Riemann-Hilbert Correspondence, arXiv:1305.6594v2[math.AG]
+[85] J. H. Silverman and J. Tate, Rational Points on elliptic Curves, Undergraduate Texts in
+        PMathematics, Springer 1992
+[86] M. Sadek, Minimal genus one curves, Functiones et Approximatio, 46.1 (2012) 117-131,
+        arXiv:1002.0451v1[math.NT]
+[87] B. Poonen, An explicit algebraic family of genus-one curves violating the Hasse principle,
+        arXiv:math/9910124v1[math.NT]
+[88] N. Elkies, Three lectures on elliptic surfaces and curves of high rank, (2007) ,
+        arXiv:0709.2908v1[math.NT]
+[89] A. G. Khovanskii, Newton polyhedra and the genus of complete intersections, Funct. Anal. i
+        ego pril. English translation: Functional Anal. Appl., 12 (1978), 38-46.
+[90] https://mathoverflow.net/questions/16615/calculating-the-genus-of-a-curve-using-the
+        -newton-polygon
+[91] S. Rabinowitz, A census of convex lattice polygons with at most one interior lattice point, Ars
+        Combinatoria 28 (1989), pp. 83-96.
+[92] Josef Schicho, Simplification of surface parametrizations–a lattice polygon approach, Journal of
+        Symbolic Computation 36 (2003), pp. 535-554.
+[93] To         find        the       implementation          of        “hypergeometricsols”         see:
+        https://www.math.fsu.edu/~ hoeij/algorithms/Erdal/ https://www.math.fsu.edu/$~ $hoeij/maple.html
+        https://www.math.fsu.edu/$~ $hoeij/comparison-hypergeomsols
+

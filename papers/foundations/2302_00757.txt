@@ -1,0 +1,2753 @@
+arXiv:2302.00757v2 [math.NT] 8 May 2024
+
+
+
+
+                                               Apéry-like sequences defined by four-term recurrence
+                                                                      relations
+
+                                                                                 Shaun Cooper
+
+                                                                    Dedicated to the memory of Richard Askey
+
+
+                                                   Abstract. The Apéry numbers may be defined by a cubic three-term recur-
+                                                   rence relation, that is, a three-term relation where the coefficients are polyno-
+                                                   mials in the index of degree 3.
+                                                         In this work, we first provide a systematic review of Apéry numbers and
+                                                   other related sequences that satisfy quadratic or cubic three-term recurrence
+                                                   relations, and show how they are interrelated and how they may be classified.
+                                                   This leads to sequences defined by cubic k-term recurrence relations. The
+                                                   cases corresponding to k “ 2 in this framework lead to Ramanujan’s theo-
+                                                   ries of elliptic functions to alternative bases, while the cases corresponding to
+                                                   k “ 3 correspond to the Apéry, Domb, Almkvist–Zudilin numbers and other
+                                                   sequences that are well-studied.
+                                                         We conduct a detailed analysis for the case k “ 4. Some of the sequences
+                                                   that arise are new. Of particular interest are ten sequences that are said to
+                                                   be self-starting in the sense that a single initial condition is enough to start
+                                                   the recurrence relation. Of additional interest are ? two sequences which take
+                                                   values in Zris and two others with values in Zr 2s. Congruence properties
+                                                   and asymptotic expansions for the ten self-starting sequences are investigated
+                                                   and several conjectures are presented. For example, we conjecture that the
+                                                   integer-valued sequence defined by the recurrence relation
+                                                    pn ` 1q3 T pn ` 1q “ 2p2n ` 1qp5n2 ` 5n ` 2qT pnq
+                                                                           ´ 8np7n2 ` 1qT pn ´ 1q ` 22np2n ´ 1qpn ´ 1qT pn ´ 2q
+                                                   and initial condition T p0q “ 1 satisfies a Lucas congruence for every prime p.
+                                                   Moreover, the sequence is conjectured to satisfy the supercongruence
+                                                                T ppnq ” T pnq   pmod p2 q       for all positive integers n
+                                                   if p “ 2, 59 or 5581, and for no other primes p ă 104 .
+
+
+
+
+                                              2020 Mathematics Subject Classification. Primary 11F11, 33-02; Secondary 05A10, 11A07,
+                                          11B65, 11F20, 33C20.
+                                              Key words and phrases. Almkvist–Zudilin numbers, Apéry numbers, asymptotic expansion,
+                                          Clausen’s identity, diagonal coefficient, Domb numbers, genus zero, Lucas congruence, modular
+                                          form, multivariate Taylor expansion, Ramanujan’s alternative theories, self-starting sequence,
+                                          sporadic sequence, supercongruence, theta function identity.
+
+                                          Status: to appear in “Hypergeometric Functions and Their Generalizations”, Contempo-
+                                          rary Math., AMS.
+                                                                                             1
+2                                   SHAUN COOPER
+
+
+                                  1. Introduction
+    The Apéry numbers may be defined by the recurrence relation
+(1.1)       pn ` 1q3 Apn ` 1q “ p2n ` 1qp17n2 ` 17n ` 5qApnq ´ n3 Apn ´ 1q
+and initial condition Ap0q “ 1; the single initial condition is enough to start the
+recurrence, as can be seen by taking n “ 0 in (1.1). The Apéry numbers are famous
+for having been introduced and used by R. Apéry to prove that ζp3q is irrational,
+e.g., see [4] or [41]. An alternative formula for the Apéry numbers is the binomial
+sum
+                                       n ˆ ˙2 ˆ       ˙2
+                                      ÿ   n      n`k
+(1.2)                         Apnq “                     .
+                                      k“0
+                                          k        k
+
+This reveals that Apnq is always an integer, a fact not obvious from the recurrence
+relation (1.1). The method of creative telescoping can be used to show that the
+Apnq defined by the binomial sum (1.2) satisfy the recurrence relation (1.1). For
+example, using the computer algebra system Maple, and typing the commands:
+
+> with(sumtools):
+> sumrecursion(binomial(n,k)^2*binomial(n+k,n)^2, k, A(n));
+produces the recurrence relation
+        pn ´ 1q3 A pn ´ 2q ´ p2 n ´ 1q 17 n2 ´ 17 n ` 5 A pn ´ 1q ` A pnq n3
+                                      `                ˘
+
+that is equal to zero. Hence, we deduce (1.1) from (1.2). Conversely, there does not
+seem to be an algorithm for determining (1.2) from (1.1) apart from for searching
+a database.
+    It is a remarkable result of F. Beukers [7] (see also [16, Theorem 6.38]) that
+the Apéry numbers are parameterised by modular forms according to the formula
+                                                  ˜                                  ¸n
+           8                               8          8
+          ź   p1 ´ q 2j q7 p1 ´ q 3j q7   ÿ          ź    p1 ´ q j q12 p1 ´ q 6j q12
+(1.3)                                   “     Apnq q                                    ,
+          j“1
+               p1 ´ q j q5 p1 ´ q 6j q5   n“0        j“1
+                                                         p1 ´ q 2j q12 p1 ´ q 3j q12
+
+valid in a neighbourhood of q “ 0.
+    We briefly mention four other properties of the Apéry numbers. First, it has
+been shown by I. Gessel [23] that the Apéry numbers Apnq satisfy the Lucas con-
+gruences for every prime p. This means that for any positive integer n and for
+T pnq “ Apnq, the congruence
+(1.4)                  T pnq ” T pn0 qT pn1 q ¨ ¨ ¨ T pnr q pmod pq
+holds, where n “ n0 ` n1 p ` ¨ ¨ ¨ ` nr pr is the p-adic expansion of n in base p.
+    Second, the Apéry numbers have an asymptotic formula, stated without proof
+by A. van der Poorten [41] and attributed to H. Cohen, given by
+                                 1             ?
+(1.5)            Apnq „ 9{4          3{2
+                                         p1 ` 2q4n`2 as n Ñ 8.
+                          2 pπnq
+For a proof, see the work of M. Hirschhorn [26].
+    Third, it has been noted by various authors, e.g., [8], [12], [30], [38] that the
+Apéry numbers occur in several ways as diagonal coefficients of multivariate Taylor
+       APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                   3
+
+
+expansions. For example, A. Straub [38] showed that if
+                                        1
+                    p1 ´ x1 ´ x2 qp1 ´ x3 ´ x4 q ´ x1 x2 x3 x4
+                        8
+                        ÿ   ÿ8    8
+                                  ÿ    8
+                                       ÿ
+                    “                     cpn1 , n2 , n3 , n4 qxn1 1 xn2 2 xn3 3 xn4 4
+                        n1 “0 n2 “0 n3 “0 n4 “0
+
+then
+                                     ÿ1 ,n3 u ˆ
+                                  mintn
+                                              n1
+                                                   ˙ˆ ˙ˆ
+                                                     n3  n1 ` n2 ´ k
+                                                                     ˙ˆ
+                                                                       n3 ` n4 ´ k
+                                                                                   ˙
+        cpn1 , n2 , n3 , n4 q “                                                     .
+                                     k“0
+                                              k      k       n1            n3
+The diagonal coefficients are the coefficients cpn, n, n, nq and are given by
+                                         n ˆ ˙2 ˆ          ˙2
+                                        ÿ    n      2n ´ k
+                        cpn, n, n, nq “                       .
+                                        k“0
+                                             k         n
+Replacing k with n ´ k gives
+                                   n ˆ    ˙2 ˆ    ˙2    n ˆ ˙2 ˆ    ˙2
+                                  ÿ    n      n`k      ÿ   n    n`k
+              cpn, n, n, nq “                        “                 .
+                                  k“0
+                                      n´k      n       k“0
+                                                           k     n
+Hence by (1.2), the diagonal terms are the Apéry numbers. Further results have
+been given by O. Gorodetsky [24].
+    Finally, it was indicated by T. Sato [36] that the Apéry numbers can be used
+to produce series for 1{π, for example
+                                   8              ?              ? ˙12n
+         1 ´ ?               ? ¯ÿ
+                                           ˆ            ˙ˆ
+                                             1 3 5           1´ 5
+           “ 72 15 ´ 160 3            Apnq     ´     `n                 .
+         π                        n“0
+                                             2   20             2
+Such formulas have been investigated in detail by H. H. Chan and H. Verrill [11]
+and further in [16].
+     In view of the rich and varied properties of the Apéry numbers, there is interest
+in determining and classifying other sequences with similar properties. The goal of
+this work is to exhibit some new sequences that satisfy recurrence relations similar
+to (1.1). One significant difference is that some
+                                                ?of the new sequences are not integer-
+valued instead but take values in Zris or Zr 2s. The modular parameterisations
+are established, and Lucas type properties are conjectured. That leads to another
+significant difference in that some of the conjectured congruences are for certain
+primes.
+     This work is organised as follows. Sections 2, 3 and 4 are largely expository
+and aim to provide a summary of the known Apéry-like sequences along with their
+classification and interrelations. Thus, in Section 2 we review Zagier’s six sporadic
+sequences and their modular parameterisations. These sequences are integer-valued
+and are defined by a three-term recurrence relation with quadratic coefficients.
+Because the parameterising modular forms have weight one, we will also refer to
+Zagier’s sequences as the weight one examples.
+     In Section 3 we review the Apéry numbers along with other integer-valued
+sequences defined by three-term recurrence relations with cubic coefficients. This
+leads to a theorem of Almkvist, van Straten and Zudilin that places these sequences
+in one-to-one correspondence with Zagier’s sequences by means of a Clausen type
+identity involving the square of the generating function for the weight one sequences.
+4                                   SHAUN COOPER
+
+
+Because the parameterising modular forms have weight two, we will refer to these
+sequences as weight two examples. Key in understanding the connection between
+the weight one and weight two examples is the non-linear differential equation
+                                         1     2
+(1.6)                          D2 Z ´      pDZq “ HZ,
+                                        2Z
+where D is the differential operator
+                                                  d
+                                      D “ BX
+                                                 dX
+and where B 2 and H are polynomials in X. In Theorem 3.1 it will be shown
+that (1.6) can be used to write down a simple pk ` 1q-term recurrence relation for
+the coefficients T pnq in the expansion
+                                         8
+                                         ÿ
+(1.7)                              Z“         T pnqX n ,
+                                        n“0
+
+where k is the maximum of the degrees of B 2 and H. It will be shown further in
+Section 10 how parameters in the asymptotic expansion for T pnq can be obtained
+from the polynomials B 2 and H.
+     In Section 4 we analyse a modular parameterisation of Ramanujan in detail,
+and use (1.6) along with standard properties of theta functions to give a complete
+and direct proof without using the usual inversion formula for elliptic functions
+or Clausen’s formula. Ramanujan’s example is important because it provides a
+prototype for further modular parameterisations, and this leads to further Apéry-
+type sequences which are defined by recurrence relations involving two or more
+terms. A summary involving a large number of examples akin to Ramanujan’s
+prototype is provided in Tables 3 and 4. We indicate how six of the examples
+in Table 3 are related to Zagier’s weight one sequences by another Clausen type
+theorem of Chan, Tanigawa, Yang and Zudilin.
+     The sequences in Table 3 that satisfy four-term recurrence relations are studied
+in Sections 5–9. Sections 5, 6, 7 and 8 provide analyses of the sequences for levels 11,
+13, 14 and 15, respectively, and the remaining sequences are studied in Section 9.
+The sequences for levels 11, 14, 15 and 24 stand out in that they are self-starting,
+by which we mean that the single initial condition T p0q “ 1 is enough to start the
+recurrence relations. The self-starting sequences are conjectured to satisfy Lucas
+congruences. On the other hand, the non self-starting sequences appear not to
+satisfy Lucas congruences.
+     The level 13 sequence is analysed in detail in Section 6. It is neither self-starting
+nor integer valued but is shown to become integer-valued when multiplied by 4n .
+No conjectural congruences have been found for this sequence.
+     In Section 7, four sequences are obtained corresponding
+                                                          ?          to level 14, two of
+which are new. The new sequences take values in Zr 2s and are conjectured to
+satisfy Lucas congruences for certain primes p.
+     The level 15 sequences are studied on Section 8. Four sequences emerge, three
+of which are new, and two of which take values in Zris and are conjectured to satisfy
+Lucas congruences for certain primes p.
+     The sequences for levels 20, 21 and 24 are discussed in Section 9.
+     In Section 10 we outline how parameters in the asymptotic expansions of the
+coefficients T pnq in (1.7) can be derived from the polynomials B 2 and H in (1.6).
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                   5
+
+
+    Finally, in Section 11 we consider supercongruences satisfied by the self-starting
+sequences defined by four-term recurrence relations. We find that such congruences
+exist, but are weaker, i.e., they are modulo p2 instead of modulo p3 . Moreover,
+such congruences seem to be fairly rare and involve only certain primes.
+    Throughout this work we shall make use of the notation
+                                            8
+                                            ź
+                               ηN “ q N {24   p1 ´ q jN q
+                                             j“1
+
+where N is any positive integer and |q| ă 1. We will occasionally use the compact
+notation for products from the theory of basic hypergeometric series such as
+                        8
+                        ź
+              pa; qq8 “   p1 ´ aq j q and pa, b; qq8 “ pa; qq8 pb; qq8
+                        j“0
+
+so that, for example,
+                                ηN “ q N {24 pq N ; q N q8 .
+
+        2. Zagier’s sporadic sequences: the six weight one examples
+    An old result of Franel [22] is that the sequence defined by
+                                           n ˆ ˙3
+                                          ÿ    n
+                                 tc pnq “
+                                          k“0
+                                               k
+satisfies the three-term recurrence relation
+(2.1)       pn ` 1q2 tc pn ` 1q “ p7n2 ` 7n ` 2qtc pnq ` 8n2 tc pn ´ 1q,   n ě 0.
+Observe that the coefficients in (2.1) are polynomials in n of degree 2, whereas the
+coefficients in the recurrence relation (1.1) for the Apéry numbers in (1.1) have
+degree 3. Another example where the coefficients are polynomials of degree 2, also
+due to Apéry [4], is the sequence defined by
+                                       n ˆ ˙2 ˆ       ˙
+                                      ÿ    n    n`k
+                             t5 pnq “                   .
+                                      k“0
+                                           k       k
+It satisfies the three-term recurrence relation
+(2.2)      pn ` 1q2 t5 pn ` 1q “ p11n2 ` 11n ` 3qt5 pnq ` n2 t5 pn ´ 1q,   n ě 0.
+Motivated by the common form of the relations (2.1) and (2.2), D. Zagier [45] was
+led to consider sequences of the form
+(2.3)     pn ` 1q2 tpn ` 1q “ pαn2 ` αn ` βqtpnq ` γn2 tpn ´ 1q,       n ě 0,
+where α, β and γ are integers. He performed a computer search for other inte-
+gral sequences that satisfy the three-term recurrence relation. The search yielded
+six sequences that are not either terminating (two successive terms that are zero),
+polynomial, or the product of a polynomial with a multinomial coefficient, corre-
+sponding to the parameter values pα, β, γq P S where
+(2.4)
+  S “ tp11, 3, 1q, p´17, ´6, ´72q, p10, 3, ´9q, p7, 2, 8q, p12, 4, ´32q, p´9, ´3, ´27qu.
+They are now called Zagier’s sporadic sequences. Remarkably, all six sequences can
+be expressed as sums of binomial coefficients, and they can be parameterised by
+modular forms. The details are summarised in Table 1. The levels of the modular
+6                                                       SHAUN COOPER
+
+            Table 1. Zagier’s sporadic sequences, their modular parameteri-
+            sations and entries in Sloane’s OEIS [37].
+                                                           8
+                                                           ÿ
+                      The notation is z “                           tpnqxn , where tp0q “ 1 and
+                                                          n“0
+             pn ` 1q2 tpn ` 1q “ pαn2 ` αn ` βqtpnq ` γ n2 tpn ´ 1q for n ě 0.
+
+    Level      pα, β, γq                 x                      z                                 tpnq               OEIS
+
+                                  pq, q 4 ; q 5 q58        pq; qq28                   ÿ ˆn˙2 ˆn ` j ˙
+     5         p11, 3, 1q    q                                                                                      A005258
+                                 pq 2 , q 3 ; q 5 q58    pq, q 4 ; q 5 q58            j
+                                                                                              j           j
+                                                                                              ˆ ˙ˆ ˙3
+                                      η2 η65                  η16 η6              ÿ            n j
+    6 (A)   p´17, ´6, ´72q                                                            p´8qn´j                       A093388
+                                      η15 η3                  η23 η32             j,ℓ
+                                                                                               j  ℓ
+
+                                      η14 η68                 η26 η3                      ÿ ˆn˙2 ˆ2j ˙
+    6 (B)     p10, 3, ´9q                                                                                           A002893
+                                      η28 η34                 η13 η62                     j
+                                                                                                  j       j
+
+                                      η13 η69                 η2 η36                          ÿ ˆn˙3
+    6 (C)      p7, 2, 8q                                                                                            A000172
+                                      η23 η39                 η12 η63                         j
+                                                                                                      j
+
+                                      η22 η84                  η14                    ÿ ˆn˙ˆ2j ˙ˆ2n ´ 2j ˙
+     8      p´12, ´4, ´32q                                                    p´1qn                                 A081085
+                                      η14 η42                  η22                    j
+                                                                                              j       j       n´j
+
+                                        η93                    η13
+                                                                                        ˆ ˙ˆ   ˙ˆ       ˙
+                                                                             ÿ           n n´j   n ´ 2j
+     9      p´9, ´3, ´27q                                                      p´3qn´3j                   A291898
+                                        η13                    η3            j
+                                                                                         j   j     j
+
+
+
+forms are listed in the first column, and the letters (A), (B) and (C) in that column
+have no special meaning other than to distinguish the three different examples that
+occur for level 6. The functions z in Table 1 are modular forms of weight one, and
+for this reason we shall refer to the sequences as the weight one examples.
+     Each function x in Table 1 satisfies the differentiation formula
+                                 dx
+(2.5)                          q    “ z 2 xp1 ´ αx ´ γx2 q
+                                 dq
+and each z satisfies the second order linear differential equation with respect to x
+given by
+                           ˆ                      ˙
+                        d                    2 dz
+(2.6)                        xp1 ´ αx ´ γx q        “ pβ ` γxqz.
+                       dx                      dx
+The proofs of (2.5) are case-by-case for each pair of functions x and z in Table 1. For
+example, see [16, p. 315] for the case of level 5; use [16, (6.29) and Theorem 6.22]
+for the three level 6 cases; use [16, Theorem 8.23 and (8.64)] to obtain the level 8
+result; and use [16, Theorem 9.7 and (9.16)] in the case of level 9.
+     The differential equation (2.6) is equivalent to the recurrence relation (2.3).
+For proofs that each pair x and z in Table 1 satisfies the differential equation (2.6),
+see, for example, Theorems 5.29, 6.34, 8.28, 9.10 in [16].
+
+               3. Apéry numbers and the six weight two examples
+    It has already been noted that in the recurrence relation (1.1) for the Apéry
+numbers the coefficients are polynomials of degree 3, whereas the coefficients in the
+recurrence relation (2.3) for Zagier’s examples, are polynomials of degree 2. Thus,
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                    7
+
+
+the Apéry numbers are not an instance of one of Zagier’s examples. It is however
+a remarkable fact that Zagier’s examples are in one-to-one correspondence with
+another set of sequences which include the Apéry numbers as one of the examples.
+We shall now describe the correspondence.
+    Suppose
+                                          8
+                                          ÿ
+(3.1)                               z“          tpnqxn
+                                          n“0
+
+where the sequence ttpnqu satisfies the three-term recurrence relation
+(3.2)          pn ` 1q2 tpn ` 1q “ pαn2 ` αn ` βqtpnq ` γ n2 tpn ´ 1q
+and initial condition tp0q “ 1. Equivalently, z satisfies the second order linear
+differential equation
+                         ˆ                     ˙
+                       d                    dz
+                           xp1 ´ αx ´ γx2 q      “ pβ ` γxqz
+                      dx                    dx
+and initial condition zp0q “ 1. Now make the change of variables
+                            x
+(3.3)            w“                  and y “ p1 ´ αx ´ γx2 qz 2 .
+                       1 ´ αx ´ γx2
+By the chain rule, the differentiation formula (2.5) in the new variables becomes
+                                         dw
+(3.4)                                q      “ ywA
+                                         dq
+where
+                                   a
+(3.5)                         A“    p1 ` αwq2 ` 4γw2 .
+Moreover, applying the same change of variables to the differential equation (2.6)
+(e.g., see [16, Theorem 5.41] for details) shows that y satisfies the second order
+non-linear differential equation with respect to w given by
+                                          1     2
+(3.6)                           D2 y ´      pDyq “ Hy
+                                         2y
+where D is the differential operator defined by
+                                                   d
+                                     D “ Aw
+                                                  dw
+and A is as in (3.5), and H is given by
+                                                pα2 ` 4γqw2
+(3.7)                      H “ p2β ´ αqw ´                    .
+                                                       2
+In order to solve (3.6) it is useful to prove the following slightly more general result.
+    Theorem 3.1. Suppose Z “ ZpXq is analytic in a neighbourhood of X “ 0
+with Zp0q “ Z0 ‰ 0, and satisfies the second order non-linear differential equation
+                                          1     2
+(3.8)                          D2 Z ´       pDZq “ HZ,
+                                         2Z
+where D is the differential operator
+                                                  d
+                                     D “ BX         ,
+                                                 dX
+8                                     SHAUN COOPER
+
+
+where
+                              ?                               k
+                                                              ÿ
+(3.9)                    B“    G       and      G“1`                gj X j ,
+                                                              j“1
+
+and
+                                             k
+                                             ÿ
+(3.10)                                H“           hj X j .
+                                             j“1
+
+Then the coefficients T pnq in the power series expansion
+                                          8
+                                          ÿ
+                                     Z“         T pnqX n
+                                          n“0
+
+satisfy the pk ` 1q-term recurrence relation
+                                          k
+                                          ÿ
+(3.11)     pn ` 1q3 T pn ` 1q ` pn ` 1q         gj pn ` 1 ´ 2j qpn ` 1 ´ jqT pn ` 1 ´ jq
+                                          j“1
+
+                              k
+                              ÿ
+                         “2         hj pn ` 1 ´ 2j qT pn ` 1 ´ jq
+                              j“1
+where gj and hj are the coefficients in the polynomials G and H in (3.9) and (3.10),
+respectively.
+      Proof. Apply the operator D to both sides of (3.8) to obtain
+                  1                 1
+           D3 Z “ pDZqpD2 Zq ´        2
+                                        pDZq3 ` DpHZq
+                  Z     "          2Z      *
+                  pDZq            1
+                “        D2 Z ´     pDZq2 ` HpDZq ` pDHqZ.
+                    Z            2Z
+The differential equation (3.8) can be used to simplify the term in braces, and the
+result is
+                    pDZq
+            D3 Z “        HZ ` HpDZq ` pDHqZ “ 2HpDZq ` pDHqZ.
+                      Z
+It follows that Z satisfies the third order linear differential equation with respect
+to X given by
+                            D3 Z ´ 2HpDZq ´ pDHqZ “ 0,
+or equivalently, after dividing by B,
+                          d ` 2 ˘           dZ        dH
+(3.12)                X        D Z ´ 2HX         ´X       Z “ 0.
+                         dX                 dX        dX
+By direct calculation, and recalling from (3.9) that G “ B 2 , it is easy to check that
+                d ` 2 ˘              ˘ 3`              ˘ 1`
+                    D Z “ G ∆3 Z ` ∆G ∆2 Z ` ∆2 G ∆Z
+                                `               ˘`                  ˘`    ˘
+             X
+               dX                        2                 2
+where
+                                              d
+                                     ∆“X         .
+                                            dX
+Hence the differential equation (3.12) takes the form
+                 ˘ 3`              ˘ 1`
+         G ∆3 Z ` ∆G ∆2 Z ` ∆2 G ∆Z “ 2H ∆Z ` ∆H Z.
+           `                ˘`                ˘`    ˘       `    ˘ `        ˘
+                     2                 2
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                                                 9
+
+
+Now substitute the expansions
+                             8
+                             ÿ                                         k
+                                                                       ÿ                           k
+                                                                                                   ÿ
+                  Z“              T pjqX j`r ,              G“1`             gj X j    and H “           hj X j
+                         j“0                                           j“1                         j“1
+
+to obtain
+(3.13)
+  ˜                          ¸˜                                    ¸
+            k
+            ÿ                     8
+                                  ÿ
+                         j                      3            j`r
+    1`            gj X                pj ` rq T pjqX
+            j“1                   j“0
+         ˜                       ¸˜                    ˜            ¸ ¸˜                      ¸
+             k                        8                  k               8
+    3        ÿ               j
+                                      ÿ             2 1 ÿ 2   j`r   j
+                                                                         ÿ                j`r
+  `             jgj X          pj ` rq T pjqX       `        j gj X        pj ` rqT pjqX
+    2       j“1            j“0
+                                                      2 j“1             j“0
+               ˜            ¸˜                       ¸ ˜              ¸˜               ¸
+                 ÿk             ÿ8                       ÿ k             8
+                                                                         ÿ
+                          j                      j`r                j              j`r
+            “2       hj X          pj ` rqT pjqX      `       jhj X         T pjqX      .
+                   j“1                    j“0                                    j“1          j“0
+
+Extracting the coefficient of X gives the indicial equation r3 “ 0, from which it
+                                                        r
+
+follows that there is a unique solution that is analytic at X “ 0 and satisfies the
+initial condition Zp0q “ Z0 . Finally, setting r “ 0 in (3.13) and extracting the
+coefficient of xn`1 leads to
+                           k
+                           ÿ
+      pn ` 1q3 T pn ` 1q `   gj pn ` 1 ´ jq3 T pn ` 1 ´ jq
+                                          j“1
+              k                                                                 k
+            3 ÿ                                                              1 ÿ 2
+        `           jgj pn ` 1 ´ jq2 T pn ` 1 ´ jq `                               j gj pn ` 1 ´ jqT pn ` 1 ´ jq
+            2 j“1                                                            2 j“1
+              k
+              ÿ                                                         k
+                                                                        ÿ
+        “2          hj pn ` 1 ´ jqT pn ` 1 ´ jq `                             jhj T pn ` 1 ´ jq,
+              j“1                                                       j“1
+
+where T pn`1´jq is defined to be zero if j ą n`1. This simplifies to give (3.11). 
+    Now we can return to solving (3.6) for the data given by (3.5) and (3.7). Ap-
+plication of Theorem 3.1 with
+                                                                                                            pα2 ` 4γqw2
+Z “ y,        X “ w, B 2 “ 1 ` 2αw ` pα2 ` 4γqw2 and H “ p2β ´ αqw ´
+                                                                                                                 2
+gives
+                                                                   8
+                                                                   ÿ
+(3.14)                                                      y“          spnqwn ,
+                                                                 n“0
+
+where the coefficients spnq satisfy the recurrence relation
+                              ˆ        ˙
+                                     1
+pn ` 1q3 spn ` 1q ` 2αpn ` 1q n `        nspnq ` pα2 ` 4γqpn ` 1qpnqpn ´ 1qspn ´ 1q
+                                     2
+                              ˆ        ˙
+                                     1
+                  “ 2p2β ´ αq n `        spnq ´ pα2 ` 4γqnspn ´ 1q,
+                                     2
+and this simplifies to
+(3.15) pn ` 1q3 spn ` 1q “ ´p2n ` 1qpαn2 ` αn ` α ´ 2βqspnq ´ pα2 ` 4γqn3 spn ´ 1q.
+On combining (3.1), (3.2), (3.3), (3.14) and (3.15), we deduce the following theorem
+of G. Almkvist, D. van Straten and W. Zudilin (see [1] or [16, p. 342]):
+10                                 SHAUN COOPER
+
+
+      Theorem 3.2. Let ttpnqu be the sequence that satisfies the initial condition
+                                       tp0q “ 1
+and the quadratic three-term recurrence relation
+                pn ` 1q2 tpn ` 1q “ pαn2 ` αn ` βqtpnq ` γn2 tpn ´ 1q
+for n ě 0. Then in a neighborhood of x “ 0, the following identity holds:
+               ˜                ¸2
+                  8                   8       ˆ              ˙n`1
+                 ÿ
+                          n` 12
+                                     ÿ               x
+(3.16)               tpnqx         “     spnq                     ,
+                 n“0                 n“0
+                                                1 ´ αx ´ γx2
+where tspnqu satisfies the cubic three-term relation
+(3.17) pn ` 1q3 spn ` 1q “ ´p2n ` 1qpαn2 ` αn ` α ´ 2βqspnq ´ pα2 ` 4γqn3 spn ´ 1q
+and initial condition sp0q “ 1.
+    In particular, taking pα, β, γq “ p´17, ´6, ´72q in the recurrence (3.17) gives
+the recurrence (1.1) for the Apéry numbers, and since the initial conditions are the
+same, we have spnq “ Apnq. Hence, this instance of the theorem gives
+               ˜                 ¸2
+                  8                    8       ˆ                  ˙n`1
+                 ÿ
+                           n` 12
+                                      ÿ                 x
+                     tpnqx          “     spnq
+                 n“0                  n“0
+                                                 p1 ` 8xqp1 ` 9xq
+where spnq are the Apéry numbers and tpnq are the numbers in the sequence la-
+belled 6 (A) in Table 1.
+     The six sequences tspnqu that correspond to the parameter values pα, β, γq P S,
+where S is given by (2.4), are all integer valued and have expressions as sums
+of terms involving binomial coefficients and the details are summarised in Table 2.
+Explicit formulas for the respective modular forms w and y are also given in Table 2.
+Once again, proofs are case-by-case and can be found, for example, in Chapters 5,
+6, 8 and 9 of [16].
+     The functions z in Table 1 are modular forms of weight one, while the func-
+tions y in Table 2 are modular forms of weight two. For that reason we shall
+refer to the sequences tpnq and spnq as the weight one and weight two examples,
+respectively.
+
+     4. Jacobi’s parameterisation, Ramanujan’s alternative theories, and
+                                   other levels
+    Perhaps the oldest modular parameterisation is due to Jacobi and involves the
+complete elliptic integral of the first kind. Ramanujan took the square of Jacobi’s
+result to get [34, (25)]
+      ˆ     ˙2        ˆ ˙3             ˆ     ˙3                  8 ˆ   ˙3 ˆ 1 ˙2n
+        2K              1        1 2     1¨3        1 4
+                                                                ÿ   2n     kk
+(4.1)           “ 1`        p2kk q `            p2kk q `¨ ¨ ¨ “                   .
+         π              2                2¨4                    n“0
+                                                                     n      4
+He then utilised q-expansions for K, k and k 1 that are originally due to Jacobi. A
+complete proof of the modular parameterisation of (4.1), e.g., see [16, Th. 4.30], is
+normally quite long and involves first establishing Jacobi’s results and then invoking
+Clausen’s identity for the square of a 2 F1 hypergeometric function. In view of the
+fundamental importance of (4.1) in Ramanujan’s work, especially in deriving series
+for 1{π, it is instructive and useful to have a direct proof. We shall give such a
+proof that uses only well-known properties of theta functions that can be found
+       APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                                               11
+
+          Table 2. Apéry-like sequences, their modular parameterisations,
+          and entries in Sloane’s OEIS [37]. The Apéry numbers correspond
+          to the sequence labelled 6(A).
+                                                    8
+                                                    ÿ
+                   The notation is y “                    spnq wn , where sp0q “ 1 and
+                                                    n“0
+ pn ` 1q3 spn ` 1q “ ´p2n ` 1qpαn2 ` αn ` α ´ 2βqspnq ´ pα2 ` 4γqn3 spn ´ 1q.
+
+ Level       pα, β, γq            w         y                                     spnq                        OEIS
+
+                                                                        ˆ ˙3 ˆ
+                                  η56      η15
+                                                                                      ˙
+                                                              ÿ          n    4n ´ 5j
+   5         p11, 3, 1q                                         p´1qj`n                                      A229111
+                                  η16      η5                 j
+                                                                         j      3n
+
+                             η112 η612    η27 η37                    ÿ ˆn˙2 ˆn ` j ˙2
+ 6 (A)    p´17, ´6, ´72q                                                                                     A005259
+                             η212 η312    η15 η65                     j
+                                                                              j              j
+
+                              η26 η66     η14 η34                    ÿ ˆn˙2 ˆ2j ˙ˆ2n ´ 2j ˙
+ 6 (B)      p10, 3, ´9q                                    p´1qn                                             A002895
+                              η16 η36     η22 η62                     j
+                                                                              j       j          n´j
+
+                              η34 η64     η13 η23
+                                                                     ˆ    ˙ˆ ˙ˆ   ˙ˆ       ˙
+                                                    ÿ                 n`j   n n´j   n ´ 2j
+ 6 (C)       p7, 2, 8q                                  p´3qn´3j                             A125143
+                              η14 η24     η3 η6     j
+                                                                       j    j   j     j
+
+                              η18 η88     η26 η46                         ÿ ˆn˙2 ˆ2j ˙2
+   8       p12, 4, ´32q                                                                                      A290575
+                              η28 η48     η14 η84                         j
+                                                                                  j          n
+
+                              η16 η96      η310                ÿ ˆn˙2 ˆn˙ˆj ˙ˆj ` ℓ˙
+   9      p´9, ´3, ´27q                                                                                      A290576
+                               η312       η13 η93              j,ℓ
+                                                                      j           ℓ      ℓ       n
+
+
+in [5, Ch. 16 and 17] or [16, Ch. 3]. We will write Z for p2K{πq2 and X for
+pkk 1 {4q2 . Here is a detailed formulation of Ramanujan’s result (4.1).
+   Theorem 4.1. Let w, X and Z be defined by
+                          η48           1  1                                                     η12 η42
+                   w“         ,           “ ` 32 ` 256w                       and        Z“              .
+                          η18           X  w                                                     X 5{12
+Then:
+    (a) Another formula for X is
+                                                           η124 η424
+                                                    X“               .
+                                                             η248
+           Hence,
+                                  η220           2     η18 η48
+                                    Z“     and Z   X “         .
+                                 η18 η48                η28
+       (b) The differentiation formula
+                                         dX
+                                       q     “ZXB
+                                         dq
+                              ?
+           holds, where B “ 1 ´ 64X.
+       (c) The differential equation
+                                           1     2
+                               D2 Z ´        pDZq “ HZ
+                                          2Z
+12                                     SHAUN COOPER
+
+
+          holds, where
+                                          d
+                           D“BX                  and       H “ 8X,
+                                         dX
+          and B is as above.
+      (d) In a neighbourhood of q “ 0, the following power series expansion holds:
+                                     8 ˆ     ˙3
+                                     ÿ    2n
+                                Z“              X n.
+                                    n“0
+                                           n
+     Proof of theorem. (a) By the definition of X we have
+                             ˙2 ˆ 4           ˙2                        ˙2
+                                          η44       η28
+                                                          ˆ 8
+                                                                    η48
+            ˆ
+        1      1         1{2     η1                        η1
+          “        ` 16w       “     ` 16        “             ` 16        .
+        X     w1{2               η44      η14      η18 η48 η24      η24
+The terms in parentheses can be expressed in terms of theta functions, e.g., see [16,
+Th. 3.5], to yield
+                        1      η8 `                     ˘2
+                           “ 8 2 8 ϕ4 p´qq ` 16qψ 4 pqq ,
+                        X     η1 η4
+where
+                            8                      8
+                           ÿ       2              ÿ
+                   ϕpqq “       q j and ψpqq “         q jpj`1q{2 .
+                            j“´8                             j“0
+By an identity of Jacobi, e.g., [16, Th. 3.7] this simplifies to
+                                     1   η8
+                                       “ 8 2 8 ˆ ϕ8 pqq,
+                                     X  η1 η4
+and on applying [16, Th. 3.5] again to convert the theta function to an eta-quotient
+we obtain                             ˆ 5 ˙8
+                         1      η8        η2           η 48
+                            “ 82 8 ˆ      2  2    “ 242 24 .
+                         X     η1 η4     η1 η4       η1 η4
+The result for X follows on taking reciprocals, while expressions for Z and Z 2 X
+are obtained by trivially by using the result for X in the definition of Z. This
+completes the proof of (a).
+    Now will prove (b). The strategy will be to first compute the derivative of w
+and then use the chain rule to calculate the derivative of X. We have
+                                        ˜                    ¸
+                                             8
+                     d             d        ź   p1 ´ q 4j q8
+(4.2)             q log w “ q log q
+                    dq            dq        j“1
+                                                 p1 ´ q j q8
+                                             8                8
+                                             ÿ    jq 4j      ÿ     jq j
+                                 “ 1 ´ 32                ` 8
+                                            j“1
+                                                1 ´ q 4j     j“1
+                                                                 1 ´ qj
+                                     4P pq 4 q ´ P pqq
+                                 “                     ,
+                                              3
+where
+                                                   8
+                                                   ÿ     jq j
+                              P pqq “ 1 ´ 24                  .
+                                                   j“1
+                                                       1 ´ qj
+We now apply the sum of four squares formula [16, Th. 3.26] followed by [16,
+Th. 3.5] to convert the resulting theta function to a product, to obtain
+                                 d                   η 20
+                             q      log w “ ϕ4 pqq “ 82 8 .
+                                 dq                 η1 η4
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                13
+
+
+By Part (a) this simplifies further to
+                                        d
+(4.3)                               q      log w “ Z.
+                                        dq
+For future reference, we note that (4.2) and (4.3) imply
+                                    4P pq 4 q ´ P pqq
+(4.4)                            Z“                   .
+                                             3
+                              d
+Next, applying the operator q dq to the relation
+                                1     1
+                                   “ ` 32 ` 256w
+                                X     w
+we obtain                               ˆ         ˙
+                             1 dX         ´1         dw
+                         ´ 2q        “       ` 256 q    ,
+                           X     dq       w2         dq
+and so                              ˆ          ˙
+                         dX       2   1           d
+                       q      “X         ´ 256w q log w.
+                         dq           w           dq
+By (4.3) and by further calculation, this becomes
+                    dˆ              ˙2
+         dX     2        1
+       q    “X ˆ            ´ 256w ˆ Z
+         dq              w
+                      dˆ              ˙2
+                  2        1
+            “ ZX ˆ            ` 256w ´ 1024
+                           w
+                      dˆ           ˙2
+                  2         1
+            “ ZX ˆ            ´ 32 ´ 1024            by the definition of X
+                           X
+                      c
+                  2       1     64
+            “ ZX ˆ            ´
+                         X2     X
+            “ ZXB.
+     Now we prove (c). First, by the chain rule and part (b) of the theorem, the
+differential operator D is related to differentiation with respect to q by
+                                              Nˆ       ˙
+                              d            d        dX       1 d
+(4.5)              D “ BX        “ BX q           q      “ q .
+                             dX            dq       dq      Z dq
+Next, by the definition of Z we have
+                                        η124 η424
+                                    Z 12 “        .
+                                          X5
+                               d
+Take the logarithm and apply q dq to obtain
+                       12 dZ                         d
+                         q   “ P pqq ` 4P pq 4 q ´ 5q log X.
+                       Z dq                          dq
+Now use the result of part (b) and (4.5) to deduce
+(4.6)                      12DZ ` 5BZ “ 4P pq 4 q ` P pqq.
+Next, apply the differential operator D to (4.6) and make use of (4.5) to obtain
+                                        1 d `
+                  12D2 Z ` 5DpBZq “ q           4P pq 4 q ` P pqq .
+                                                                 ˘
+                                        Z dq
+14                                       SHAUN COOPER
+
+
+It remains to calculate the derivative on the right hand side. On using the for-
+mula [16, p. 29]
+                                                                      8
+                  d          P 2 pqq ´ Qpqq                          ÿ    j 3 qj
+              q      P pqq “                  where Qpqq “ 1 ` 240
+                  dq                12                               j“1
+                                                                         1 ´ qj
+we obtain
+                                 1 `
+               12D2 Z ` 5DpBZq “      16P 2 pq 4 q ´ 16Qpq 4 q ` P 2 pqq ´ Qpqq .
+                                                                               ˘
+(4.7)
+                               12Z
+To handle the 16Qpq 4 q and Qpqq terms, use the sum of eight squares and sum of
+eight triangular numbers formulas, e.g., see [16, Th. 3.39], to deduce
+        16Qpq 4 q ` Qpqq “ 16ϕ8 pqq ` ϕ8 p´qq ` 256q 2 ψ 8 pq 2 q,
+
+which we rewrite as
+                                                             ˘2
+        16Qpq 4 q ` Qpqq “ 16ϕ8 pqq ` ϕ4 p´qq ` 16qψ 4 pq 2 q ´ 32qϕ4 p´qqψ 4 pq 2 q.
+                                     `
+
+By Jacobi’s identity [16, Th. 3.7] this simplifies to
+
+        16Qpq 4 q ` Qpqq “ 17ϕ8 pqq ´ 32qϕ4 p´qqψ 4 pq 2 q.
+
+Now use [16, Th. 3.5] to convert the theta functions to products, then use part (a)
+of the theorem to deduce
+                              η 40       η8η8
+        16Qpq 4 q ` Qpqq “ 17 162 16 ´ 32 1 8 4 “ 17Z 2 ´ 32Z 2 X.
+                             η1 η4        η2
+Hence, (4.7) simplifies to
+                                       1 `
+             12D2 Z ` 5DpBZq “            16P 2 pq 4 q ` P 2 pqq ` Z 2 p32X ´ 17q .
+                                                                                 ˘
+(4.8)
+                                     12Z
+In order to handle the 16P pq q and P 2 pqq terms, observe that the formulas (4.4)
+                                  2 4
+
+and (4.6) can be combined to give
+                  1                                             1
+      4P pq 4 q “ p12DZ ` 5BZ ` 3Zq and P pqq “ p12DZ ` 5BZ ´ 3Zq .
+                  2                                             2
+Squaring and adding gives
+                                     1                       9
+            16P 2 pq 4 q ` P 2 pqq “ p12DZ ` 5BZq2 ` Z 2
+                                     2                       2
+                                                                   25         9
+                                   “ 72pDZq ` 60BZpDZq ` B 2 Z 2 ` Z 2 ,
+                                            2
+                                                                    2         2
+and substituting back in (4.8) gives
+                                       1 `
+            12D2 Z ` 4DpBZq “              72pDZq2 ` 48BZpDZq ` 8B 2 Z 2 ´ 8Z 2 .
+                                                                                     ˘
+(4.9)
+                                     12Z
+Now divide by 12 and rearrange terms to obtain
+                   1              5            5                Z
+        D2 Z “        pDZq2 ` BpDZq ´ DpBZq `                      p25B 2 ´ 25 ` 64Xq
+                  2Z             12           12               288
+                   1
+                “     pDZq2 ` 8XZ
+                  2Z
+where the last step follows by simple calculation using the definitions of B and D.
+This completes the proof of (c).
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                  15
+
+
+    Finally we prove (d). By the result of (c) and application of Theorem 3.1 with
+B 2 “ř1 ´ 64X and H “ 8X it follows that the coefficients T pnq in the expansion
+       8
+Z “ n“0 T pnqX n satisfy the two-term recurrence relation
+        pn ` 1q3 T pn ` 1q ` pn ` 1qp´64q n ` 21 nT pnq “ 16 n ` 12 T pnq
+                                         `       ˘            `     ˘
+
+which simplifies to
+                         pn ` 1q3 T pn ` 1q “ 8p2n ` 1q3 T pnq.
+On solving the recurrence and noting that T p0q “ 1 because Z “ 1 and X “ 0
+when q “ 0, we deduce that
+                                          ˆ ˙3
+                                           2n
+                                  T pnq “      .
+                                           n
+This completes the proof of Theorem 4.1 and establishes the modular parameteri-
+sation in the formula (4.1) that was used by Ramanujan.                      
+
+    To give another example in explicit detail, here is the result for level 10.
+    Theorem 4.2. Let w, X and Z be defined by
+                  η24 η10
+                       4
+                              1  1                            η1 η2 η5 η10
+             w“           ,     “ ` 8 ` 16w        and   Z“                .
+                  η1 η54
+                    4         X  w                               X 3{4
+Then:
+     (a) The differentiation formula
+                                         dX
+                                     q      “ZXB
+                                         dq
+                            a
+         holds, where B “ p1 ` 4Xqp1 ´ 16Xq.
+     (b) The differential equation
+                                          1     2
+                               D2 Z ´       pDZq “ HZ
+                                         2Z
+         holds, where
+                                 d
+                      D“BX               and   H “ 2Xp1 ` 15Xq,
+                                dX
+         and B is as above.
+     (c) The coefficients T pnq in the expansion Z “ 8           n
+                                                    ř
+                                                      n“0 T pnqX   satisfy the
+         three-term recurrence relation
+    pn ` 1q3 T pn ` 1q “ 2p2n ` 1qp3n2 ` 3n ` 1qT pnq ` 4np16n2 ´ 1qT pn ´ 1q
+         and initial condition T p0q “ 1, the single initial condition being sufficient
+         to start the recurrence. Hence, in a neighbourhood of q “ 0, the following
+         power series expansion holds:
+                                      #           +
+                                   8     n ˆ ˙4
+                                  ÿ     ÿ    n
+                             Z“                     X n.
+                                  n“0 j“0
+                                             j
+
+     Proof. Parts (a) and (c) follow from Theorems 10.15, 10.17, 10.19 and 10.24
+in [16]. Part (b) follows from Theorem 10.20 in [16] by change of variable. A
+different proof of (c) has been given in [10].                                
+16                                 SHAUN COOPER
+
+
+    It may be remarked that the three-term recurrence relation in Part (c) of The-
+orem 4.2 follows immediately from the result of Part (b) by application of Theo-
+rem 3.1. Moreover, following the comments after (1.2), a computer algebra system
+can be used to show that the sequence defined by
+                                         n ˆ ˙4
+                                        ÿ   n
+                                T pnq “
+                                        j“0
+                                            j
+is a solution to the recurrence relation.
+     The examples in Theorems 4.1 and 4.2 have some key aspects in common:
+       (i) They start with a modular function X and a weight two modular form Z.
+           The weight two modular form is normally defined by
+                                     ¨      ˛
+                                       ź e       1
+                               Z “ ˝ ηdd ‚ˆ m
+                                                X
+                                      d|ℓ
+
+         whereřd ranges over the divisors of the level ℓ, the exponents ed are integers
+         with d|ℓ ed “ 4, and
+                                        1 ÿ
+                                  m“           ded .
+                                       24
+                                            d|ℓ
+
+      (ii) There is a polynomial G “ GpXq with Gp0q “ 1 for which the differenti-
+           ation formula
+                                         dX
+(4.10)                                 q     “ BXZ
+                                         dq
+                             ?
+           holds with B “ G.
+     (iii) There is a polynomial H “ HpXq with Hp0q “ 0 for which the differential
+           equation
+                                           1
+(4.11)                            D2 Z ´     pDZq2 “ HZ
+                                          2Z
+           holds, where D is the differential operator
+                                                 d
+                                        D “ BX
+                                                dX
+           and B is as for (ii).
+     (iv) If k is the maximum of the degrees of theř8polynomials G and H, then the
+           coefficients T pnq in the expansion Z “ n“0 T pnqX n satisfy a pk`1q-term
+           recurrence relation given by (3.11).
+Further examples of functions X and Z satisfying (i)–(iv) are given in Tables 3
+and 4 below. The results of Theorems 4.1 and 4.2 appear in the tables as the
+entries corresponding to levels 4 and 10, respectively. Tables 3 and 4 extend [16,
+Tables 14.1 and 14.2]. Explicit formulas for T pnq in terms of sums of binomial
+coefficients, where such formulas are known, are listed in Table 3. Otherwise, by
+Theorem 3.1, the number of terms in the recurrence relation is one more than the
+maximum of the degrees of B 2 and H, and this is recorded in the last column of
+the table.
+    In principle it is possible to extend Tables 3 and 4 further to other subgroups
+of SL2 pRq of genus zero as per the following result which we quote exactly from
+Zagier’s survey [44, Prop. 21].
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                  17
+
+
+     Theorem 4.3. Let f pzq be a (holomorphic or meromorphic) modular form
+of positive weight k on some group Γ and tpzq a modular function with respect
+to Γ. Express f pzq (locally) as ϕptpzqq. Then the function ϕptq satisfies a linear
+differential equation of order k ` 1 with algebraic coefficients, or with polynomial
+coefficients if ΓzH has genus 0 and tpzq generates the field of modular functions
+on Γ.
+
+    The results in Theorems 4.1 and 4.2, and indeed all of the entries in Tables 3
+and 4, correspond to particular and explicit instances of Zagier’s Theorem 4.3 in
+the case k “ 2. The entries in Tables 1 and 2 are particular instances of the cases
+k “ 1 and k “ 2, respectively, of Zagier’s Theorem 4.3.
+    The entries for w in Tables 2 and 3 are identical for the levels labelled 5, 6(A),
+6(B), 6(C), 8 and 9. Closer inspection of Tables 2 and 3 shows that for those levels,
+X is related to w by the change of variable
+                                            w
+(4.12)                          X“                    ,
+                                     p1 ` αwq2 ` 4γw2
+where pα, β, γq is the appropriate triple from the set S in (2.4). Moreover, the
+corresponding modular forms Z in Table 3 is related to the corresponding modular
+form y in Table 2 by
+
+(4.13)                             X 1{2 Z “ w1{2 y.
+
+Applying this change of variables to the formulas (3.4) and (3.5) leads to the dif-
+ferentiation formula
+                                    dX
+                                  q     “ ZXB
+                                    dq
+and the differential equation
+                                         1 ´    ¯2
+(4.14)                        D̃2 Z ´        D̃Z “ H̃Z,
+                                        2Z
+where
+                                                                               d
+(4.15)    B 2 “ 1 ´ 4αX ´ 16γX 2,        H̃ “ 2Xpβ ` 3γXq and D̃ “ BX            .
+                                                                              dX
+Application of Theorem 3.1,
+                          ř8with B 2 and H̃ as above, shows that the coefficients
+T pnq in the expansion Z “ n“0 T pnqX n satisfy the three term recurrence relation
+
+(4.16) pn ` 1q3 T pn ` 1q “ 2p2n ` 1qpαn2 ` αn ` βqT pnq ` 4γnp4n2 ´ 1qT pn ´ 1q.
+
+But it is easy to check that if the coefficients tpnq
+                                                  `2n˘satisfy the quadratic three-term
+recurrence relation (2.3), then the coefficients n tpnq will satisfy the cubic three-
+term recurrence relation (4.16). It follows that for each of the six parameter sets
+pα, β, γq P S we have
+                                           ˆ ˙
+                                             2n
+                                  T pnq “        tpnq
+                                             n
+as can be seen in Table 3 for the levels labelled 5, 6(A), 6(B), 6(C), 8 and 9. The dis-
+cussion above provides proof of the following result of of H. H. Chan, Y. Tanigawa,
+Y. Yang and W. Zudilin (see [10] or [16, p. 342]):
+18                                                           SHAUN COOPER
+
+                                                             8
+                                                             ÿ
+             Table 3. Data for Z “                                T pnqX n .            The notation is:
+                                                            n“0
+                                      8                                         8
+                                     ÿ    j 3 qj                               ÿ    j 5 qj
+             Q “ 1 ` 240                         ,          R “ 1 ´ 504                    ,
+                                     j“1
+                                         1 ´ qj                                j“1
+                                                                                   1 ´ qj
+                                 8                                          8      8
+                                 ź                                          ÿ      ÿ           2               2
+             ηN “ q N {24              p1 ´ q jN q,          θa,b,c “                    q aj `bjk`ck
+                                 j“1                                    j“´8 k“´8
+
+
+
+
+     level             w                        X                       Z                                          T pnq
+
+
+                                                                      η14
+                                                                                                 ˆ ˙ˆ ˙ˆ ˙
+              1
+                   ´
+                       Q3{2 ´R
+                                 ¯            w                                                    6n 3n 2n
+      1      432       Q3{2 `R           p1 ` 432wq2                 X 1{6                         3n    n   n
+                                                                                                    ˆ ˙ˆ ˙2
+                       η224                   w                      η12 η22                         4n 2n
+      2
+                       η124               p1 ` 64wq2                 X 1{4                           2n    n
+                                                                                                    ˆ ˙ˆ ˙2
+                       η312                   w                      η12 η32                         3n 2n
+      3
+                       η112               p1 ` 27wq2                 X 1{3                            n    n
+                                                                                                       ˆ ˙3
+                       η48                    w                     η12 η42                             2n
+      4
+                       η18                p1 ` 16wq2                X 5{12                              n
+                                                                                               ˆ ˙ ÿ ˆ ˙2 ˆ
+                       η56                                           η12 η52
+                                                                                                                 ˙
+                                             w                                                  2n       n   n`j
+      5
+                       η16            1 ` 22w ` 125w2                X 1{2                      n    j
+                                                                                                         j     j
+                                                                                                          ˆ ˙ˆ ˙3
+                   η112 η612
+                                                                                           ˆ ˙ÿ
+                                              w                   η1 η2 η3 η6               2n             n j
+ 6 (A)                                                                                            p´8qn´j
+                   η212 η312            1 ´ 34w ` w2                X 1{2                   n j,ℓ          j  ℓ
+                                                                                                    ˆ ˙ ÿ ˆ ˙2 ˆ ˙
+                    η26 η66                  w                    η1 η2 η3 η6                        2n    n    2j
+ 6 (B)
+                    η16 η36            1 ` 20w ` 64w2               X 1{2                            n  j
+                                                                                                           j    j
+                                                                                                       ˆ ˙ ÿ ˆ ˙3
+                    η34 η64                  w                    η1 η2 η3 η6                           2n    n
+ 6 (C)
+                    η14 η24            1 ` 14w ` 81w2               X 1{2                               n  j
+                                                                                                              j
+
+                       η74                   w                       η12 η72                       ÿ ˆn˙2 ˆ2j ˙ˆn ` j ˙
+      7
+                       η14             1 ` 13w ` 49w2                X 2{3                         j
+                                                                                                           j           n    j
+
+                    η18 η88                                          η22 η42
+                                                                                      ˆ ˙       ÿ ˆn˙ˆ2j ˙ˆ2n ´ 2j ˙
+                                              1                                        2n
+      8                                                                                   p´1qn
+                    η28 η48            1 ´ 24w ` 16w2                X 1{2              n       j
+                                                                                                   j  j     n´j
+
+                    η16 η96                                           η34
+                                                                                   ˆ ˙ÿ          ˆ ˙ˆ   ˙ˆ        ˙
+                                             w                                      2n            n n´j    n ´ 2j
+      9                                                                                 p´3qn´3j
+                     η312              1 ´ 18w ´ 27w2                X 1{2          n j           j   j      j
+
+                   η24 η10
+                        4
+                                               w                  η1 η2 η5 η10                                 ÿ ˆn˙4
+      10
+                   η1 η54
+                     4                     p1 ` 4wq2                 X 3{4                                     j
+                                                                                                                       j
+                                                       ˙2
+                                                                    η12 η11
+                                                                         2
+                                          ˆ
+                                              η1 η11
+      11                                                                                   4-term recurrence relation
+                                              θ1,1,3                  X
+
+                   η14 η12
+                        4
+                                              w                   η1 η3 η4 η12                 ÿ ˆn˙2 ˆ2j ˙ˆ2n ´ 2j ˙
+      12
+                   η3 η44
+                     4                     p1 ` wq2                  X 5{6                     j
+                                                                                                       j           j       n´j
+   APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                                   19
+
+                                        Table 3. Continued.
+
+
+level          w                 X                Z                           T pnq
+
+               2
+              η13                w              η12 η13
+                                                     2
+ 13                                                                 4-term recurrence relation
+              η12          1 ` 5w ` 13w2        X 7{6
+
+            η14 η14
+                 4
+                                w            η1 η2 η7 η14     ÿ ˆ n ` j ˙ˆ2j ` 2k˙ˆ2k˙2 ˆk ˙
+14 (A)
+            η2 η74
+              4              p1 ´ wq2            X            j,k
+                                                                    2j ` 2k    j`k        k      j
+
+            η14 η14
+                 4
+                                w            η1 η2 η7 η14
+14 (B)                                                              4-term recurrence relation
+            η2 η74
+              4              p1 ` wq2            X
+
+            η32 η15
+                 2
+                                 w           η1 η3 η5 η15
+15 (A)                                                              4-term recurrence relation
+            η12 η52          p1 ` 3wq2           X
+
+            η32 η15
+                 2
+                                 w           η1 η3 η5 η15
+15 (B)                                                              4-term recurrence relation
+            η1 η52
+              2              p1 ´ 3wq2           X
+
+         η12 η22 η92 η18
+                      2
+                                                η32 η62
+                                                                     ˆ ˙ˆ ˙ˆ        ˙ˆ        ˙
+                                 w                           ÿ        n 2j  2n ´ 2j   2n ´ 3j
+ 18            4   4                                           p´1qj
+             η3 η6           p1 ` 3wq2          X 3{4        j
+                                                                      j  j   n´j         n
+
+            η12 η20
+                 2
+                                w               η22 η10
+                                                     2
+ 20                                                                 4-term recurrence relation
+            η42 η52          p1 ` wq2             X
+
+            η12 η21
+                 2
+                                w            η1 η3 η7 η21
+ 21                                                                 4-term recurrence relation
+            η3 η72
+              2              p1 ´ wq2           X 4{3
+
+            η22 η22
+                 2
+                                 w           η1 η2 η11 η22
+ 22                                                                 5-term recurrence relation
+                 2
+            η12 η11          p1 ` 2wq2           X 3{2
+
+                               2η1 η23          η12 η23
+                                                     2
+ 23                                                  2
+                                                                    7-term recurrence relation
+                           θ1,1,6 ` θ2,1,3       X
+
+         η12 η32 η82 η24
+                      2
+                                 w           η2 η4 η6 η12           ÿ ˆ n ˙ˆ2j ˙2 ˆ2n ´ 4j ˙
+ 24        2   2   2  2
+         η2 η4 η6 η12         1 ` 4w2            X                   j
+                                                                         2j   j       n ´ 2j
+
+            η3 η33               w           η1 η3 η11 η33
+ 33                                                                 6-term recurrence relation
+            η1 η11          1 ` w ` 3w2          X2
+
+            η1 η35              w            η1 η5 η7 η35
+ 35                                                                 6-term recurrence relation
+            η5 η7           1 ` w ´ w2           X2
+20                                         SHAUN COOPER
+
+
+             Table 4. Data for B 2 and H, where X and Z are as for Table 3,
+                  q dX               1                               d
+             B“         , D2 Z ´       pDZq2 “ HZ, and D “ BX          .
+                 ZX dq              2Z                              dX
+
+
+     level                 B2                                H           References
+
+
+      1                1 ´ 1728X                            120X         [16], [34]
+
+
+      2                 1 ´ 256X                            24X          [16], [34]
+
+
+      3                 1 ´ 108X                            12X          [16], [34]
+
+
+      4                 1 ´ 64X                              8X          [16], [34]
+
+
+      5             1 ´ 44X ´ 16X 2                       6Xp1 ` Xq      [10], [16]
+
+
+ 6 (A)             p1 ` 32Xqp1 ` 36Xq                ´12Xp1 ` 36Xq       [10], [16]
+
+
+ 6 (B)             p1 ´ 4Xqp1 ´ 36Xq                   6Xp1 ´ 9Xq        [10], [16]
+
+
+ 6 (C)             p1 ` 4Xqp1 ´ 32Xq                   4Xp1 ` 12Xq       [10], [16]
+
+
+      7             p1 ` Xqp1 ´ 27Xq                   4Xp1 ` 3Xq        [14], [16]
+
+
+      8            p1 ` 16Xqp1 ` 32Xq                 ´8Xp1 ` 24Xq       [10], [16]
+
+
+      9             1 ` 36X ` 432X 2                  ´6Xp1 ` 27Xq       [10], [16]
+
+
+      10           p1 ` 4Xqp1 ´ 16Xq                   2Xp1 ` 15Xq       [10], [13], [16]
+
+
+      11         1 ´ 20X ` 56X 2 ´ 44X 3            4Xp1 ´ 8X ` 11X 2q   [16], [17]
+
+
+      12           p1 ´ 4Xqp1 ´ 16Xq                   4Xp1 ´ 8Xq        [16], [21]
+   APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                                          21
+
+                                         Table 4. Continued
+
+
+level                       B2                                            H                    References
+
+
+                                                              X
+ 13             p1 ` Xqp1 ´ 10X ´ 27X 2q                        p12 ` 175X ` 231X 2q           [19]
+                                                              8
+
+                                                                 X
+14 (A)          p1 ` 4Xqp1 ´ 10X ´ 7X 2 q                          p2 ` 51X ` 56X 2q           [18]
+                                                                 2
+
+                                                              X
+14 (B)         p1 ´ 4Xqp1 ´ 18X ` 49X 2 q                       p10 ´ 141X ` 392X 2q           [20], [25]
+                                                              2
+
+                                                                 3X
+15 (A)          p1 ´ 12Xqp1 ´ 2X ` 5X 2 q                           p2 ´ 11X ` 40X 2 q         [20]
+                                                                  2
+
+                                                                 3X
+15 (B)        p1 ` 12Xqp1 ` 22X ` 125X 2q                    ´      p2 ` 25Xqp3 ` 40Xq         [15]
+                                                                  2
+
+ 18                p1 ´ 12Xqp1 ´ 16Xq                               6Xp1 ´ 15Xq                [14], [16]
+
+
+ 20            p1 ´ 4Xqp1 ´ 12X ` 16X 2 q                        4Xp1 ´ 10X ` 18X 2 q          [29]
+
+                                                                  X
+ 21             p1 ` 4Xqp1 ´ 2X ´ 27X 2q                      ´     p2 ´ 47X ´ 240X 2q         [3]
+                                                                  2
+
+ 22             p1 ´ 8Xqp1 ´ 4X 2 ` 4X 3 q                  2Xp1 ´ 3Xqp1 ` 4X ´ 10X 2q         [3]
+
+
+ 23       p1 ´ X 2 ` X 3 qp1 ´ 8X ` 3X 2 ´ 7X 3 q   2Xp1 ´ X ´ X 2 ` 12X 3 ´ 15X 4 ` 14X 5q    [17]
+
+
+ 24            p1 ` 4Xqp1 ´ 4Xqp1 ´ 8Xq                          2Xp1 ` 5X ´ 64X 2q            [18], [42]
+
+                                                        X
+ 33      p1 ´ 2X ´ 11X 2qp1 ` 4X ` 8X 2 ` 4X 3 q    ´     p2 ´ 15X ´ 152X 2 ´ 404X 3 ´ 264X 4q [3]
+                                                        2
+
+                                                    X
+ 35      p1 ´ 2X ` 5X 2 qp1 ´ 8X ` 16X 2 ´ 28X 3q     p6 ´ 61X ` 296X 2 ´ 580X 3 ` 840X 4q     [3]
+                                                    2
+22                                   SHAUN COOPER
+
+
+     Theorem 4.4. Let ttpnqu be the sequence that satisfies the initial condition
+tp0q “ 1 and the three-term recurrence relation
+                pn ` 1q2 tpn ` 1q “ pαn2 ` αn ` βqtpnq ` γn2 tpn ´ 1q
+for n ě 0. Then in a neighborhood of x “ 0, the following identity holds:
+            ˜            ¸2                                             ˙n
+               8                       8 ˆ
+                                                       xp1 ´ αx ´ γx2 q
+                                              ˙      ˆ
+              ÿ
+                       n         1    ÿ     2n
+(4.17)            tpnqx     “                   tpnq                       .
+              n“0
+                              1 ` γx2 n“0 n               p1 ` γx2 q2
+
+    Proof. Note that the change of variables (3.3) along with (4.12) and (4.13)
+can be combined to give the overall change of variable
+                                                     xp1 ´ αx ´ γx2 q
+                   Z “ p1 ` γx2 qz 2    and X “                       .
+                                                        p1 ` γx2 q2
+Then apply Theorem 3.1 for the data in (4.14) and (4.15).                                
+    As already mentioned, the data in Tables 3 and 4 for level 4 corresponds to
+Ramanujan’s example worked out in detail in Theorem 4.1. It is called the classical
+theory. The data for levels 1, 2 and 3 correspond to what are called Ramanujan’s
+theories of elliptic functions to alternative bases, e.g., see [6] or [16, Chapter 4].
+    The recurrence relations for the sequences T pnq in Table 3 for levels 7, 10 and
+18 are of the form
+(4.18)    pn ` 1q3 T pn ` 1q “ p2n ` 1qpan2 ` an ` bqT pnq ` npcn2 ` dqT pn ´ 1q
+for pa, b, c, dq “ p6, 2, 64, ´4q, p13, 4, 27, ´3q and p14, 6, ´192, 12q, respectively. The
+recurrence (4.18) is a generalisation of the recurrences (3.17) and (4.16). Precisely,
+the recurrences (3.17) and (4.16) correspond to the special cases d “ 0 and c “ ´4d
+respectively of (3.17), and that is why the level 7, 10 and 18 sequences do not occur
+in Zagier’s examples in Section 2. The sequences T pnq nevertheless have interesting
+number theoretic properties. For example, A. Malik and A. Straub [31] showed that
+the sequences T pnq in Table 3 corresponding to levels 7, 10 and 18, as well as all of
+the sequences tpnq and spnq in Tables 1 and 2, all satisfy Lucas congruences of the
+form (1.4) for every prime p.
+     All of the sequences tT pnqu in Table 3 are integer valued, except for the sequence
+corresponding to level 13 which will be discussed in detail in Section 6. Before doing
+that, the level 11 theory will be discussed in Section 5. In Sections 7 and 8 a more
+detailed investigation is performed for the level 14 and ?      level 15 theories. This will
+result in new Apéry-like sequences that take values in Zr 2s for level 14, and values
+in Zris for level 15. The remaining sequences from Table 3 that satisfy four-term
+recurrence relations are investigated for Lucas congruences in Section 9.
+
+                               5. The level 11 theory
+    In this section we analyse the data in Tables 3 and 4 for level 11 in detail and
+make a conjecture. According to those tables, Theorem 3.1 can be applied to the
+functions            ˜                          ¸2
+                         8    8
+                        ÿ     ÿ
+                                    j 2 `jk`3k2               η2 η2
+                 Z“               q                and X “ 1 11
+                       j“´8 k“´8
+                                                                Z
+with data given by
+          B 2 “ 1 ´ 20X ` 56X 2 ´ 44X 3       and H “ 4Xp1 ´ 8X ` 11X 2q
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                        23
+
+
+to deduce that the coefficients T pnq in the expansion
+                                           8
+                                           ÿ
+                                    Z“          T pnqX n
+                                          n“0
+satisfy the four-term recurrence relation
+               pn ` 1q3 T pn ` 1q “ 2p2n ` 1qp5n2 ` 5n ` 2qT pnq
+                                        ´ 8np7n2 ` 1qT pn ´ 1q
+                                            ` 22np2n ´ 1qpn ´ 1qT pn ´ 2q.
+The single initial condition T p0q “ 1 is enough to start the recurrence. It follows
+from the q-expansions for X and Z that T pnq is always an integer. The first few
+             10
+terms tT pnqun“0 are given by
+  1, 4, 28, 268, 3004, 36784, 476476, 6418192, 88986172, 1261473136, 18200713168.
+Numerical computations suggest:
+    Conjecture 5.1. The sequence tT pnqu satisfies a Lucas congruence for every
+prime p.
+That is, for every prime p and any positive integer n,
+                        T pnq ” T pn0 qT pn1 q ¨ ¨ ¨ T pnr q pmod pq
+where n “ n0 ` n1 p ` ¨ ¨ ¨ ` nr pr is the p-adic expansion of n in base p.
+    The conjecture has been checked for all primes p ă 1000 and all n ă 50000.
+One way to approach the conjecture would be to find a formula for T pnq as a sum
+of binomial coefficients and then apply the methods of Malik and Straub [31]. At
+present, such a binomial sum is unknown.
+
+                               6. The level 13 theory
+    The entries in Tables 3 and 4 for level 13 are slightly different from, and can
+be deduced from, the results in [19]. In that reference the underlying functions,
+which we shall denote by X ˚ and Z ˚ , are defined by
+                          w                       1 `
+           X˚ “                      and Z ˚ “       13P pq 13 q ´ P pqq
+                                                                        ˘
+(6.1)                            2
+                    1 ` 6w ` 13w                 12
+            2   2
+where w “ η13 {η1 . By [19, Th. 8.1] we can deduce the alternative formula
+                                                 p1 ´ X ˚ q2{3
+(6.2)                          Z ˚ “ η12 η13
+                                          2
+                                             ˆ
+                                                   pX ˚ q7{6
+which resembles the other formulas in the column for Z in Table 3 apart from the
+factor of p1 ´ X ˚ q2{3 . Further, by [19, Theorems 6.3 and 7.2] it follows that the
+differentiation formula (4.10) and the differential equation (4.11) hold with
+           2                        2                   2X ˚ p1 ` 5X ˚ ´ 3X ˚ 2 ` 3X ˚ 3 q
+(6.3) pB ˚ q “ 1 ´ 12X ˚ ´ 16X ˚         and H ˚ “                                         .
+                                                                   p1 ´ X ˚ q2
+Observe that H ˚ is not a polynomial but is a rational function instead. The coef-
+ficients T ˚ pnq in the expansion
+                                          8
+                                                             n
+                                          ÿ
+                                  Z˚ “          T ˚ pnqX ˚
+                                          n“0
+24                                       SHAUN COOPER
+
+
+are integers and were shown in [20] to satisfy a six-term recurrence relation. By
+contrast, the data corresponding to level 13 in Tables 3 and 4 is for the functions
+                                       w                           η12 η13
+                                                                        2
+(6.4)                       X“                      and Z “
+                                 1 ` 5w ` 13w2                     X 7{6
+            2
+with w “ η13  {η12 as before. On comparing (6.4) with (6.1) and (6.2) we readily
+obtain the change of variable formulas
+                                  X˚
+                        X“                and Z “ p1 ´ X ˚ q1{2 Z ˚ .
+                                1 ´ X˚
+On making the change of variable and applying (6.1)–(6.3), it follows that X and Z
+satisfy the differentiation formula (4.10) and the differential equation (4.11) with
+B 2 and H given by
+                                                     X`
+      B 2 “ p1 ` Xqp1 ´ 10X ´ 27X 2 q and H “            12 ` 175X ` 231X 2 .
+                                                                              ˘
+                                                     8
+It then follows by Theorem 3.1 that the coefficients T pnq in the power series expan-
+sion
+                                        8
+                                        ÿ
+                                  Z“       T pnqX n
+                                            n“0
+satisfy the four-term recurrence relation
+                              3
+                                p2n ` 1qp3n2 ` 3n ` 1qT pnq
+             pn ` 1q3 T pn ` 1q “
+                              2
+                                   n
+                                ` p148n2 ` 27qT pn ´ 1q
+                                   4
+                                       3
+                                     ` p6n ´ 5qp6n ´ 1qp2n ´ 1qT pn ´ 2q
+                                       8
+with initial conditions T p0q “ 1, T p´1q “ 0, T p´2q “ 0. However, the first few
+terms are given by
+         3       91        1287 3 86931 4 1566669 5 59494799 6
+Z “ 1 ` X ` X2 `               X `        X `          X `             X ` ¨¨¨ ,
+         2       8          16        128          256          1024
+and the terms T pnq are not integers. We claim that 4n T pnq is always an integer.
+To show this, first recall from [19, Lemma 5.4] that
+                                   w                                           w13
+(6.5)        η124 “ U 6 ˆ                              24
+                                                  and η13 “ U6 ˆ                          ,
+                            p1 ` 5w ` 13w2 q4                           p1 ` 5w ` 13w2 q4
+where
+                                            8 ˆ
+                                                     jq j
+                                                   ˙
+                                           ÿ     j
+                                  U “1´                    ,
+                                           j“1
+                                                13 1 ´ q j
+      `j˘
+and     13   is the Legendre symbol. On using (6.5) in (6.4) we obtain
+(6.6)                            Z 2 “ U 2 ˆ p1 ` 5w ` 13w2 q
+and it follows from the definitions of U and w that the coefficients in the q-expansion
+of Z 2 are integers. Next, since
+                                                             8
+                              w                              ź p1 ´ q 13j q2
+                   X“                 ,         with w “ q                        ,
+                        1 ` 5w ` 13w2                        j“1
+                                                                    p1 ´ q j q2
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                    25
+
+
+it follows that the coefficients in the q-expansion of X are integers. Further, it is
+clear from the above that
+
+                         Z 2 “ 1 ` Opqq    and X “ q ` Opq 2 q.
+
+Hence, the coefficients zpnq in the expansion
+       8
+       ÿ
+Z2 “         zpnqX n “ 1 ` 3X ` 25X 2 ` 195X 3 ` 1729X 4 ` 16107X 5 ` 156481X 6 ` ¨ ¨ ¨
+       n“0
+
+are integers. Now write
+                                8
+                                ÿ
+  Z2 “ 1 ` I       where I “         zpnqX n “ 3X ` 25X 2 ` 195X 3 ` 1729X 4 ` ¨ ¨ ¨
+                               n“1
+
+so that I is a power series with integer coefficients and no constant term. By the
+binomial theorem we have
+                                                        8 ˆ ˙ˆ        ˙j
+                 2     ´1     2          ´1{2      2
+                                                        ÿ   2j      I
+           Z “ Z ˆ Z “ Z ˆ p1 ` Iq             “Z ˆ               ´      .
+                                                       j“0
+                                                             j      4
+
+When the expression on the right hand side is expanded in powers of X,` the ˘ only
+terms in the sum that contribute to the coefficient of X n are those Z 2 2j    I j
+                                                                          j p´ 4 q
+with 0 ď j ď n. Since Z 2 and I can each be expanded in power series in X with
+integer coefficients, it follows that 4n T pnq is an integer.
+    Let Spnq “ 4n T pnq. Then all of the above can be summarised as follows.
+
+    Theorem 6.1. Let tSpnqu be the sequence defined by the recurrence relation
+
+           pn ` 1q3 Spn ` 1q “ 6p2n ` 1qp3n2 ` 3n ` 1qSpnq
+                                  ` 4np148n2 ` 27qSpn ´ 1q
+                                        ` 24p6n ´ 5qp6n ´ 1qp2n ´ 1qSpn ´ 2q
+
+and initial conditions Sp0q “ 1, Sp´1q “ 0, Sp´2q “ 0. Let X and Z be defined
+by (6.4), i.e.,
+                                    w                      η12 η13
+                                                                2
+                        X“                      and   Z“           ,
+                              1 ` 5w ` 13w2                X 7{6
+          2
+with w “ η13 {η12 . Then Spnq is always an integer, and
+                                     8       ˆ ˙n
+                                    ÿ          X
+                               Z“       Spnq         .
+                                    n“0
+                                               4
+                                  10
+    The first few terms tSpnqun“0 are given by:
+
+    1, 6, 182, 5148, 173862, 6266676, 237979196, 9366227832, 378768328198,
+    15643121895492, 657035290739412.
+
+I did not find any Lucas property satisfied by the sequence tSpnqu. It is an open
+question as to whether this sequence has any interesting number theoretic proper-
+ties.
+26                                     SHAUN COOPER
+
+
+        7. Irrational sequences arising from the theory of level 14
+    Apéry-like sequences that arise from the level 14 theory have been studied in
+[18, Sec. 7], [20] and [25, Ex. 6]. In this section we present the detailed modular
+background. Four sequences emerge, including two irrational sequences which are
+new.
+    Let w`2 , w`7 and w`14 be the modular functions defined by
+                           η74 η14
+                                4
+                                               η23 η14
+                                                    3
+                                                                    η14 η14
+                                                                         4
+(7.1)              w`2 “           ,   w`7 “           ,   w`14 “           .
+                           η1 η24
+                             4                 η1 η73
+                                                 3                  η2 η74
+                                                                      4
+
+The notation w`m , where m P t2, 7, 14u, is an abbreviation for w14`m which denotes
+a fixed Hauptmodul for Γ0 p14q ` m. Let y`2 , y`7 and y`14 be the corresponding
+weight two modular forms defined by
+                           η15 η25             η14 η74              η25 η75
+                   y`2 “        3 ,    y`7 “        2 ,    y`14 “        3 .
+                           η73 η14             η22 η14              η13 η14
+Observe that
+(7.2)               w`2 y`2 “ w`7 y`7 “ w`14 y`14 “ η1 η2 η7 η14 .
+The q-expansions
+         w`2 “ q 3 ` Opq 4 q,     w`7 “ q ` Opq 2 q        and w`14 “ q ` Opq 2 q
+and
+                   1
+           y`2 “      ` Op1q, y`7 “ 1 ` Opqq and y`14 “ 1 ` Opqq,
+                   q2
+indicate that the pair of functions w`2 and y`2 may have different properties from
+the pairs w`7 , y`7 and w`14 , y`14 . Indeed, the functions w`7 and w`14 are related
+by [20, Thm. 3.3]
+                            1               1
+(7.3)                          ` 8w`7 “         ` w`14 ´ 7,
+                          w`7             w`14
+whereas w`2 is related to w`14 by the more complicated identity [20, Thm. 3.4]
+       1                   1      16     48                        2      3
+(7.4)     ` 2401w`2 “ 3 ´ 2 `                ` 32 ` 48w`14 ´ 16w`14    ` w`14 .
+      w`2                w`14    w`14   w`14
+The identity (7.3) could have been written in the form
+                       1                   1
+(7.5)                     ` 8w`7 ` ǫ “           ` w`14 ´ 7 ` ǫ,
+                      w`7               w`14
+for any constant ǫ. This suggests considering the functions Xǫ and Zǫ defined by
+                   1      1                     1
+(7.6)                  “     ` 8w`7 ` ǫ “             ` w`14 ´ 7 ` ǫ
+                   Xǫ    w`7                  w`14
+and
+                                       η1 η2 η7 η14
+(7.7)                            Zǫ “               ,
+                                           Xǫ
+so that
+                 1
+          Xǫ “ ` pǫ ´ 3q ` 11q ` 20q 2 ` 57q 3 ` 92q 4 ` 207q 5 ` Opq 6 q
+                 q
+and
+                                   2                                 2
+(7.8)     Zǫ “ y`7 ˆ p1 ` ǫw`7 ` 8w`7 q “ y`14 ˆ p1 ` pǫ ´ 7qw`14 ` w`14 q.
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                27
+
+
+The next result suggests that certain values of ǫ stand out as special.
+      Theorem 7.1. Let Bǫ and Hǫ be defined by
+           ´              ¯1{2 ´               ¯1{2 ´                         ¯1{2
+       Bǫ “ 1 ´ pǫ ´ 9qXǫ        1 ´ pǫ ´ 5qXǫ        1 ´ 2ǫXǫ ` pǫ2 ´ 32qXǫ2
+and
+              ˜
+                         1` 2
+                           7 ǫ ´ 50 ǫ ` 24 Xǫ ` 4 ǫ3 ´ 42 ǫ2 ` 26 ǫ ` 448 Xǫ 2
+                                          ˘     `                        ˘
+   Hǫ “ X ǫ ǫ ´ 4 ´
+                         2
+                                                                             ¸
+                                               3                ` 2     ˘ 3
+                                             ´ pǫ ´ 9q pǫ ´ 5q ǫ ´ 32 Xǫ .
+                                               2
+Then the differentiation formula (4.10) and the differential equation (4.11) hold for
+B “ Bǫ , H “ Hǫ , X “ Xǫ and Z “ Zǫ .
+   Proof. The results were proved for the case ǫ “ 9 in [20, Lemma 4.1 and
+Theorem 4.2]. The proofs in the other cases follow by making the change of variables
+                  1           1
+                    ´ǫ“           ´ 9 and Xǫ Zǫ “ Xǫ“9 Zǫ“9 .
+                 Xǫ         Xǫ“9
+                                                                                  
+      Now consider the expansion
+                                         8
+                                         ÿ
+                                  Zǫ “         Tǫ pnqXǫn .
+                                         n“0
+
+By Theorem 3.1, the coefficients Tǫ pnq satisfy the five-term recurrence relation
+(7.9)     pn ` 1q3 Tǫ pn ` 1q “ p2n ` 1qpp2ǫ ´ 7qpn2 ` nq ` ǫ ´ 4qTǫ pnq
+                             ´ npp6ǫ2 ´ 42ǫ ` 13qn2 ` ǫ2 ´ 8ǫ ` 11qTǫ pn ´ 1q
+                             ` np2n ´ 1qpn ´ 1qp2ǫ3 ´ 21ǫ2 ` 13ǫ ` 224qTǫpn ´ 2q
+                             ´ npn ´ 1qpn ´ 2qpǫ ´ 5qpǫ ´ 9qpǫ2 ´ 32qTǫpn ´ 3q.
+The single initial
+               ? condition
+                    (        Tǫ p0q “ 1 is enough to start the recurrence.
+If ǫ P 5, 9, ˘ 32 then the degree of Hǫ drops by one, the function Bǫ also sim-
+plifies, and the recurrence relation (7.9) reduces to a four-term relation of the form
+(7.10) pn ` 1q3 Tǫ pn ` 1q “ p2n ` 1qpan2 ` an ` bqTǫ pnq ` npcn2 ` dqTǫ pn ´ 1q
+                                                      ` enp2n ´ 1qpn ´ 1qTǫ pn ´ 2q.
+                                              ?           ?
+It may be noted that the values ǫ “ 5, 9, 32 and ´ 32 are precisely the values
+that make one of the sides of (7.5) a square, and we will write T14A pnq, T14B pnq,
+T14C pnq and T14C pnq, respectively, for Tǫ pnq in these cases.
+     The sequence tT14B pnqu was first studied in [25] and investigated further in [20].
+The sequence tT14A pnqu seems to have first arisen in [18] in the course of proving
+some conjectures of Z.-W. Sun [40]. The sequences tT14A pnqu and tT14B pnqu are
+listed in Table 3 along with the corresponding modular forms. The sequences
+tT14C pnqu and tT14C pnqu are new.
+     The first few terms of the sequences tT14A pnqu, tT14B pnqu and tT14C pnqu are
+listed in Table 5. If                              ?
+                                T14C pnq “ u ` v 2
+28                                 SHAUN COOPER
+
+
+for some integers u and v then
+                                                 ?
+                                 T14C pnq “ u ´ v 2,
+so that T14C pnq is obtained from T14C pnq by conjugation.
+    The values of the constants a, b, c,?d and e corresponding to the recurrence
+relation (7.10) for the values ǫ “ 5, 9, ˘ 32 are given in Table 7 under the heading
+level 14.
+    The following formulas, involving binomial sums, were proved in [18]:
+                    ÿ ˆ n ` j ˙ˆ2j ` 2k˙ˆ2k˙2 ˆk ˙
+        T14A pnq “
+                    j,k
+                         2j ` 2k      j`k       k     j
+                               ˆ          ˙ˆ         ˙ˆ   ˙ˆ          ˙ˆ     ˙
+                    ÿ             n`j        2j ` 2k 2k        j ` 2k   j`k
+                 “ p´1qn´j
+                    j,k
+                                 2j ` 2k      j`k       k         k       k
+                        ˆ
+                    ÿ n`j´k       ˙ˆ          ˙ˆ       ˙2 ˆ        ˙
+                                      2j ` 2k     j`k         2j
+                 “                                                  p´3qn´j´3k .
+                    j,k
+                          2j ` 2k       j ` k       k       j `  k
+From (7.7) we have
+                                  Zǫ Xǫ “ η1 η2 η7 η14
+is independent of ǫ, and on using (7.6) it follows further that
+ 8          ˆ               ˙n`1
+ ÿ                  w
+     Tǫ pnq               2
+                                 “ w ´ 4w2 ` 16w3 ´ 72w4 ` 368w5 ´ 2080w6 ` ¨ ¨ ¨
+n“0
+              1 ` ǫw ` 8w
+is also independent of ǫ. In particular,
+                                ? (      the generating functions for the four se-
+quences tTǫ pnqu for ǫ P 5, 9, ˘ 32 are related as follows.
+     Theorem 7.2. The following identity holds, in a neighborhood of w “ 0:
+      8           ˆ              ˙n`1    8           ˆ              ˙n`1
+      ÿ                  w              ÿ                    w
+         T14A pnq                     “     T14B pnq
+     n“0
+                    1 ` 5w ` 8w2        n“0
+                                                       1 ` 9w ` 8w2
+                                         8           ˆ                ˙n`1
+                                        ÿ                     w
+                                      “     T14C pnq       ?
+                                        n“0            1 ` 32w ` 8w2
+                                         8           ˆ                ˙n`1
+                                        ÿ                     w
+                                      “     T14C pnq       ?                .
+                                        n“0            1 ´ 32w ` 8w2
+    We end the section with a conjectural congruence identity that has been tested
+extensively by computer.
+    Conjecture 7.3. The sequences tT14A pnqu and tT14B pnqu satisfy the Lucas
+congruence (1.4) for every prime p. The sequences tT14C pnqu and tT14C pnqu satisfy
+the Lucas congruence for a prime p if and only if p “ 2 or p is congruent to 1 or 7
+modulo 8.
+
+      8. Complex valued sequences arising from the level 15 theory
+    Despite having many similarities, the level 15 theory has only been studied
+in [20]. For example, in the last section of [18], it was noted with surprise that
+while the level 14 theory occurred several times in that work, the level 15 theory
+did not show up at all. In this section we develop the modular background and
+obtain four sequences, three of which are new.
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                       29
+
+
+            Table 5. The first few terms of the level 14 sequences tTǫ pnqu
+                                                                                      ?
+        n   T14A pnq : ǫ “ 5 T14B pnq : ǫ “ 9                      T14C pnq : ǫ “      32
+        0          1                        1                               1
+                                                                          ?
+        1          1                        5                      ´4 ` 4 2
+                                                                          ?
+        2          9                        33                     56 ´ 32 2
+                                                                            ?
+        3          49                       269                  ´520 ` 416 2
+                                                                            ?
+        4         385                      2545                  6512 ´ 4224 2
+                                                                              ?
+        5        2961                      26565               ´69664 ` 52416 2
+                                                                              ?
+        6        24801                 295785                  862904 ´ 582400 2
+                                                                                ?
+        7       212409                3441765                ´9870928 ` 7232544 2
+                                                                                ?
+        8      1878129                41336145              123164432 ´ 84724224 2
+                                                                                   ?
+        9      16924945              508419125            ´1472036416 ` 1063509568 2
+                                                                                   ?
+      10      155204329             6370849633            18601926816 ´ 12933544448 2
+
+
+    Using similar notation as for the previous section, let w`3 , w`5 and w`15 be
+the modular functions defined by
+                               η53 η15
+                                    3
+                                                     η32 η15
+                                                          2
+                                                                          η13 η15
+                                                                               3
+(8.1)                  w`3 “           ,     w`5 “           ,   w`15 “           ,
+                               η1 η33
+                                 3                   η1 η52
+                                                       2                  η3 η53
+                                                                            3
+
+and let y`3 , y`5 and y`15 be the corresponding weight two modular forms defined
+by
+                          η4 η4           η3 η3          η4 η4
+                   y`3 “ 21 23 , y`5 “ 1 5 , y`15 “ 23 25 .
+                          η5 η15         η3 η15          η1 η15
+Analogous to (7.2) we have
+(8.2)                   w`3 y`3 “ w`5 y`5 “ w`15 y`15 “ η1 η3 η5 η15 .
+Proceeding as in the previous section, the q-expansions
+            w`3 “ q 2 ` Opq 3 q,      w`5 “ q ` Opq 2 q          and w`15 “ q ` Opq 2 q
+and
+                  1
+              y`3 “ ` Op1q, y`5 “ 1 ` Opqq and y`15 “ 1 ` Opqq,
+                  q
+suggest that the pair of functions w`3 and y`3 may have different properties from
+the pairs w`5 , y`5 and w`15 , y`15 . The functions w`5 and w`15 are related by
+[20, Thm. 5.3]
+                                1                1
+(8.3)                              ` 9w`5 ` 5 “      ´ w`15 ,
+                               w`5              w`15
+whereas w`3 is related to w`5 by the more complicated identity [20, Thm. 5.4]
+                        1             1    1              2
+(8.4)                      ´ 125w`3 “ 2 `     ´ 9w`5 ´ 81w`5 .
+                       w`3           w`5  w`5
+30                                  SHAUN COOPER
+
+
+The identity (8.3) could have been written in the form
+                       1                      1
+(8.5)                     ` 9w`5 ` 5 ` ǫ “        ´ w`15 ` ǫ
+                     w`5                    w`15
+for any constant ǫ. This suggests considering the functions Xǫ and Zǫ defined by
+                  1      1
+(8.6)               “        ´ w`15 ` ǫ and Xǫ Zǫ “ η1 η3 η5 η15
+                 Xǫ    w`15
+so that
+                                                     2
+(8.7)                      Zǫ “ y`15 ˆ p1 ` ǫw`15 ´ w`15 q.
+To help determine interesting values of ǫ, we have the following analogue of Theo-
+rem 7.1.
+      Theorem 8.1. Let Bǫ and Hǫ be defined by
+           ´              ¯1{2 ´                ¯1{2 ´                       ¯1{2
+       Bǫ “ 1 ´ pǫ ´ 1qXǫ        1 ´ pǫ ` 11qXǫ       1 ´ 2ǫXǫ ` pǫ2 ` 4qXǫ2
+and
+              ˜
+                         1` 2
+                           7 ǫ ` 34 ǫ ´ 8 Xǫ ` 4 ǫ3 ` 30 ǫ2 ´ 14 ǫ ` 40 Xǫ 2
+                                         ˘    `                        ˘
+     Hǫ “ X ǫ ǫ ` 2 ´
+                         2
+                                                                              ¸
+                                                   3                ` 2   ˘ 3
+                                                  ´ pǫ ´ 1q pǫ ` 11q ǫ ` 4 Xǫ .
+                                                   2
+Then the differentiation formula (4.10) and the differential equation (4.11) hold for
+B “ Bǫ , H “ Hǫ , X “ Xǫ and Z “ Zǫ .
+   Proof. The identities were proved for the case ǫ “ 1 in [20, Lemma 6.1 and
+Theorem 6.2]. The proofs in the other cases follow by the change of variables
+                 1           1
+                    ´ǫ“          ´ 1 and Xǫ Zǫ “ Xǫ“1 Zǫ“1 .
+                Xǫ         Xǫ“1
+                                                                              
+      Now consider the expansion
+                                         8
+                                         ÿ
+                                  Zǫ “         Tǫ pnqXǫn .
+                                         n“0
+
+By Theorem 3.1, the coefficients Tǫ pnq satisfy the five-term recurrence relation
+(8.8)      pn ` 1q3 Tǫ pn ` 1q “ p2n ` 1qpp2ǫ ` 5qpn2 ` nq ` ǫ ` 2qTǫ pnq
+                             ´ npp6ǫ2 ` 30ǫ ´ 7qn2 ` ǫ2 ` 4ǫ ´ 1qTǫ pn ´ 1q
+                             ` np2n ´ 1qpn ´ 1qp2ǫ3 ` 15ǫ2 ´ 7ǫ ` 20qTǫ pn ´ 2q
+                             ´ npn ´ 1qpn ´ 2qpǫ ´ 1qpǫ ` 11qpǫ2 ` 4qTǫ pn ´ 3q.
+If ǫ P t1, ´11, ˘2iu then the degree of Hǫ drops by one, the function Bǫ also
+simplifies, and the recurrence relation (8.8) reduces to a four-term relation of the
+form (7.10). It may be noted that the values ǫ “ 1, ´11, 2i and ´2i are precisely the
+values that make one of the sides of (8.5) a square. The terms in the sequences in
+these cases will be denoted by T15A pnq, T15B pnq, T15C pnq and T15C pnq, respectively.
+The sequence T15A pnq was studied in [20]. The other three sequences are (until now)
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                 31
+
+
+unpublished; I found them in 2015 and presented them at the NTDU conference in
+2015, [15].
+     The values of the contants a, b, c, d and e are given in Table 7 under the heading
+level 15. The first few terms in the sequences corresponding to ǫ P t1, ´11, 2iu are
+listed in Table 6. The case ǫ “ ´2i is not listed in Table 6 as the corresponding
+data will just be the complex conjugate of the data obtained for ǫ “ 2i. For each
+sequence, the single initial condition Tǫ p0q “ 1 is enough to start the recurrence.
+From (8.6) we have
+                                  Zǫ Xǫ “ η1 η3 η5 η15
+is independent of ǫ, and on using (7.6) it follows further that
+  8         ˆ              ˙n`1
+ ÿ                 w
+     Tǫ pnq              2
+                                “ w ` 2w2 ` 11w3 ` 72w4 ` 545w5 ` 4450w6 ` ¨ ¨ ¨
+ n“0
+              1 ` ǫw ´ w
+is also independent of ǫ. In particular, the generating functions for the four se-
+quences tTǫ pnqu for ǫ P t1, ´11, ˘2iu are related as follows.
+      Theorem 8.2. The following identity holds, in a neighborhood of w “ 0:
+         8           ˆ            ˙n`1    8           ˆ              ˙n`1
+        ÿ                  w             ÿ                    w
+            T15A pnq                   “     T15B pnq
+        n“0
+                       1 ` w ´ w2        n“0
+                                                        1 ´ 11w ´ w2
+                                          8           ˆ              ˙n`1
+                                         ÿ                    w
+                                       “     T15C pnq
+                                         n“0
+                                                        1 ` 2iw ´ w2
+                                          8           ˆ              ˙n`1
+                                         ÿ                    w
+                                       “     T15C pnq                     .
+                                         n“0
+                                                        1 ´ 2iw ´ w2
+      We end this section with a conjecture that is the analogue of Conjecture 7.3.
+    Conjecture 8.3. The sequences tT15A pnqu and tT15B pnqu satisfy the Lucas
+congruence for every prime p. The sequences tT15C pnqu and tT15C pnqu satisfy the
+Lucas congruence for a prime p if and only if p “ 2 or p is congruent to 1 modulo 4.
+
+
+              9. Levels 20, 21 and 24, and a general conjecture
+    In this section we will consider the remaining entries in Table 3 for which the
+coefficients T pnq satisfy a four-term recurrence relation, namely levels 20, 21 and 24.
+    First, by applying Theorem 3.1 to the data in Tables 3 and 4 for levels 20 and
+21, we obtain the four-term recurrence relations
+pn ` 1q3 T pn ` 1q “ 4p2n ` 1qp2n2 ` 2n ` 1qT pnq
+                     ´ 16np4n2 ` 1qT pn ´ 1q ` 8p2n ´ 1q3 T pn ´ 2q
+
+and
+
+pn ` 1q3 T pn ` 1q “ ´p2n ` 1qpn2 ` n ` 1qT pnq
+                     ` np35n2 ` 12qT pn ´ 1q ` 6p2n ´ 1qp3n ´ 1qp3n ´ 2qT pn ´ 2q,
+respectively. Neither of these recurrence relations are self-starting in the sense that
+specifying the single initial condition T p0q “ 1 is not enough to start the recurrence;
+in order to handle the cases n “ 0 and n “ 1 it is also necessary to stipulate that
+32                                  SHAUN COOPER
+
+
+          Table 6. The first few terms of the level 15 sequences tTǫ pnqu
+
+      n    T15A pnq : ǫ “ 1 T15B pnq : ǫ “ ´11            T15C pnq : ǫ “ 2i
+      0           1                    1                          1
+      1           3                  ´9                        2 ` 2i
+      2           15                  87                       6 ` 8i
+      3          105                ´867                      44 ` 52i
+      4          855                 8775                    290 ` 480i
+      5         7533               ´89559                   1612 ` 4372i
+      6         69909               918141                 7140 ` 39568i
+      7        673515             ´9432873                2536 ` 361688i
+      8       6673095             96984423              ´559166 ` 3303552i
+      9       67565445           ´997061295           ´10693900 ` 29823140i
+     10      696024945           10245169737         ´151732284 ` 264070928i
+
+
+T p´1q “ 0 and T p´2q “ 0. Moreover, no Lucas congruences for these sequences
+have been found.
+    On the other hand, applying Theorem 3.1 to the data in Tables 3 and 4 for
+level 24 gives the recurrence relation
+(9.1) pn ` 1q3 T pn ` 1q “ 2p2n ` 1qp2n2 ` 2n ` 1qT pnq
+                            ` 4np4n2 ` 1qT pn ´ 1q ´ 64npn ´ 1qp2n ´ 1qT pn ´ 2q,
+and the single initial condition T p0q “ 1 is enough to start the recurrence relation.
+That is because the coefficient of T pn ´ 1q contains a factor of n, and the coefficient
+of T pn ´ 2q contains a factor of npn ´ 1q. Furthermore, numerical evidence suggests:
+     Conjecture 9.1. The sequence defined by the recurrence relation (9.1) and
+initial condition T p0q “ 1 satisfies a Lucas congruence for all primes p.
+     Now that we have investigated all of the four-term recurrence relations in
+Table 3, it appears that the sequences which satisfy Lucas congruences are the
+self-starting sequences. By Theorem 3.1, the sequence T pnq satisfies a four-term
+recurrence relation if the corresponding polynomials B 2 and H are of degree 3, i.e.,
+          B 2 “ 1 ` g1 X ` g2 X 2 ` g3 X 3   and H “ h1 X ` h2 X 2 ` h3 X 3
+and the recurrence relation is given by
+          pn ` 1q3 T pn ` 1q
+               ` n ` 21 g1 n2 ` g1 n ´ 2h1 T pnq
+                 `       ˘`                 ˘
+
+                     ` n g2 n2 ´ g2 ´ 2h2 T pn ´ 1q
+                         `               ˘
+
+                         ` n ´ 12 g3 n2 ´ g3 n ´ 2g3 ´ 2h3 T pn ´ 2q “ 0.
+                            `     ˘`                      ˘
+
+The sequence will be self-starting provided the single initial condition T p0q “ 1
+can be used to start the recurrence, and this will be the case when n divides the
+coefficient of T pn ´ 1q and when npn ´ 1q divides the coefficient of T pn ´ 2q. The
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                     33
+
+
+first condition is already satisfied, and the second condition will be satisfied if and
+only if g3 “ ´h3 , in which case the recurrence relation becomes
+
+                   pn ` 1q3 T pn ` 1q
+                        ` n ` 21 g1 n2 ` g1 n ´ 2h1 T pnq
+                          `       ˘`                  ˘
+
+                              ` n g2 n2 ´ g2 ´ 2h2 T pn ´ 1q
+                                  `               ˘
+
+                                  ` g3 npn ´ 1q n ´ 12 T pn ´ 2q “ 0,
+                                               `       ˘
+
+
+or equivalently
+
+(9.2)   pn ` 1q3 T pn ` 1q “ p2n ` 1qpan2 ` an ` bqT pnq ` npcn2 ` dqT pn ´ 1q
+                                                        ` enp2n ´ 1qpn ´ 1qT pn ´ 2q,
+
+where
+                  g1                                                    g3   h3
+         a“´         ,   b “ h1 ,   c “ ´g2 ,   d “ g2 ` 2h2 ,    e“´      “    .
+                  2                                                     2    2
+Table 7 contains the values of the parameters pa, b, c, d, eq for which the sequence
+defined by the recurrence relation (9.2) and initial condition T p0q “ 1 is conjectured
+to satisfy Lucas congruences.
+
+
+                             10. Asymptotic expansions
+     An asymptotic formula for the Apéry numbers was mentioned in (1.5). We
+seek analogous asymptotic expansions for sequences defined by the recurrence re-
+lation (3.11) in Theorem 3.1, viz.
+               k
+               ÿ                                            k
+                                                            ÿ
+(10.1) pn`1q         gj pn`1´ 2j qpn`1´jqT pn`1´jq “ 2            hj pn`1´ 2j qT pn`1´jq,
+               j“0                                          j“1
+
+where gj and hj are constants and g0 “ 1. We start with the ansatz
+                                     ˆ                  ˙
+                                           b1   b2
+(10.2)                T pnq „ C nα Rn 1 `     ` 2 ` ¨¨¨
+                                           n    n
+
+and substitute in (10.1). To compute the expansion, note that for j “ 0, 1, 2, . . . we
+have
+                    pn ` 1 ´ jqα Rn`1´j
+                                         ˆ                                       ˙
+   T pn ` 1 ´ jq                                   b1            b2
+                 “                         1`            `               ` ¨¨¨
+       nα R n             nα      Rn`1         n`1´j        pn ` 1 ´ jq2
+                              αpj ´ 1q αpα ´ 1q pj ´ 1q2
+                        ˆ                                        ˙
+                     1
+                 “ j 1´                `                   ` ¨¨¨
+                    R            n           2        n2
+                             ˆ                              ˙
+                                   b1   pj ´ 1qb1 ` b2
+                           ˆ 1`       `                ` ¨¨¨ .
+                                   n          n2
+
+Now divide (10.1) by nα Rn`1 n2 pn`1q and substitute the above expansion to obtain
+34                                        SHAUN COOPER
+
+
+
+             Table 7. Parameters for the four-term recurrence relation
+                 pn ` 1q3 T pn ` 1q “ p2n ` 1qpan2 ` an ` bqT pnq
+                          ` npcn2 ` dqT pn ´ 1q ` enp2n ´ 1qpn ´ 1qT pn ´ 2q
+             and initial condition T p0q “ 1 that produce sequences which are
+             conjectured to satisfy Lucas congruences.
+
+
+     Level    Name         a          b             c           d               e
+
+
+      11      T11 pnq      10         4           ´56           ´8             22
+
+
+             T14A pnq      3          1            47            4             14
+
+
+      14     T14B pnq      11         5           ´121         ´20             98
+
+                         ?          ?             ?            ?              ?
+             T14C pnq   8 2´7      4 2´4       168 2 ´ 205   32 2 ´ 43   28p11 2 ´ 16q
+
+                          ?          ?          ?           ?             ?
+             T14C pnq   ´8 2 ´ 7   ´4 2 ´ 4 ´168 2 ´ 205 ´32 2 ´ 43 ´28p11 2 ` 16q
+
+
+             T15A pnq      7          3           ´29           ´4             30
+
+
+      15     T15B pnq     ´17        ´9           ´389         ´76           ´750
+
+
+             T15C pnq    5 ` 4i     2 ` 2i      31 ´ 60i      5 ´ 8i       ´40 ´ 30i
+
+
+             T15C pnq    5 ´ 4i     2 ´ 2i      31 ` 60i      5 ` 8i       ´40 ` 30i
+
+
+      24      T24 pnq      4          2            16            4             ´64
+
+
+
+      k
+                                             αpj ´ 1q αpα ´ 1q pj ´ 1q2
+           ˆ           ˙ˆ           ˙ˆ                                        ˙
+      ÿ gj        j´1          j´2
+               1´          1´            1´           `                 ` ¨¨¨
+      j“0
+          Rj        n           2n              n        2        n2
+                     ˆ                               ˙
+                           b1   pj ´ 1qb1 ` b2
+                   ˆ 1`       `                ` ¨¨¨
+                           n          n2
+           k     ˆ         ˙
+          ÿ   hj   1
+      “2              ` ¨¨¨ ,
+          j“1
+              R j n2
+
+where we have expanded as far as terms involving n´2 .
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                            35
+
+
+    Equating coefficients of n0 gives
+                                             k
+                                             ÿ gj
+                                                        “ 0.
+                                             j“0
+                                                   Rj
+                                                                 k
+                                                                 ÿ
+Hence, R´1 is a root of the polynomial Gpxq “ 1 `                      gj xj .
+                                                                 j“1
+    Next, equating coefficients of n´1 gives
+             k      ˆ                               ˙        k
+            ÿ   gj                pj ´ 1q                   ÿ   gj
+                  j
+                     ´pj  ´ 1q ´          ´ αpj ´ 1q  ` b 1        “ 0.
+            j“0
+                R                    2                      j“0
+                                                                Rj
+
+On using the fact that R´1 is a root of Gpxq and simplifying, we obtain
+          k      ˆ     ˙      k
+         ÿ   gj     3j        ÿ  jgj            3
+               j
+                  ´      “ α       j
+                                     , i.e., ´ G1 pR´1 q “ αG1 pR´1 q.
+         j“0
+             R       2       j“0
+                                 R              2
+
+If we assume further that R´1 is a simple root of G, then it follows that α “ ´3{2.
+    Setting α “ ´3{2 and equating coefficients of n´2 gives
+                   k                                        k
+                      gj j 2
+                          ˆ                          ˙
+                  ÿ                     b1         1       ÿ   hj
+                        j
+                              ` b 1 j ´    ` b 2 ´     “ 2        .
+                  j“0
+                      R     8           2          8       j“1
+                                                               Rj
+
+Once again we use the fact that R´1 a root of Gpxq to simplify and obtain
+                                 k                  k            k
+                                 ÿ jgj           1 ÿ j 2 gj     ÿ   hj
+                            b1             j
+                                             `              “ 2         ,
+                                 j“0
+                                       R         8 j“0 Rj       j“1
+                                                                    R j
+
+
+and this can be solved to give
+                                        16HpR´1 q ´ G˚˚ pR´1 q
+                                 b1 “                          ,
+                                             8G˚ pR´1 q
+where
+(10.3)
+             k                                                                     ˆ      ˙
+             ÿ                               d                                 d      d
+   Hpxq “         hj xj ,   G˚ pxq “ x         Gpxq      and G   ˚˚
+                                                                      pxq “ x       x Gpxq .
+            j“1
+                                            dx                                dx     dx
+If needed, additional coefficients b2 , b3 , . . . could be computed by expanding further
+and equating coefficients of n´3 , n´4 , . . ..
+     It is well-known that the value of C in (10.2) cannot be determined solely from
+the recurrence relation. Instead, forward differences can be used to determine the
+value of C accurately, e.g., see [43, p. 954] for a description of the method. Then
+the PSLQ algorithm can be used to conjecture an exact value of the constant.
+Alternatively, if additional facts are known about the sequence, for example if a
+representation as a binomial sum is available, then it may be possible to compute
+the value of C analytically, e.g., see Hirschhorn [26], [28]. In principle, Hirschhorn’s
+approach could be applied to the sequences T14A and T24 , but binomial sums are
+not known for the other sequences in Table 7 so the values of C are determined
+numerically and hence are conjectural.
+     The calculations and discussions above can be used in conjunction with Theo-
+rem 3.1 and summarised as follows.
+36                                 SHAUN COOPER
+
+
+    Theorem 10.1. Suppose Z “ ZpXq is analytic in a neighbourhood of X “ 0
+with Zp0q “ Z0 ‰ 0, and satisfies the second order non-linear differential equation
+                                        1     2
+                              D2 Z ´      pDZq “ HZ,
+                                       2Z
+where D is the differential operator
+                                                  d
+                                    D “ BX          ,
+                                                 dX
+where
+                             ?                             k
+                                                           ÿ
+                        B“    G     and     G“1`                 gj X j ,
+                                                           j“1
+and
+                                          k
+                                          ÿ
+                                   H“           hj X j .
+                                          j“1
+
+Suppose Gpxq has a unique root r0 of smallest modulus and assume that r0 is simple.
+Then the coefficients T pnq in the power series expansion
+                                        8
+                                        ÿ
+                                  Z“         T pnqX n
+                                       n“0
+
+have an asymptotic expansion given by
+                                       ˆ          ˆ ˙˙
+                                            b1     1
+(10.4)               T pnq „ C n´3{2 Rn 1 `    `O
+                                            n      n2
+                          16Hpr0 q ´ G˚˚ pr0 q
+where R “ 1{r0 and b1 “                        , and G˚ and G˚˚ are defined by (10.3).
+                              8G˚ pr0 q
+    It is useful to do some checks of this formula with known results. By the
+discussion preceding and following Theorem 3.2 we have corresponding to the Apéry
+numbers
+                                                                  pα2 ` 4γqx2
+     Gpxq “ 1 ` 2αx ` pα2 ` 4γqx2 and Hpxq “ p2β ´ αqx ´
+                                                                        2
+                                                                                  ?
+with pα, β, γq “ p´17, ´6, ´72q. Solving Gpxq “ 0 gives smallest root r0 “ 17 ´ 12 2
+and hence
+                              1             ?         ?
+                         R“      “ 17 ` 12 2 “ p1 ` 2q4 .
+                              r0
+Furthermore,
+                                                                       ?
+                16Hpr0 q ´ G˚˚ pr0 q
+                                                 ˇ
+                                        57 ´ 6x ˇˇ             3 15 2
+          b1 “                       “                     “´ `           .
+                    8G˚ pr0 q          8x ´ 136 ˇx“17´12?2     4      64
+Hence we obtain for the Apéry numbers
+                                         ?
+                                ? 4
+                                    ˆ               ˆ ˙˙
+                      C                15 2 ´ 48     1
+            Apnq „ 3{2 p1 ` 2 2q 1 `             `O      .
+                     n                    64n        n2
+                                                                                ?   2
+The value of C may be determined numerically and we find that C “ p1`2            2q
+                                                                          29{4 π 3{2
+                                                                                     .
+These results are in agreement with Hirschhorn [26] and [27], where coefficients of
+1{n2 and 1{n3 are also determined.
+    APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                        37
+
+
+     As another example, consider the case of level 7. From Table 4 we have that
+Gpxq “ p1 ` xqp1 ´ 27xq and Hpxq “ 4xp1`3xq. The root of G of smallest modulus
+is r0 “ 1{27 and therefore R “ 27. Moreover,
+                  16Hpr0 q ´ G˚˚ pr0 q
+                                                     ˇ
+                                         ´45 ´ 150x ˇˇ          65
+             b1 “                      “                   “´      .
+                        8G˚ pr0 q        104 ` 216x ˇ          144
+                                                               x“1{27
+
+Hence we obtain
+                                           ˆ             ˆ ˙˙
+                                 C       n       65       1
+                      T pnq „         27    1 ´      ` O      .
+                                n 3{2           144n      n2
+Once ?again, the value of C may be determined numerically and we find that
+C “ 4π27
+       3{2 , and all of this is in agreement with another result of Hirschhorn [28].
+
+    Theorem 10.1 can be used to determine the parameters R and b1 in the as-
+ymptotic expansions for the eight sequences in Table 7. The polynomials G and
+H for the sequences T11 , T14A , T14B , T15A , T15B , and T24 can be found in Table 4,
+and the polynomials for the other sequences can be extracted from Theorems 7.1
+and 8.1. The corresponding parameter C in each asymptotic expansion is deter-
+mined numerically using finite differences. The results are summarised in Table 8.
+The result in the table for T14B pnq agrees with the formula given by Guillera and
+Zudilin [25, Ex. 6].
+    The point to note is that the dominant term in the asymptotic expansion can
+be determined, up to the constant C, simply by inspecting the polynomials G “ B 2
+in Table 4. And if a finer approximation such as the 1{n term is required, then the
+polynomial H in Table 4 comes into play.
+
+                  11. Further conjectures: supercongruences
+    Suppose T p0q “ 1 and that tT pnqu satisfies a Lucas congruence for a prime p;
+that is, for all positive integers n,
+                       T pnq ” T pn0 qT pn1 q ¨ ¨ ¨ T pnr q   pmod pq,
+                                   r
+where n “ n0 ` n1 p ` ¨ ¨ ¨ ` nr p is the p-adic expansion of n in base p. Then since
+pn “ n0 p ` n1 p2 ` ¨ ¨ ¨ ` nr pr`1 it follows immediately that the congruence
+                                T ppnq ” T pnq pmod pq
+holds for all positive integers n. For the Apéry numbers it was shown by Gessel [23]
+that a stronger congruence holds, namely for all primes p ě 5 and all positive
+integers n,
+(11.1)                          T ppnq ” T pnq pmod p3 q,
+where T pnq “ Apnq are the Apéry numbers. Such a congruence, involving a power
+of the prime p, is called a supercongruence. The Apéry numbers are the sequence
+labelled 6(A) in Table 2 and it is natural to check if other sequences in Table 7
+satisfy this type of congruence. Chan et al [9, Theorem 2.3] proved that the
+congruence (11.1) also holds for the sequence labelled 6(B) in Table 2.1 They
+conjectured [9, Conjecture 3.1] that the congruence also holds for the Almkvist–
+Zudilin numbers labelled 6(C) and this has been proved by T. Amdeberhan and
+R. Tauraso [2]. Further results about supercongruences satisfied by the sequences
+
+    1The absolute values of the numbers spnq labelled 6(B) in Table 2 are called Domb numbers.
+38                                                      SHAUN COOPER
+
+             Table 8. Parameters  in theˆasymptotic expansion
+                       Rn
+                          ˆ                  ˙˙
+                               b1         1
+             T pnq „ C 3{2 1 `     `O           .
+                      n        n          n2
+
+
+          Sequence                       R                                 b1                  Conjectured value of C
+                                                                      ´2           ´1
+                                                            ˆ                           ˙
+                                    20  56  44      1           275R ´ 184R ` 21            xR
+                               1´      ` 2 ´ 3 “0 ´                                               “ 0.3287368 . . . , where
+          T11 pnq                   R   R   R       8            33R´2 ´ 28R´1 ` 5          π 3{2
+
+                                so R “ 16.82750 . . .           “ ´0.3995791 ¨ ¨ ¨          210 ¨ 11x6 ` 25 ¨ 29x2 ´ 11 “ 0
+                                                                             ?                      ?       ˆ ?         ˙1{2
+                                         ?                        223 1025 2                 5`4 2            9 2´8
+       T14A pnq, ǫ “ 5                5`4 2                     ´      `                           3{2
+                                                                                                         ˆ
+                                                                  196    3136                  4π                 14
+                                                                          ?                         ?                 ? ˙1{2
+                                           ?                                                p1 ` 2 2q2
+                                                                                                             ˆ
+                                                                     7 69 2                                     8´5 2
+       T14B pnq, ǫ “ 9               p1 ` 2 2q2                   ´ `                              3{2
+                                                                                                           ˆ
+                                                                     4   64                    4π                   2
+                                                                           ?                             ˆ ?          ˙1{2
+                     ?                   ?                         443 60 2                      8         8 2 ´ 11
+     T14C pnq, ǫ “       32             8 2                            ´                              ˆ
+                                                                   392    49                   π 3{2            7
+                                                                           ?                        ?         ˆ?        ? ˙
+                    ?                      ?                      339 201 2                 p1 ` 2 2q2            14      7
+     T14C pnq, ǫ “ ´ 32             ´p1 ` 2 2q2                        `                                   ˆ          `
+                                                                  784    196                    π 3{2             7      14
+                                                                                                            ?
+                                                                            489                            6 3
+       T15A pnq, ǫ “ 1                   12                            ´
+                                                                           1000                            5π 3{2
+                                                                                                             ?
+                                                                           3                              12 3
+     T15B pnq, ǫ “ ´11                  ´12                                                                  3{2
+                                                                           8                               π
+                                                                     1209   231                        p11 ` 2iq3{2
+      T15C pnq, ǫ “ 2i                11 ` 2i                    ´        `     i
+                                                                     2000 1000                            20π 3{2
+                                                                     1209   231                        p11 ´ 2iq3{2
+      T15C pnq, ǫ “ ´2i               11 ´ 2i                    ´        ´     i
+                                                                     2000 1000                            20π 3{2
+                                                                                                            ?
+                                                                               3                              8
+           T24 pnq                       8                                 ´
+                                                                               8                           π 3{2
+
+
+
+in Tables 1 and 2, as well as the sequences in Table 3 corresponding to levels 7, 10
+and 18, are summarised by Straub in [39].
+    Let us briefly discuss supercongruences for level 7. Let T pnq be the level 7
+sequence in Table 3 and let tpnq be defined by
+                           ˜            ¸2
+                             ÿ8               ÿ8
+                                      n
+                                tpnqX      “     T pnqX n
+                                              n“0                      n“0
+
+so that
+                              n
+                              ÿ                          ÿ ˆn˙2 ˆ2j ˙ˆn ` j ˙
+                                  tpjqtpn ´ jq “ T pnq “                     .
+                              j“0                        j
+                                                            j    n      j
+Chan et al [9, Conjecture 5.4] conjectured that
+(11.2)                                          tppnq ” tpnq pmod p2 q
+for all positive integers n and all primes p that are quadratic residues modulo 7,
+and L. O’Brien [32, Conjecture 9.3] conjectured that the congruence also holds
+for p “ 7. As far as I know, this conjecture is still open. For the other sequence it
+was conjectured [14, Conjecture 5.1] that
+(11.3)                                          T ppnq ” T pnq pmod p3 q
+for all positive integers n and all primes p ě 3. The conjecture (11.3) has been
+proved for primes p ě 5 by R. Osburn, B. Sahu and A. Straub [33, Theorem 1.2].
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                39
+
+
+Thus, the weight one sequence ttpnqu satisfies a mod p2 congruence for primes p
+in half of the residue classes modulo 7, whereas the weight two sequence tT pnqu
+satisfies the stronger mod p3 congruence for all primes p ě 5 (and conjecturally for
+p “ 3).
+     The discussion above prompts the question of whether supercongruences exist
+for any of the self-starting sequences defined by four-term recurrence relations in
+Table 7. Although mod p3 congruences seem to be rare (I found some for the prime
+p “ 2 and one for the prime p “ 3), I did find several curious mod p2 congruences
+which are summarised in the following conjectures.
+
+      11.1. Level 11. Here is the conjecture for level 11.
+    Conjecture 11.1. Let tT11 pnqu be the level 11 sequence in Table 7. For all
+positive integers n, we have
+                 T11 ppnq ” T11 pnq    pmod p2 q   if p P t2, 59, 5581u.
+Moreover, in the case p “ 2 we also have
+                            T11 p2nq ” T11 pnq     pmod 26 q
+unless n “ 1 or n “ 1 ` 2j´1 or n “ 1 ` 3 ˆ 2j for some j P Z` .
+    The primes 59 and 5581 in Conjecture 11.1 are surprising. I have tested the
+primes p ă 10000 and did not find any others with this property, apart from p “ 2.
+There is not enough information to speculate about whether the mod p2 congruences
+hold for any other primes p ą 10000. The conjectures have been tested for pn ď 106 ,
+in other words for 1 ď n ď 1694 in the case p “ 59, and for 1 ď n ď 17 in the
+case p “ 5581. While 17 data points in the latter case may not seem like much
+evidence, the 1694 data points is quite compelling evidence for the prime p “ 59.
+Some statistics for other primes are given in Table 9. The table suggests that the
+mod p2 congruences might hold for particular values of n for other primes. For
+example, we have:
+      Conjecture 11.2.
+                          T11 p3nq ” T11 pnq ` 3n pmod 32 q
+and
+                  T11 p5nq ” T11 pnq   pmod 52 q    if and only if 5|n.
+This conjecture implies the values cp3q “ 333 and cp5q “ 200 in Table 9. The reader
+should be warned, however, that the values cp7q “ 750 and cp11q “ 875 should not
+to be taken as any suggestion that 3{4 of the integers satisfy the mod p2 congruence
+for the primes p “ 7, or that the proportion is 7{8 of the integers in the case p “ 11.
+It is pure coincidence that these proportions match with simple rational numbers,
+and those proportions change as the range of n increases.
+     It is worth comparing Conjecture 11.1 with the corresponding level 11 conjec-
+ture of Chan et al:
+      Conjecture 11.3 (Conjecture 5.5 in [9]). Let t11 pnq be defined by
+                       ˜              ¸2
+                         8
+                         ÿ                  8
+                                            ÿ
+                                    n
+                            t11 pnqx     “     T11 pnqxn ,
+                            n“0                  n“0
+40                                      SHAUN COOPER
+
+             Table 9.                                                              (
+             Values of cppq :“ # n : T11 ppnq ” T11 pnq pmod p2 q and 1 ď n ď 1000
+             for primes p ď 101. Note the values of cp2q and cp59q.
+
+
+       p        2      3    5      7     11   13    17     19    23   29 31 37   41
+
+      cppq     1000 333 200       750   875 274 222 286 129 62 32 27             48
+
+
+       p        43    47    53    59     61   67    71     73    79   83 89 97 101
+
+      cppq      87    87    18   1000    49   136   56     27    63   24 11 10   9
+
+
+where T11 pnq is the level 11 sequence in Table 7. Equivalently,
+                             ÿn
+                                t11 pjqt11 pn ´ jq “ T11 pnq
+                                 j“0
+or
+pn ` 1q2 t11 pn ` 1q “ 2p10n2 ` 5n ` 1qt11 pnq
+                            ´ 8p7n2 ´ 7n ` 2qt11 pn ´ 1q ` 22pn ´ 1qp2n ´ 3qt11 pn ´ 2q
+with t11 p0q “ 1 and t11 p´1q “ t11 p´2q “ 0. Then
+                             t11 ppnq ” t11 pnq pmod p2 q
+                                                  `p˘
+for all positive integers n and all primes p with 11  “ 1.
+    In other words, the weight one sequence tt11 pnqu is conjectured to satisfy a
+mod p2 congruence for for the primes that are quadratic residues modulo 11. This
+is analogous to the level 7 conjecture given by (11.2). However, the weight two
+sequence tT11 pnqu appears to satisfy a mod p2 congruence for a much smaller and
+as yet undetermined set of primes. This is much weaker than the corresponding
+level 7 result in (11.3), both in terms of the strength of the congruence and also in
+terms of the set of primes p.
+      11.2. Level 14. Here are the corresponding conjectures for level 14.
+     Conjecture 11.4. Let tT14A pnqu, tT14B pnqu, tT14C pnqu and tT14C pnqu be the
+level 14 sequences in Table 7. For all positive integers n, we have
+                     T14A ppnq ” T14A pnq pmod p2 q      if p P t2, 17, 263u
+and
+               T14B ppnq ” T14B pnq pmod p2 q if p P t2, 7, 17, 263u.
+      Moreover, in the case p “ 2 we also have
+                                #
+                                  0 pmod 24 q if n ” 0 or 3 pmod 4q,
+         T14A p2nq ´ T14A pnq ”
+                                  8 pmod 24 q if n ” 1 or 2 pmod 4q;
+                                  #
+                                    0    pmod 24 q if n ” 0 pmod 2q,
+           T14B p2nq ´ T14B pnq ”
+                                    12 pmod 24 q if n ” 1 pmod 2q;
+      APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                     41
+
+
+and
+       T14C p2nq ” T14C pnq pmod 26 q       and    T14C p2nq ” T14C pnq     pmod 26 q
+unless n “ 1, 2, 3 or n “ 2j ˆ 3 ` 1 for some nonnegative integer j.
+    The conjecture has been tested for primes p ă 10000 and for values of n satis-
+fying pn ď 100000. The most obvious question is why the prime p “ 7 appears in
+the conjecture for T14B but not for T14A . As partial answer, we conjecture that
+           T14A p7nq ” T14A pnq     pmod 72 q     if n ” 0, 4, 5 or 6   pmod 7q.
+    11.3. Level 15. Here are the corresponding conjectures for level 15. Con-
+gruences for T15C pnq can be deduced from the conjectures for T15C pnq complex
+conjugation and hence are not listed.
+    Conjecture 11.5. Let tT15A pnqu, tT15B pnqu and tT15C pnqu be the level 15
+sequences in Table 7. Then congruences modulo p2 exist for p P t2, 3, 5u as follows:
+       ‚ In the case p “ 2 we have
+                                  #
+                                    0 pmod 23 q if n ” 0 pmod 2q,
+           T15A p2nq ´ T15A pnq ”
+                                    4 pmod 23 q if n ” 1 pmod 2q;
+                                  #
+                                    16 pmod 25 q if n ” 2 pmod 4q,
+          T15B p2nq ´ T15B pnq ”
+                                    0  pmod 25 q otherwise,
+          and
+                          T15C p2nq ” T15C pnq pmod 23 q
+          unless n “ 1 or n “ 1 ` 2j for some nonnegative integer j.
+        ‚ In the case p “ 3 we have
+                            T15A p3nq ” T15A pnq      pmod 33 q
+          unless n “ 1, n “ 2, n “ 1 ` 3j , or n “ 1 ` 2 ˆ 3j for some nonnegative
+          integer j. And,
+                            T15B p3nq ” T15B pnq      pmod 33 q
+          unless n “ 1, n “ 1 ` 3j , or n “ 1 ` 2 ˆ 3j for some nonnegative integer j.
+          Furthermore,
+                               $
+                               &i pmod 3q if n ” 3, 5 or 6 pmod 8q,
+                               ’
+        T15C p3nq ´ T15C pnq ” 2i pmod 3q if n ” 1, 2 or 7 pmod 8q,
+                               ’
+                                 0 pmod 3q otherwise.
+                               %
+
+        ‚ In the case p “ 5 we have
+                            T15B p5nq ” T15B pnq      pmod 52 q
+          for all positive integers n. Furthermore, if n ´ 1 ‰ 5j1 ` 5j2 ` ¨ ¨ ¨ ` 5jk for
+          distinct nonnegative integers j1 , . . . , jk , i.e., the base 5 expansion of n ´ 1
+          does not consist entirely of 0’s and 1’s, then
+                            T15A p5nq ” T15A pnq      pmod 52 q
+          and
+                            T15C p5nq ” T15C pnq pmod 52 q.
+    Once again, this conjecture has been tested for primes p ă 10000 and for values
+of n satisfying pn ď 100000.
+42                                      SHAUN COOPER
+
+
+     11.4. Level 24. Finally, here are the corresponding conjectures for level 24.
+    Conjecture 11.6. Let tT24 pnqu be the level 24 sequence in Table 7. For all
+positive integers n, we have
+                 T24 ppnq ” T24 pnq     pmod p2 q     if p P t2, 89, 179, 643u.
+In the case p “ 2 we also have
+                                T24 p2nq ” T24 pnq      pmod 25 q
+unless n “ 1 or n “ 1 ` 2j for some nonnegative integer j.
+In the case p “ 3 we have
+                                $
+                                &3
+                                ’          pmod 9q     if n ” 4 or 5 pmod 6q,
+            T24 p3nq ´ T24 pnq ” 6         pmod 9q     if n ” 1 or 2 pmod 6q,
+                                ’
+                                  0        pmod 9q     otherwise.
+                                %
+
+    The conjecture has been tested for primes p ă 10000 and for values of n satis-
+fying pn ď 100000.
+
+Acknowledgement: It is a pleasure to recall and acknowledge helpful discussions
+with Wadim Zudilin back when this work started in 2015. I am grateful to the
+anonymous referee for suggestions that have improved the presentation of the work.
+
+                                          References
+ [1] G. Almkvist, D. van Straten and W. Zudilin, Generalizations of Clausen’s formula and
+     algebraic transformations of Calabi–Yau differential equations, Proc. Edinburgh Math. Soc.,
+     54 (2011), 273–295.
+ [2] T. Amdeberhan and R. Tauraso, Supercongruences for the Almkvist–Zudilin numbers, Acta
+     Arith., 173 (2016), 255–268.
+ [3] T. Anusha, E. N. Bhuvan, S. Cooper, and K. R. Vasuki, Elliptic integrals and Ramanujan-
+     type series for 1{π associated with Γ0 pN q, where N is a product of two small primes, J.
+     Math. Anal. Appl., 472 (2019), 1551–1570
+ [4] R. Apéry, Irrationalité de ζp2q et ζp3q, Astérisque, 61 (1979), 11–13.
+ [5] B. C. Berndt, Ramanujan’s Notebooks, Part III, Springer-Verlag, New York, 1991.
+ [6] B. C. Berndt, S. Bhargava and F. G. Garvan, Ramanujan’s theories of elliptic functions to
+     alternative bases, Trans. Amer. Math. Soc., 347 (1995) 4163–4244.
+ [7] F. Beukers, Another congruence for the Apéry numbers, J. Number Theory, 25 (1987), 201–
+     210.
+ [8] A. Bostan, S. Boukraa, G. Christol, S. Hassani, and J.-M. Maillard, Ising n-fold integrals as
+     diagonals of rational functions and integrality of series expansions, J. Phys. A, 46 185202,
+     44 pp., 2013.
+ [9] H. H. Chan, S. Cooper and F. Sica, Congruences satisfied by Apéry-like numbers, Int. J.
+     Number Theory, 6 (2010), 89–97.
+[10] H. H. Chan, Y. Tanigawa, Y. Yang and W. Zudilin, New analogues of Clausen’s identities
+     arising from the theory of modular forms, Adv. Math., 228 (2011), 1294–1314.
+[11] H. H. Chan and H. Verrill, The Apéry numbers, the Almkvist–Zudilin numbers and new series
+     for 1{π, Math. Res. Lett., 16 (2009), 405–420.
+[12] G. Christol, Diagonales de fractions rationnelles et equations différentielles, Study group on
+     ultrametric analysis, 10th year: 1982/83, No. 2, No. 18, 10 pp., Inst. Henri Poincaré, Paris,
+     1984.
+[13] S. Cooper, Level 10 analogues of Ramanujan’s series for 1{π, J. Ramanujan Math. Soc., 27
+     (2012), 59–76.
+[14] S. Cooper, Sporadic sequences, modular forms and new series for 1{π, Ramanujan J., 29
+     (2012), 163–183.
+     APÉRY-LIKE SEQUENCES DEFINED BY FOUR-TERM RECURRENCE RELATIONS                              43
+
+
+[15] S. Cooper, The Rogers–Ramanujan continued fraction, conference presentation, Number The-
+     ory Down Under (NTDU), The University of Newcastle, Australia, September 18, 2015.
+[16] S. Cooper, Ramanujan’s Theta Functions, Springer, Cham, 2017.
+[17] S. Cooper, J. Ge and D. Ye, Hypergeometric transformation formulas of degrees 3, 7, 11 and
+     23, J. Math. Anal. Appl., 421 (2015), 1358–1376.
+[18] S. Cooper, J. Wan and W. Zudilin, Holonomic alchemy and series for 1{π. In: Analytic
+     number theory, modular forms and q-hypergeometric series, George E. Andrews and Frank
+     Garvan (eds.), Springer Proc. Math. Stat., 221 (2017), 179–205, Springer, Cham, 2017.
+[19] S. Cooper and D. Ye, The Rogers-Ramanujan continued fraction and its level 13 analogue,
+     J. Approx. Theory, 193 (2015), 99–127.
+[20] S. Cooper and D. Ye, Level 14 and 15 analogues of Ramanujan’s elliptic functions to alter-
+     native bases, Trans. Amer. Math. Soc., 368 (2016), 7883–7910.
+[21] S. Cooper and D. Ye, The level 12 analogue of Ramanujan’s function k, J. Aust. Math. Soc.,
+     101 (2016), 29–53.
+[22] J. Franel, Solution to a question of Laisant, L’intermédiaire des mathématiciens, 1 (1894),
+     45–47.
+[23] I. Gessel, Some congruences for Apéry numbers, J. Number Theory, 14 (1982), 362–368.
+[24] O. Gorodetsky, New representations for all sporadic Apéry-like sequences, with applications
+     to congruences, Experimental Mathematics, 32 (2023), 641–656.
+[25] J. Guillera and W. Zudilin, Ramanujan-type formulae for 1{π: The art of translation. In: The
+     Legacy of Srinivasa Ramanujan, B. C. Berndt and D. Prasad (eds.), Ramanujan Mathematical
+     Society Lecture Notes Series, 20 (2013), 181–195, Ramanujan Mathematical Society, Mysore,
+     2013.
+[26] M. D. Hirschhorn, Estimating the Apéry numbers, Fibonacci Quart., 50 (2012), 129–131.
+[27] M. D. Hirschhorn, Estimating the Apéry numbers II, Fibonacci Quart., 51 (2013), 215–217.
+[28] M. D. Hirschhorn, A sequence considered by Shaun Cooper, New Zealand Journal of Math.,
+     43 (2013), 37–42.
+[29] T. Huber, D. Schultz and D. Ye, Series for 1{π of level 20, J. Number Theory, 188 (2018),
+     121–136.
+[30] L. Lipshitz and A. van der Poorten, Rational functions, diagonals, automata and arithmetic,
+     Number theory (Banff, AB, 1988), 339–358, de Gruyter, Berlin, 1990.
+[31] A. Malik and A. Straub, Divisibility properties of sporadic Apéry-like numbers, Research in
+     Number Theory 2 (2016), Article 5, 1–26.
+[32] L. O’Brien, Modular Forms and two new integer sequences at level 7, Master of Science
+     Thesis, Massey University, New Zealand, 2016.
+[33] R. Osburn, B. Sahu and A. Straub, Supercongruences for sporadic sequences, Proc. Edinburgh
+     Math. Soc., 59 (2016), 503–518.
+[34] S. Ramanujan, Modular equations and approximations to π, Quart. J. Math (Oxford), 45
+     (1914), 350–372. Reprinted in [35, 23–39].
+[35] S. Ramanujan, Collected Papers, Third printing, AMS Chelsea, Providence, Rhode Island,
+     2000.
+[36] T. Sato (Takeshi Sato), Apéry numbers and Ramanujan’s series for 1{π, Abstract of a talk
+     presented the the Annual Meeting of the Mathematical Society of Japan, 28–31 March, 2002.
+[37] N. J. A. Sloane, The On-Line Encyclopedia of Integer Sequences, (OEIS)
+     http://www.research.att.com/~ njas/sequences/ (webpage accessed: May 5, 2024).
+[38] A. Straub, Multivariate Apéry numbers and supercongruences of rational functions, Algebra
+     Number Theory, 8 (2014), 1985–2007.
+[39] A. Straub, Gessel–Lucas congruences for sporadic sequences, Monatsh. Math. 203 (2024),
+     883–898.
+[40] Z.-W. Sun, List of conjectural series for powers of π and other constants, (2014), 33 pp.
+     http://arxiv.org/abs/1102.5649v47 (webpage accessed: December 23, 2022).
+[41] A. van der Poorten, A proof that Euler missed . . . Apéry’s proof of the irrationality of ζp3q.
+     An informal report, Math. Intelligencer, 1 (1978/79), 195–203.
+[42] D. Ye, Private communication to S. Cooper (11 November, 2013).
+[43] D. Zagier, Vassiliev invariants and a strange identity related to the Dedekind eta-function,
+     Topology, 40 (2001), 945–960.
+[44] D. Zagier, Elliptic modular forms and their applications. The 1-2-3 of modular forms, 1–103,
+     Springer, Berlin, 2008.
+44                                    SHAUN COOPER
+
+
+[45] D. Zagier, Integral solutions of Apéry-like recurrence equations, Groups and symmetries,
+     349–366, CRM Proc. Lecture Notes, 47 Amer. Math. Soc., Providence, RI, 2009.
+
+    School of Mathematical and Computational Sciences, Massey University, Private
+Bag 102904, North Shore Mail Centre, Auckland, New Zealand
+    Email address: s.cooper@massey.ac.nz
+
