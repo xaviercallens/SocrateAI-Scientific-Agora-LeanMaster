@@ -10,7 +10,6 @@ Inspects, verifies, and optimizes:
 """
 
 import argparse
-import os
 import shutil
 import sqlite3
 import subprocess
@@ -63,7 +62,7 @@ def cmd_status(args):
         for r, cnt in by_repo.items():
             print(f"    * {r:<26}: {cnt}")
     else:
-        print(f"\nLeanGraph SQLite Cache:   Not initialized")
+        print("\nLeanGraph SQLite Cache:   Not initialized")
 
     print("=" * 60)
 
@@ -130,7 +129,7 @@ def cmd_optimize(args):
         json.dump(manifest, mf, indent=2)
 
     print(f"  [CACHE] Stored cryptographic AST manifest: {manifest_file.name} ({len(manifest)} entries)")
-    print(f"  [CACHE] Zero-redundancy rebuild cache: ACTIVE")
+    print("  [CACHE] Zero-redundancy rebuild cache: ACTIVE")
     print("=" * 60)
 
 def cmd_benchmark(args):
