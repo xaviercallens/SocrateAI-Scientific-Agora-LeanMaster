@@ -123,4 +123,10 @@ theorem induced_d3_charge_matches_target :
     (numO7Planes : Int) * d3ChargePerO7 + (numD7Branes : Int) * d3ChargePerD7 = d3TadpoleTarget := by
   rfl
 
+/-- Positive control: with 16 D7-branes, the total charge cancels. -/
+example : ((16 : Int) * chargeD7Brane + totalO7Charge) = 0 := by decide
+
+/-- Negative control: with 15 D7-branes, the total charge does not cancel. -/
+example : ((15 : Int) * chargeD7Brane + totalO7Charge) ≠ 0 := by decide
+
 end StringTheory.Foundation.StringTheory.TadpoleCancellation
