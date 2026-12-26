@@ -64,4 +64,8 @@ theorem tier_X_is_minimal (t : Tier) : Tier.X ≤ t := by
 theorem eq_A_of_A_le {s : Tier} (h : Tier.A ≤ s) : s = Tier.A := by
   cases s <;> first | rfl | exact absurd h (by decide)
 
+/-- If a tier is at most X, then it equals X. -/
+theorem eq_X_of_le_X {s : Tier} (h : s ≤ Tier.X) : s = Tier.X := by
+  cases s <;> first | rfl | exact absurd h (by decide)
+
 end SocrateAI.Epistemic
