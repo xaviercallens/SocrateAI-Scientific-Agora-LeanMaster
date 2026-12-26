@@ -50,6 +50,7 @@ theorem eta2_symm (u v : GenVec2) : eta2 u v = eta2 v u := by
 theorem factorizedT1_involutive (u : GenVec2) : factorizedT1 (factorizedT1 u) = u := by
   cases u; rfl
 
+/-- The `O(2,2;Z)` pairing `eta2` is preserved by factorized T-duality along torus circle 1. -/
 theorem eta2_factorizedT1_invariant (u v : GenVec2) :
     eta2 (factorizedT1 u) (factorizedT1 v) = eta2 u v := by
   cases u; cases v
@@ -60,6 +61,7 @@ theorem eta2_factorizedT1_invariant (u v : GenVec2) :
 theorem factorizedT2_involutive (u : GenVec2) : factorizedT2 (factorizedT2 u) = u := by
   cases u; rfl
 
+/-- The `O(2,2;Z)` pairing `eta2` is preserved by factorized T-duality along torus circle 2. -/
 theorem eta2_factorizedT2_invariant (u v : GenVec2) :
     eta2 (factorizedT2 u) (factorizedT2 v) = eta2 u v := by
   cases u; cases v
