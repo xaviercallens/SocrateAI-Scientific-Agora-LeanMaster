@@ -78,4 +78,10 @@ theorem eq_A_of_A_le {s : Tier} (h : Tier.A ≤ s) : s = Tier.A := by
 theorem eq_X_of_le_X {s : Tier} (h : s ≤ Tier.X) : s = Tier.X := by
   cases s <;> first | rfl | exact absurd h (by decide)
 
+/-- Positive control: the conjecture tier `C` is below the exact-arithmetic tier `B`. -/
+example : Tier.C ≤ Tier.B := by decide
+
+/-- Negative control: the exact-arithmetic tier `B` is not below the literature tier `L`. -/
+example : ¬ (Tier.B ≤ Tier.L) := by decide
+
 end SocrateAI.Epistemic
