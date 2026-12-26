@@ -33,6 +33,11 @@ def targetSpacetimeDim : Nat := 10 - dimRealK3xT2
 theorem target_spacetime_is_4d : targetSpacetimeDim = 4 := by
   rfl
 
+/-- Theorem: the 4 spacetime dimensions and the 6 internal ones add up to 10, so the natural-number
+    subtraction in `targetSpacetimeDim` loses nothing. -/
+theorem spacetime_plus_internal_is_10 : targetSpacetimeDim + dimRealK3xT2 = 10 := by
+  rfl
+
 /-- Supersymmetry count in 4D:
     Type II string theory (32 real supercharges) on K3 × T²:
     K3 breaks 1/2 of supersymmetries ⟹ 16 supercharges.
