@@ -1,0 +1,12 @@
+name = "frontier_bridge"
+defaultTargets = ["FrontierBridge"]
+
+[[require]]
+name = "gauge_bundle_lean"
+git = "https://github.com/gbdl/ds-frontier"
+rev = "17e778f1a80e3e3f0ec495c77283360f00e2feb4"
+subDir = "appendix-f"
+
+[[lean_lib]]
+name = "FrontierBridge"
+roots = ["FrontierBridge.Window", "FrontierBridge.Lattice", "FrontierBridge.Radial", "FrontierBridge.Witness", "FrontierBridge.Normalization"]

@@ -72,7 +72,11 @@ theorem desitter_steepness_bound (s : FluxVacuumState) :
   omega
 
 /-- Master Theorem 3: Absence of Asymptotic de Sitter Stationary Points.
-    A stationary point requires $|\nabla V|_{\mathrm{num}} = 0$, which is impossible for $N_{\mathrm{flux}} \ge 1$. -/
+    A stationary point requires $|\nabla V|_{\mathrm{num}} = 0$, which is impossible for $N_{\mathrm{flux}} \ge 1$.
+    Note: this single-term integer identity (`2 * N² ≠ 0`) does NOT apply to three-term competing
+    potentials `x^m (A - B x + C x²)`, which admit a positive local minimum violating both clauses of
+    the refined de Sitter contract throughout the window `1/4 < AC/B² < (m+1)²/(4m(m+2))`
+    (see `DualScaleStream2.FrontierDS.DeSitterContract.window_violates_dSC`). -/
 theorem no_flat_desitter_vacuum (s : FluxVacuumState) :
     ¬ (flux_gradient_numerator s = 0) := by
   intro h_zero

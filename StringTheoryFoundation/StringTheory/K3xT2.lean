@@ -30,6 +30,7 @@ theorem dim_real_k3xt2_is_6 : dimRealK3xT2 = 6 := by
 /-- 4D target spacetime dimension: 10 - 6 = 4. -/
 def targetSpacetimeDim : Nat := 10 - dimRealK3xT2
 
+/-- Theorem: The target spacetime dimension equals 4, which is the integer result of subtracting the internal dimension 6 from 10. -/
 theorem target_spacetime_is_4d : targetSpacetimeDim = 4 := by
   rfl
 
@@ -51,6 +52,7 @@ theorem typeII_k3xt2_susy_N4 : typeII_4D_N = 4 := by
     as Type IIA on K3 × T². -/
 def heterotic_T6_supercharges : Nat := 16
 
+/-- Theorem: The number of supercharges in Type II on K3 × T² equals the number in Heterotic on T⁶, which is a fact of integer arithmetic where 16 equals 16. -/
 theorem string_duality_susy_match : typeII_4D_supercharges = heterotic_T6_supercharges := by
   rfl
 
