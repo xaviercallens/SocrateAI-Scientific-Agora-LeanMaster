@@ -11,10 +11,8 @@ Usage:
   python3 tools/commentsworkflow.py verify
 """
 
-import os
 import sys
 import re
-import json
 import subprocess
 import argparse
 from pathlib import Path
