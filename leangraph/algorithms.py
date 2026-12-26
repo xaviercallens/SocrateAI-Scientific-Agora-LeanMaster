@@ -12,7 +12,13 @@ from collections import defaultdict, deque
 from leangraph.types import GraphNode, GraphEdge, EdgeKind, GraphMetrics
 
 def compute_pagerank(nodes: Dict[str, GraphNode], edges: List[GraphEdge], damping: float = 0.85, max_iter: int = 50) -> Dict[str, float]:
-    """Compute PageRank centrality for all nodes in the graph."""
+    """Compute PageRank centrality for all nodes in the graph.
+
+    Raises ValueError when ``damping`` is outside [0, 1] or ``max_iter`` is below 1."""
+    if not 0.0 <= damping <= 1.0:
+        raise ValueError(f"damping must be between 0 and 1, got {damping!r}")
+    if max_iter < 1:
+        raise ValueError(f"max_iter must be at least 1, got {max_iter!r}")
     if not nodes:
         return {}
 
