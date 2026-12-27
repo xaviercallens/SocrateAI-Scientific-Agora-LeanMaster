@@ -46,12 +46,15 @@ namespace Lean5Corpus.Problems.GolayHolography
 
 /-- The extended binary Golay code parameter specification: $[n, k, d] = [24, 12, 8]$. -/
 def golay_length : Nat := 24
+/-- The dimension k of the extended binary Golay code, 12. -/
 def golay_dimension : Nat := 12
+/-- The minimum distance d of the extended binary Golay code, 8. -/
 def golay_distance : Nat := 8
 
 /-- Total number of binary codewords in $\mathcal{G}_{24}$: $2^{12} = 4096$. -/
 def golay_codeword_count : Nat := 2 ^ 12
 
+/-- The theorem evaluates the number of codewords 2¹² = 4096. -/
 theorem golay_codeword_count_eval :
     golay_codeword_count = 4096 := by
   rfl
