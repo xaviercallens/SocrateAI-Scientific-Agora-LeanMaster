@@ -53,4 +53,10 @@ def bettiK3 : Betti4D := { b0 := 1, b1 := 0, b2 := 22, b3 := 0, b4 := 1 }
 theorem euler_char_K3 : eulerChar4D bettiK3 = 24 := by
   rfl
 
+/-- Positive control: Euler characteristic of default Betti4D instance is 2. -/
+example : eulerChar4D {} = 2 := by rfl
+
+/-- Negative control: Euler characteristic of T² is not equal to 2 (sphere value). -/
+example : eulerChar2D bettiT2 ≠ 2 := by decide
+
 end StringTheory.Foundation.Core.Topology
