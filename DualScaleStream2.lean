@@ -43,3 +43,4 @@ import DualScaleStream2.FrontierDS.CoupledSaddleNode
 import DualScaleStream2.FrontierDS.BlockSchurBridge
 import DualScaleStream2.FrontierDS.DS4SpectralBridge
 import DualScaleStream2.FrontierDS.KineticMixingBridge
+import DualScaleStream2.FrontierDS.TwoHDMStabilityBridge
