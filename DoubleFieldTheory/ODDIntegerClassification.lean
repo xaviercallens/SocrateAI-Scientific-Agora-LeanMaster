@@ -65,7 +65,7 @@ theorem isODD_iff (M : Mat2) :
       rw [e1, e2, e3, e4]
       exact ⟨by omega, by omega, by omega, by omega⟩
 
-/-- The identity matrix as an element of the group. -/
+/-- Minus the identity matrix, as an element of the group. -/
 def NegIdentity2 : Mat2 := { a := -1, b := 0, c := 0, d := -1 }
 
 /-- `-σ₁`. -/
