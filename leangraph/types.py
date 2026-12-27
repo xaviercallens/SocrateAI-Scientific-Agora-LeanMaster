@@ -6,7 +6,7 @@ Defines semantic node types, 6 distinct edge kinds, and graph metrics.
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Dict, Any, Optional, Set
+from typing import List, Dict, Any
 
 class DeclType(str, Enum):
     THEOREM = "theorem"

@@ -47,4 +47,10 @@ theorem t_duality_spectrum_invariance (n w : Int) :
     n * n + w * w = w * w + n * n := by
   omega
 
+/-- Positive control: T-duality sends the state (n, w) = (3, 5) to (5, 3). -/
+example : tDualState ⟨3, 5⟩ = ⟨5, 3⟩ := rfl
+
+/-- Negative control: a state with n ≠ w is not left unchanged by T-duality. -/
+example : tDualState ⟨3, 5⟩ ≠ ⟨3, 5⟩ := by decide
+
 end StringTheory.Foundation.Duality.T_Duality

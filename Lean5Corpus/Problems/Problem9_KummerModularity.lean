@@ -41,8 +41,11 @@ namespace Lean5Corpus.Problems.KummerModularity
 
 /-- Topological invariants of a smooth K3 surface. -/
 def k3_betti_2 : Nat := 22
+/-- The Euler characteristic of a smooth K3 surface is 24. -/
 def k3_euler_char : Nat := 24
+/-- The zeroth Betti number of a smooth K3 surface is 1. -/
 def k3_betti_0 : Nat := 1
+/-- The fourth Betti number of a smooth K3 surface is 1. -/
 def k3_betti_4 : Nat := 1
 
 /-- Master Theorem 1: K3 Topological Consistency.
@@ -88,6 +91,7 @@ theorem transcendental_rank_two :
 
 /-- Kummer exceptional divisors and torus cycles. -/
 def kummer_exceptional_divisors : Nat := 16
+/-- The number of 2-cycles inherited from the torus that the module adds to the 16 exceptional divisors is 4. -/
 def kummer_torus_cycles : Nat := 4
 
 /-- Master Theorem 4: Kummer Geometric Cycle Balance.

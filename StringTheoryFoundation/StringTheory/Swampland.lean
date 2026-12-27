@@ -58,4 +58,9 @@ theorem wgc_of_charge_eq_mass (s : WGCState) (h : s.charge = s.mass) : satisfies
   rw [← h]
   exact Int.le_refl _
 
+/-- Negative control: a state with mass larger than charge fails the WGC bound. -/
+example : ¬ satisfiesWGC ⟨1, 2, by decide⟩ := by
+  dsimp [satisfiesWGC]
+  decide
+
 end StringTheory.Foundation.StringTheory.Swampland

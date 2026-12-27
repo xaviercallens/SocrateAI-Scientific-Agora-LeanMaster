@@ -47,6 +47,7 @@ theorem num_fixed_points_is_16 : (2 : Nat) ^ 4 = numFixedPointsT4Z2 := by
     (TT ll. 160–163; Sen l. 242). -/
 def numO7Planes : Nat := 4
 
+/-- The reflection of `T²` has `2² = 4` fixed points, hence four O7-planes. -/
 theorem num_O7_planes_is_4 : (2 : Nat) ^ 2 = numO7Planes := by
   rfl
 
@@ -56,15 +57,19 @@ def chargeO7Minus : Int := -4
 /-- Total O7 charge: `4 · (−4) = −16`. -/
 def totalO7Charge : Int := (numO7Planes : Int) * chargeO7Minus
 
+/-- The four O7⁻ planes carry `4 · (−4) = −16` units of seven-brane charge in total. -/
 theorem total_O7_charge_is_minus_16 : totalO7Charge = -16 := by
   rfl
 
 /-- 16 D7-branes (TT ll. 162–163; Sen l. 243), each of charge `+1`. -/
 def numD7Branes : Nat := 16
+/-- Seven-brane charge of one D7-brane, the unit in which the charges are counted: `+1`. -/
 def chargeD7Brane : Int := 1
 
+/-- Total D7 charge: `16 · (+1) = 16`. -/
 def totalD7Charge : Int := (numD7Branes : Int) * chargeD7Brane
 
+/-- The sixteen D7-branes carry `16` units of seven-brane charge in total. -/
 theorem total_D7_charge_is_16 : totalD7Charge = 16 := by
   rfl
 
@@ -87,6 +92,7 @@ theorem local_cancellation :
 /-- Polchinski's table in units of `μ_p / 4` (so that all charges are integers for `3 ≤ p ≤ 9`):
     `2^{9−p}` O`p`-planes of charge `−2^{p−3}` each. -/
 def planes (p : Nat) : Nat := 2 ^ (9 - p)
+/-- Charge of one O`p`-plane in units of `μ_p / 4`: `−2^{p−3}` (Polchinski's table). -/
 def planeCharge (p : Nat) : Int := -(2 ^ (p - 3) : Int)
 
 /-- For every `p` from 3 to 9 the planes carry `−16 μ_p` (`−64` quarter units), cancelled by 16
@@ -95,6 +101,8 @@ theorem oplane_total_independent :
     ∀ k < 7, (planes (k + 3) : Int) * planeCharge (k + 3) + 16 * 4 = 0 := by
   decide
 
+/-- At `p = 7` the table gives the four O7-planes of this file, each of charge `−16` quarter units,
+    that is `4 · (−4)`. -/
 theorem oplane_p7 :
     planes 7 = numO7Planes ∧ planeCharge 7 = 4 * chargeO7Minus := by
   decide
@@ -105,6 +113,7 @@ def k3EulerChar : Int := 24
 /-- D3 charge induced on one D7-brane wrapped on K3: `χ(K3)/24 = 1` (TT ll. 165–167; GKP l. 463 gives `−1` in its sign convention). -/
 def d3ChargePerD7 : Int := k3EulerChar / 24
 
+/-- One D7-brane wrapped on K3 carries `24 / 24 = 1` unit of induced D3 charge. -/
 theorem d3_charge_per_D7_is_one : d3ChargePerD7 = 1 := by
   rfl
 
@@ -114,6 +123,7 @@ def d3ChargePerO7 : Int := 2
 /-- The D3 tadpole: `N_D3 + ½ N_flux = χ(K3 × K3)/24 = 24² / 24 = 24` (TT (2.3), l. 171; DRS l. 640). -/
 def d3TadpoleTarget : Int := k3EulerChar * k3EulerChar / 24
 
+/-- The D3 tadpole target evaluates to `24 · 24 / 24 = 24`. -/
 theorem d3_tadpole_target_is_24 : d3TadpoleTarget = 24 := by
   rfl
 
@@ -122,5 +132,11 @@ theorem d3_tadpole_target_is_24 : d3TadpoleTarget = 24 := by
 theorem induced_d3_charge_matches_target :
     (numO7Planes : Int) * d3ChargePerO7 + (numD7Branes : Int) * d3ChargePerD7 = d3TadpoleTarget := by
   rfl
+
+/-- Positive control: with 16 D7-branes, the total charge cancels. -/
+example : ((16 : Int) * chargeD7Brane + totalO7Charge) = 0 := by decide
+
+/-- Negative control: with 15 D7-branes, the total charge does not cancel. -/
+example : ((15 : Int) * chargeD7Brane + totalO7Charge) ≠ 0 := by decide
 
 end StringTheory.Foundation.StringTheory.TadpoleCancellation

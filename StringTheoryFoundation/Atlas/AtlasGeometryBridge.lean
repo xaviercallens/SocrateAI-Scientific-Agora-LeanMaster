@@ -31,6 +31,7 @@ structure AtlasFourManifold where
   b4 : Nat := 1
 deriving Repr, DecidableEq
 
+/-- The default K3 manifold instance with Betti numbers (b₀, b₁, b₂, b₃, b₄) = (1, 0, 22, 0, 1). -/
 def defaultK3 : AtlasFourManifold := {}
 
 /-- Theorem: Euler characteristic of K3 from ATLAS de Rham Betti numbers:
@@ -49,6 +50,7 @@ structure AtlasIntersectionLattice where
   totalB2 : Nat := b2Plus + b2Minus
 deriving Repr, DecidableEq
 
+/-- The default K3 lattice instance with b₂⁺ = 3 and b₂⁻ = 19. -/
 def defaultK3Lattice : AtlasIntersectionLattice := {}
 
 /-- Theorem: Signature of K3 manifold intersection pairing is -16. -/
@@ -65,6 +67,7 @@ structure AtlasHyperbolicMetric where
   isConstantNegative : Bool := true
 deriving Repr, DecidableEq
 
+/-- The default Poincaré metric instance with Gaussian curvature −1. -/
 def defaultPoincareMetric : AtlasHyperbolicMetric := {}
 
 -- Note: -1 is the *defining* Gaussian curvature of the Poincaré metric (it is not derived from any

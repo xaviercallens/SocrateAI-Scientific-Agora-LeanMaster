@@ -72,4 +72,10 @@ def k3SignatureNeg : Nat := 19
 theorem k3_signature_is_minus_16 : (k3SignaturePos : Int) - (k3SignatureNeg : Int) = -16 := by
   rfl
 
+/-- Positive control: with one E₈ lattice instead of two the rank is 3 × 2 + 1 × 8 = 14. -/
+example : k3LatticeRank { numE8Lattices := 1 } = 14 := rfl
+
+/-- Negative control: that decomposition does not have the rank 22 of the K3 lattice. -/
+example : k3LatticeRank { numE8Lattices := 1 } ≠ 22 := by decide
+
 end StringTheory.Foundation.K3.K3Surfaces
