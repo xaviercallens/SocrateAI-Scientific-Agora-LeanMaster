@@ -7,12 +7,14 @@ Closes the remaining algebraic kinetic-mixing caveat from `DS4SpectralBridge` (P
 10-modulus `OM5.Homogeneous` system (`arXiv:2612.30255` §4.4, 7 proper lengths + 3 orthonormal shears)
 in two complementary layers:
 
-1. **First-Principles 11D → 4D Einstein-Frame ADM / DeWitt Derivation:**
+1. **Evaluation of the 11D → 4D Einstein-Frame ADM / DeWitt Kinetic Expression** (the ADM
+   expression, `shearedBlockMetricInv` and `shearedBlockMetricDot` are entered as definitions;
+   the reduction of the 11D action is not proved):
    - Starting from the exact lower-triangular sheared 2D block coframe
      `E(L₁, L₂, d) = [[L₁, 0], [d · L₁, L₂]]` (`Sector.md` §3, `Winding.lean`, `Homogeneous.lean`),
      proves `det(g₁₂) = L₁² L₂²` (shear-independent), `Tr(g₁₂⁻¹ ġ₁₂) = 2(b₁' + b₂')`, and
      `Tr((g₁₂⁻¹ ġ₁₂)²) = 4(b₁'² + b₂'²) + 2(d' + d(b₁' - b₂'))²`.
-   - Applies the 11D → 4D Einstein-frame ADM reduction `(1/8)(Tr(M₁₀²) - (Tr M₁₀)²)` across the
+   - Applies the 11D → 4D Einstein-frame ADM reduction `(1/4)(Tr(M₁₀²) - (Tr M₁₀)²)` across the
      3D external conformal block `M₀ = -(∑ bᵢ') I₃`, the three sheared 2D blocks
      `(X, U; dₓ)`, `(Y, V; dᵧ)`, `(W, F; d_w)`, and the 1D interval `Z` to derive the exact
      non-block-diagonal 10D kinetic quadratic form:
@@ -21,9 +23,11 @@ in two complementary layers:
      `v_radᵀ K₇(0) v_rad = 135/2`).
    - Proves that `K₁₀^{DeWitt}(d)` is strictly positive definite for *every* finite shear
      `d ∈ ℝ³`, matches its explicit symmetric block decomposition `(dewittK77 d, dewittK73 d, dewittK33)`,
-     and satisfies `Φᵀ K₁₀^{DeWitt}(d) Φ ≥ vᵀ K₇(0) v` **unconditionally** despite `dewittK73 d ≠ 0`.
-   - **Unconditional Rayleigh–Ritz Closure (`dewitt_10d_rayleigh_le_schur`,
-     `dewitt_10d_preserves_complementary`):** for the exact non-block-diagonal 11D supergravity
+     and satisfies `Φᵀ K₁₀^{DeWitt}(d) Φ ≥ vᵀ K₇(0) v` for all `d, v, w`,
+     despite `dewittK73 d ≠ 0`.
+   - **Rayleigh–Ritz Closure for Every Finite Shear (`dewitt_10d_rayleigh_le_schur`,
+     `dewitt_10d_preserves_complementary`; hypotheses `V > 0`, `D ≻ 0`, `det D` a unit, `v ≠ 0`,
+     `vᵀ S₇ v ≥ 0`):** for the exact non-block-diagonal 11D supergravity
      Einstein-frame kinetic metric `K₁₀^{DeWitt}(d)` at *arbitrary finite shears* `d ∈ ℝ³`, lifting
      any static-Schur mode `v` via `w = -D⁻¹ Bᵀ v` satisfies
        `m₁^{10D, DeWitt}(d) ≤ m₁^{Schur}(K₇(0)) ≤ m₁^{bare}(K₇(0))`.
@@ -122,7 +126,7 @@ def sqNorm {n : ℕ} (u : Fin n → ℝ) : ℝ :=
 def frobSq {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=
   ∑ i : Fin n, ∑ j : Fin m, (M i j) ^ 2
 
-/-! ### 1. First-Principles 11D → 4D Einstein-Frame ADM / DeWitt Derivation -/
+/-! ### 1. Evaluation of the 11D → 4D Einstein-Frame ADM / DeWitt Kinetic Expression -/
 
 /-- Exact determinant of the sheared 2D block metric `g₁₂ = Eᵀ E` is `L₁² L₂²`, independent of `d`. -/
 theorem shearedBlockMetric_det (L₁ L₂ d : ℝ) :
@@ -259,7 +263,7 @@ theorem dewitt10D_block_eq_quad (d : Fin 3 → ℝ) (v : Fin 7 → ℝ) (w : Fin
   rw [hK77_extra, hK73, hK33]
   ring
 
-/-- Unconditional Schur-positivity of the exact 11D DeWitt supermetric: despite non-zero
+/-- Schur-positivity of the exact 11D DeWitt supermetric for every finite shear: despite non-zero
     off-diagonal mixing `K₇₃(d)`, `Φᵀ K₁₀^{DeWitt}(d) Φ ≥ vᵀ K₇(0) v` for all `d, v, w`. -/
 theorem dewitt10DQuad_ge_om5K7 (d : Fin 3 → ℝ) (v : Fin 7 → ℝ) (w : Fin 3 → ℝ) :
     quadForm om5K7 v ≤ dewitt10DQuad d v w := by
@@ -308,9 +312,10 @@ theorem dewitt10DQuad_radial_zero_shear :
   simp [om5RadialVec, Fin.sum_univ_succ]
   norm_num
 
-/-! ### 3. Unconditional 11D DeWitt Variational Bound & Complementary-Series Closure -/
+/-! ### 3. 11D DeWitt Variational Bound & Complementary-Series Closure for Every Finite Shear -/
 
-/-- **Unconditional 11D DeWitt Rayleigh–Ritz Bound:** for *any* finite shears `d ∈ ℝ³`, any
+/-- **11D DeWitt Rayleigh–Ritz Bound:** under the hypotheses below, for *any* finite shears
+    `d ∈ ℝ³`, any
     `(7 + 3)` block Hessian `(A, B, D)` with `D ≻ 0`, and any `v ≠ 0` with `vᵀ S₇ v ≥ 0`,
     the lifted Schur vector `(v, -D⁻¹ Bᵀ v)` evaluated in the *exact non-block-diagonal* 11D
     Einstein-frame DeWitt supermetric `K₁₀^{DeWitt}(d)` has squared canonical mass ratio at most
@@ -342,8 +347,9 @@ theorem dewitt_10d_rayleigh_le_schur
     have hle := schur_complement_le_bare A B D hD hDdet v
     exact div_le_div_of_nonneg_right (by linarith) hden1.le
 
-/-- **Unconditional Complementary-Series Preservation under Exact 11D DeWitt Kinetic Mixing:**
-    if the static-Schur mode on `OM5` satisfies `m₁^{Schur} / H₄ < 3/2`, then the lifted 10D mode
+/-- **Complementary-Series Preservation under Exact 11D DeWitt Kinetic Mixing:**
+    under the hypotheses below, if the static-Schur mode on `OM5` satisfies
+    `m₁^{Schur} / H₄ < 3/2`, then the lifted 10D mode
     in the exact non-block-diagonal 11D Einstein-frame DeWitt metric `K₁₀^{DeWitt}(d)` remains
     strictly in the `dS₄` complementary series (`< 3/2`) for *every* finite shear `d ∈ ℝ³`. -/
 theorem dewitt_10d_preserves_complementary
