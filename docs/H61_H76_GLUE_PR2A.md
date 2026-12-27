@@ -6,12 +6,16 @@ Owner's order of 2026-12-27. Module: `H61H76Glue/` (build with `lake build H61H7
 has not yet reviewed or frozen it. Producer = verifier: the proofs were written and compiled by the same agent, and no
 second party has checked them.
 
-Tiers, as used in this repository: **A** means a Lean theorem checked by the kernel, with the axioms `propext`,
-`Classical.choice` and `Quot.sound` only; it certifies the Lean statement, not its reading. **L** means a literature
-fact, pinned in `papers/foundations/`. **X** is normally a floating-point computation. The order also uses **Tier X**
-for a physics or geometry reading that is neither proved nor cited, and the section "Tier X" below follows the order.
+Tiers, as used in this repository (`docs/RAPPORT_CLAUDE_CODE_2026-12.md` §0):
+- **A** means checked by the Lean kernel and replayed by nanoda.
+- **As** means checked by the kernel without that replay. The axioms are `propext`, `Classical.choice` and `Quot.sound`
+  only, and the tier certifies the Lean statement, not its reading. No nanoda replay was run for this PR, so every
+  theorem below is **As**.
+- **L** means a literature fact pinned in `papers/foundations/`.
+- **X** is normally a floating-point computation. The order also uses **Tier X** for a physics or geometry reading
+  that is neither proved nor cited, and the section "Tier X" below follows the order.
 
-## Imported (Tier A upstream, used through a lake dependency)
+## Imported (upstream theorems, used through a lake dependency)
 
 The upstream repository is `xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic`, release `v4.2`, merge
 commit `f07b163d29e8ccc1df0b13db6831464a139a55a2`. Its package is `dualscale`, in the directory `dualscale/lean`.
@@ -31,10 +35,24 @@ lock covers it. Its proof in `Proofs.lean` is the upstream theorem itself.
 | `ImportedCoeffTwoFour` | `H61Coefficients.coeff_two_four` |
 | `ImportedCoeffTower` | `H61Coefficients.coeff_tower` |
 
-Namespaces are under `DualScale.Elenchus.Autoresearch`. Nothing was copied from upstream, and the upstream repository
-was not edited.
+Namespaces are under `DualScale.Elenchus.Autoresearch`. The upstream repository was not edited.
 
-## Proved here (Tier A)
+Upstream definitions are a separate matter:
+- `IsSumOfLoeschSq` and `IsLoeschian` are pinned by `ImportedSumOfLoeschSqDef`.
+- `Gsum` and `qpochInv`, used in C7, are fixed by the commit pin alone, because the lock does not see their bodies.
+
+No upstream file was copied. Some helpers follow upstream proofs, generalised from `S⟦x⟧⟦u⟧` to `R⟦X⟧` for any
+commutative ring:
+
+| helper | upstream proof |
+|---|---|
+| `substHom` | `H61Full.substEndo` |
+| `eq_zero_of_X_mul_eq_zero` | `H61Coefficients.eq_zero_of_X_mul_eq_zero` |
+| `subst_inv_eq_of_law`, `hMap_subst_hMap` | `H61Coefficients.law_involution` |
+| `law_of_involution` | `H61Coefficients.involution_law` |
+| `Controls.affine_law` | `H61Coefficients.affine_branch` |
+
+## Proved here (Tier As)
 
 **H61, the dressed involution ("condenser").** Here `h(u) = -u/D(u)`, `ũ = c·u·(1 + 1/D)` and
 `Λ = (1 + ũ)/(1 - ũ)`. The statements hold in every commutative ring `R`, for every scalar `c`. The owner's
@@ -65,6 +83,11 @@ An independent sympy check (`h61_generic.py`) had already confirmed them. The or
 | Q1 `QuarticNoEightModSixteen` | `k ≤ 7` ⇒ `I₄ ≠ n` for every `n ≡ 8 (mod 16)` | through upstream `not_seven_of_mod_sixteen`; proved a second time in `Controls` from Q0 alone |
 | Q2 `QuarticNot137` | `k = 8` ⇒ `I₄ ≠ 137` | through upstream `not_eight_137` |
 
+The converse of Q1 is false. For example, `121 ≡ 9 (mod 16)` is not an `I₄` with `k ≤ 7`: this follows from upstream
+`not_seven_121` but is not stated here. The open parts of H76 are the ones named in upstream `H76.lean`:
+- every `n ≠ 137` is a sum of 8 squares of Loeschian numbers;
+- no number outside the three families needs 8.
+
 **Controls** (`Controls.lean`).
 - The affine branch satisfies the law in every ring, and C1 and C3 hold on it.
 - `1 + u²` violates the law, and its dressed variable with `c = 1/2` is not odd under `h`, so the law cannot be dropped.
@@ -73,15 +96,16 @@ An independent sympy check (`h61_generic.py`) had already confirmed them. The or
 - `I₄ = 2192 = 16 · 137` is reached with `k = 8`.
 - All three residues of Q0 occur.
 
-## Cited, not formalised (Tier L, source not pinned)
+## A literature fact, not formalised (source not pinned, so not yet Tier L)
 
 **The E8 4-design identity.** For every `u ∈ ℝ⁸`, `Σ_{v ∈ roots(E₈)} (v·u)⁴ = 36·|u|⁴`. Here the roots have norm 2,
 and the constant is `3·N·r⁴ / (n(n+2)) = 3·240·4 / 80 = 36`. This is the classical statement that the 240 roots of
-`E₈` form a spherical 7-design, in particular a 4-design (Venkov; Delsarte–Goethals–Seidel). It is not formalised: a
+`E₈` form a spherical 7-design, in particular a 4-design. The attribution to Venkov and to Delsarte–Goethals–Seidel
+is from memory and was not checked against a source. It is not formalised: a
 symbolic identity over 240 vectors is too heavy for this PR, as the order expected.
 
 No source for it is pinned in `papers/foundations/` yet. Pinning one is an open item, and until then the identity
-must not be cited from this repository as Tier L. The producer checked the constant 36 in exact rational arithmetic
+is not Tier L and must not be cited from this repository as such. The producer checked the constant 36 in exact rational arithmetic
 on three random integer vectors. That check is outside the repository and is not a proof.
 
 ## Tier X (a reading, neither proved nor cited)
@@ -102,7 +126,7 @@ imply it. Likewise, "condenser" is a name for the dressed involution and asserts
 
 1. The owner reviews and freezes the statements of `H61H76Glue/Statements.lean`. They are locked in
    `docs/statement_lock.json` (additions only), but the lock is not a freeze.
-2. A second party checks the proofs (G5).
+2. A second party checks the proofs (G5), and a nanoda replay is run if the owner wants Tier A.
 3. Pin a source for the E8 design identity in `papers/foundations/`.
 4. Optionally, state `a₅ = y₅ - ¾·y₁²·y₃` and the closed form of `a₃` in Lean.
 5. Every LeanMaster workspace now clones the RamanujanNeuroSymbolic repository (about 110 MB) when it resolves its

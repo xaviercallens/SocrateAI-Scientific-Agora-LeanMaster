@@ -28,8 +28,8 @@ Three parts.
   `a² + ab + b²` is half the norm of the vector `(a, b)`). For `k ≤ 7`, `I₄` is never `≡ 8 (mod 16)`; for `k = 8`,
   `I₄ ≠ 137`.
 
-Tier A for the statements as written; nothing here is about lattices beyond the arithmetic of the quadratic form, and
-nothing about physics.
+Tier As (kernel-checked, no nanoda replay) for the statements as written; nothing here is about lattices beyond the
+arithmetic of the quadratic form, and nothing about physics.
 -/
 
 open PowerSeries

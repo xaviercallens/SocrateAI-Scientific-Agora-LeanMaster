@@ -5,6 +5,12 @@ import H61H76Glue.Statements
 
 One proof per statement of `Statements.lean`, plus the helper lemmas they need. The upstream theorems are used only
 through the restated `Imported…` statements, whose proofs are the upstream theorems themselves.
+
+Provenance of some helpers (RamanujanNeuroSymbolic v4.2, `f07b163`): no file was copied, but these proofs follow
+upstream ones, generalised from `S⟦x⟧⟦u⟧` to `R⟦X⟧` for any commutative ring `R`: `substHom` (upstream
+`H61Full.substEndo`), `eq_zero_of_X_mul_eq_zero` (`H61Coefficients.eq_zero_of_X_mul_eq_zero`), `subst_inv_eq_of_law`
+and `hMap_subst_hMap` (`H61Coefficients.law_involution`), `law_of_involution` (`H61Coefficients.involution_law`); and,
+in `Controls.lean`, `affine_law` (`H61Coefficients.affine_branch`).
 -/
 
 open PowerSeries
@@ -207,32 +213,26 @@ theorem hasSubst_mobius (c : R) : HasSubst (mobius c) :=
 theorem hasSubst_mobiusInv (c : R) : HasSubst (mobiusInv c) :=
   HasSubst.of_constantCoeff_zero' (constantCoeff_mobiusInv c)
 
-/-- `f(a) = f(0) + a · (shift f)(a)`. -/
+/-- `f(a) = f(0) + a · g(a)` with `g = Σ_p f_{p+1} X^p` (Mathlib's `eq_X_mul_shift_add_const`). -/
 theorem substHom_eq_shift {a : PowerSeries R} (ha : HasSubst a) (f : PowerSeries R) :
-    substHom ha f = C (coeff 0 f) +
-      a * substHom ha (DualScale.Elenchus.Autoresearch.H61Coefficients.shift f) := by
-  conv_lhs => rw [DualScale.Elenchus.Autoresearch.H61Coefficients.shift_spec f]
-  rw [map_add, map_mul, substHom_C, substHom_X]
+    substHom ha f = C (constantCoeff f) + a * substHom ha (mk fun p => coeff (p + 1) f) := by
+  conv_lhs => rw [eq_X_mul_shift_add_const f]
+  rw [map_add, map_mul, substHom_C, substHom_X, add_comm]
 
 theorem constantCoeff_substHom {a : PowerSeries R} (ha : HasSubst a) (h0 : constantCoeff a = 0)
     (f : PowerSeries R) : constantCoeff (substHom ha f) = constantCoeff f := by
-  rw [substHom_eq_shift ha f, map_add, map_mul, h0, zero_mul, add_zero, constantCoeff_C,
-    coeff_zero_eq_constantCoeff_apply]
+  rw [substHom_eq_shift ha f, map_add, map_mul, h0, zero_mul, add_zero, constantCoeff_C]
 
 theorem coeff_one_substHom {a : PowerSeries R} (ha : HasSubst a) (e f : PowerSeries R) (hae : a = X * e) :
     coeff 1 (substHom ha f) = coeff 1 f * coeff 0 e := by
   subst hae
-  rw [substHom_eq_shift ha f, substHom_eq_shift ha, DualScale.Elenchus.Autoresearch.H61Coefficients.coeff_shift,
-    zero_add]
-  have : X * e * (C (coeff 1 f) + X * e *
-      substHom ha (DualScale.Elenchus.Autoresearch.H61Coefficients.shift
-        (DualScale.Elenchus.Autoresearch.H61Coefficients.shift f))) =
-      X * (C (coeff 1 f) * e) + X ^ 2 * (e ^ 2 *
-      substHom ha (DualScale.Elenchus.Autoresearch.H61Coefficients.shift
-        (DualScale.Elenchus.Autoresearch.H61Coefficients.shift f))) := by
-    ring
-  rw [this, map_add, map_add, coeff_succ_X_mul, coeff_C_mul, coeff_X_pow_mul', coeff_C]
-  norm_num
+  have h0 : constantCoeff (X * e) = 0 := by simp
+  have hc := constantCoeff_substHom ha h0 (mk fun p => coeff (p + 1) f)
+  have hmk : constantCoeff (mk fun p => coeff (p + 1) f) = coeff 1 f := by
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_mk]
+  rw [substHom_eq_shift ha f, map_add, mul_assoc, coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply, map_mul,
+    hc, hmk, coeff_C, coeff_zero_eq_constantCoeff_apply]
+  simp [mul_comm]
 
 theorem mobiusInv_subst_mobius (c : R) : (mobiusInv c).subst (mobius c) = X := by
   have hn := congrArg (substHom (hasSubst_mobius c)) (one_sub_mul_inv c)
