@@ -1,4 +1,4 @@
-"""The phase-2 gate must refuse every Lean escape hatch that compiles, not only `sorry`."""
+"""The phase-2 gate must refuse the main Lean escape hatches that compile, not only `sorry`."""
 
 import sys
 from pathlib import Path
@@ -35,3 +35,12 @@ def test_axiom_must_be_a_declaration_not_a_word():
     src = "def axiom_count : Nat := 3\ntheorem t : axiom_count = 3 := rfl\n"
     assert count_escape_hatches(src)["axiom"] == 0
     assert count_escape_hatches("private axiom secret : False\n")["axiom"] == 1
+
+
+def test_variant_spellings_are_counted():
+    # None of these spellings was matched by the first version of the patterns.
+    assert count_escape_hatches("theorem a : 1 = 1 := by decide +native\n")["native_decide"] == 1
+    assert count_escape_hatches("theorem a : 1 = 1 := by bv_decide\n")["native_decide"] == 1
+    assert count_escape_hatches('@[simp, extern "c_fn"] opaque cFn : Nat → Nat\n')["extern"] == 1
+    assert count_escape_hatches("noncomputable axiom cheat : Nat\n")["axiom"] == 1
+    assert count_escape_hatches("@[simp] axiom cheat : 1 = 1\n")["axiom"] == 1

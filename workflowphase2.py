@@ -59,14 +59,16 @@ def verify_xdev_safety() -> bool:
 # whatever it states, and `native_decide` / `implemented_by` / `extern` trust
 # compiled code instead of the kernel. The kernel's `#print axioms` is the
 # authority (it would report sorryAx or the custom axiom); this text scan is the
-# cheap fail-closed floor, the same set GWAYA's Lean oracle rejects.
+# cheap fail-closed floor. It covers the set GWAYA's Lean oracle rejects, plus
+# `decide +native`, `bv_decide`, and modifiers or attributes before `axiom` and
+# `extern`. It lists the main routes, not every possible one.
 ESCAPE_HATCHES = {
     "sorry": r"\bsorry\b",
     "admit": r"\badmit\b",
-    "axiom": r"^\s*(?:private\s+|protected\s+)?axiom\s",
-    "native_decide": r"\bnative_decide\b",
+    "axiom": r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe)\s+)*axiom\s",
+    "native_decide": r"\bnative_decide\b|\+native\b|\bbv_decide\b",
     "implemented_by": r"\bimplemented_by\b",
-    "extern": r"@\[\s*extern\b",
+    "extern": r"@\[[^\]]*\bextern\b",
 }
 
 
