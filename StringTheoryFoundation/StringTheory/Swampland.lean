@@ -52,6 +52,12 @@ theorem unit_state_satisfies_wgc :
   dsimp [satisfiesWGC]
   decide
 
+/-- Theorem: If a state's charge equals its mass, it satisfies the Weak Gravity Conjecture. -/
+theorem wgc_of_charge_eq_mass (s : WGCState) (h : s.charge = s.mass) : satisfiesWGC s := by
+  dsimp [satisfiesWGC]
+  rw [← h]
+  exact Int.le_refl _
+
 /-- Negative control: a state with mass larger than charge fails the WGC bound. -/
 example : ¬ satisfiesWGC ⟨1, 2, by decide⟩ := by
   dsimp [satisfiesWGC]
