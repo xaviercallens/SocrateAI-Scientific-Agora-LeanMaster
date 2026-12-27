@@ -35,14 +35,16 @@ point, a threshold or rule R7.
   is structural.
 - The G_haut′ points use v2's sealed 𝔅 (a404fee), except R0 K = 16, where v3 recomputed it (D6). At every point v3's own
   𝔅 enclosure intersects v2's.
-- Since |ρ| ≤ 10⁻¹⁸, the R0–R2 half of the SUCCÈS is largely set by v2's 𝔅 < 0.
+- |ρ| ≤ 9.3·10⁻¹⁹ at κ₀ on G_haut′ (≤ 1.5·10⁻¹⁷ over [κ₀/4, 4κ₀], maximum at R0 K = 16, κ₀/4; ≤ 2.4·10⁻¹⁶ in R∞, K = 8, κ₀/4).
+  So the R0–R2 half of the SUCCÈS is largely set by v2's 𝔅 < 0. *(Precision added 2026-12-07: an earlier wording gave
+  "|ρ| ≤ 10⁻¹⁸" without saying that it holds at κ₀ only.)*
 - What v3 adds as fresh evidence:
   - the cross term ⟨MV⟩ is negligible and does not invert the sign;
   - R∞, never run before.
 
 Descriptive outputs, which do not decide anything:
 - 𝔇/J is stable in R0 (relative changes of 0.8 % and 0.2 %).
-- The cross term ⟨MV⟩ does not change the sign: 𝔇 ≈ 𝔪𝔅(τ_S, g). |ρ| falls by about a factor of 8 each time K doubles, which matches the
+- The cross term ⟨MV⟩ does not change the sign: 𝔇 ≈ 𝔪𝔅(τ_S, g). From K ≈ 8 upward, |ρ| falls by about a factor of 8 each time K doubles (at R0 K = 1 → 2 the factor is about 1.07), which matches the
   frozen Tier C expectation O(λ⁻³) (protocol §S3.6, "ne compte pas").
 - No 𝔠_P enclosure excludes 0. The writer's Tier C prediction 𝔠_P = 0 is therefore not refuted.
 - There is no "inversion par le terme croisé".

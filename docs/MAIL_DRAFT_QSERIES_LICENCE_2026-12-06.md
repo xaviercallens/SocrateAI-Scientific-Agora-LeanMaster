@@ -2,8 +2,11 @@
 
 **Statut : brouillon pour Xavier, qui l'enverra lui-même s'il le souhaite ; rien n'a été envoyé.**
 
-Destinataires suggérés : les auteurs de arXiv 2607.01544, Kenny Lau (Axiom Math), Seewoo Lee (UC Berkeley) et Ken Ono (Axiom
-Math). Je n'ai pas cherché leurs adresses. Une autre voie possible est une issue GitHub sur `AxiomMath/RogersRamanujan`, ce qui
+Destinataires : les auteurs de arXiv 2607.01544 : Kenny Lau, Seewoo Lee, Ken Ono. Leurs adresses sont imprimées sur la première
+page de la v3 (arXiv 2607.01544v3, 14 août 2026) et ne sont pas recopiées ici.
+
+**Revérifié le 2026-12-07** : toujours aucune licence (`license: null`), et le dernier commit reste `dd2ad2f` (2026-11-24).
+Notre dépendance Lake (`bridges/qseries_v436/`) est toujours épinglée sur `dd2ad2f`. Le texte ci-dessous reste exact. Une autre voie possible est une issue GitHub sur `AxiomMath/RogersRamanujan`, ce qui
 serait public.
 
 Contexte (vérifié le 2026-12-06) :
