@@ -30,10 +30,15 @@ Main kernel-checked theorems (11 core + 2 mandatory negative controls):
    `basisChange(A_N, (A_Nᵀ)⁻¹)`.
 5. `heisenberg_shear_shifts_nilMetric`: exact geometric patch-gluing law
    `A_N · G_nil(b) · A_Nᵀ = G_nil(b + N)` under `z ↦ z + 1`.
-6. `nilmanifold_curvature_eq_hflux_energy`: exact curvature ↔ flux energy duality
-   `-R_Nil(N, R_x, R_y⁻¹, R_z) = (1/12) |H|²(N, R_x, R_y, R_z) = N² / (2 R_x² R_y² R_z²)`.
-7. Mandatory negative controls: `ctl_nilmanifold_curv_strictly_neg` (`N ≠ 0 → R_Nil < 0`)
+6. `nilmanifold_curvature_eq_hflux_energy`: algebraic identity between the two literature formulas
+   `nilRicci` and `hFluxEnergy`,
+   `-nilRicci(N, R_x, R_y⁻¹, R_z) = hFluxEnergy(N, R_x, R_y, R_z) = N² / (2 R_x² R_y² R_z²)`.
+7. Mandatory negative controls: `ctl_nilmanifold_curv_strictly_neg` (`N ≠ 0 → nilRicci < 0`)
    and `ctl_wrong_sign_nilmanifold_fails_buscher` (sign flip in twist breaks `6×6` Buscher law).
+
+What is not proved here: `nilRicci` and `hFluxEnergy` are literature formulas entered as
+definitions. That `nilRicci` is the scalar curvature of `nilMetric`, and that `hFluxEnergy` is
+`(1/12) |H|²` for `H = dB`, is not proved.
 -/
 
 namespace DualScaleStream2.TDuality.NilmanifoldHFlux
@@ -80,11 +85,13 @@ def heisenbergShear (N : ℤ) : Matrix (Fin 3) (Fin 3) ℤ :=
 def heisenbergShearDual (N : ℤ) : Matrix (Fin 3) (Fin 3) ℤ :=
   !![1, 0, 0; -N, 1, 0; 0, 0, 1]
 
-/-- Ricci scalar of the Heisenberg nilmanifold with twist `N` and dual radius `Ry'`. -/
+/-- Ricci scalar of the Heisenberg nilmanifold with twist `N` and dual radius `Ry'`.
+    Literature formula entered as a definition; it is not computed from `nilMetric`. -/
 noncomputable def nilRicci (N Rx Ry' Rz : ℝ) : ℝ :=
   -(N ^ 2 * Ry' ^ 2) / (2 * Rx ^ 2 * Rz ^ 2)
 
-/-- NS–NS 3-form flux energy density `(1/12) |H|²` on `T³` with `H_{012} = N`. -/
+/-- NS–NS 3-form flux energy density `(1/12) |H|²` on `T³` with `H_{012} = N`.
+    Literature formula entered as a definition; it is not derived from `H`. -/
 noncomputable def hFluxEnergy (N Rx Ry Rz : ℝ) : ℝ :=
   N ^ 2 / (2 * Rx ^ 2 * Ry ^ 2 * Rz ^ 2)
 
@@ -191,16 +198,16 @@ theorem heisenberg_shear_shifts_nilMetric (N : ℤ) (Rx Ry Rz b : ℝ) :
     simp [heisenbergShear, nilMetric, Matrix.mul_apply, Fin.sum_univ_three] <;>
     ring
 
-/-- Exact curvature ↔ `H`-flux energy duality under `Ry' = Ry⁻¹`:
-    `-R_Nil(N, Rx, Ry⁻¹, Rz) = (1/12) |H|²(N, Rx, Ry, Rz)`. -/
+/-- Algebraic identity between the two literature formulas `nilRicci` and `hFluxEnergy` under
+    `Ry' = Ry⁻¹`: `-nilRicci N Rx Ry⁻¹ Rz = hFluxEnergy N Rx Ry Rz`. -/
 theorem nilmanifold_curvature_eq_hflux_energy {N Rx Ry Rz : ℝ}
     (hRx : Rx ≠ 0) (hRy : Ry ≠ 0) (hRz : Rz ≠ 0) :
     -nilRicci N Rx (Ry⁻¹) Rz = hFluxEnergy N Rx Ry Rz := by
   unfold nilRicci hFluxEnergy
   field_simp
 
-/-- Negative control 1: non-zero twist `N ≠ 0` forces strictly negative scalar curvature
-    `R_Nil < 0`, ruling out a flat 3-torus. -/
+/-- Negative control 1: a non-zero twist `N ≠ 0` makes the formula `nilRicci` strictly negative.
+    That this formula is the scalar curvature of `nilMetric` is not proved here. -/
 theorem ctl_nilmanifold_curv_strictly_neg {N Rx Ry' Rz : ℝ}
     (hN : N ≠ 0) (hRx : Rx ≠ 0) (hRy' : Ry' ≠ 0) (hRz : Rz ≠ 0) :
     nilRicci N Rx Ry' Rz < 0 := by

@@ -31,12 +31,12 @@ theorems underlying the 128-bit Arb canonical mass-spectrum certificates (`R3b`,
      *Honest scope:* off-diagonal kinetic cross-terms `K₁₂ ≠ 0` and 11D EFT corrections remain outside
      the block-diagonal theorem.
 
-3. **`dS₄` Complementary-Series Equivalence & `R3b` Certified Witness:**
+3. **`dS₄` Complementary-Series Equivalence & `R3b` Conditional Witness:**
    - `ds4_complementary_series_iff`, `ds4_roots_satisfy_poly`, `ds4_complementary_edge_collapse`,
      `ds4_deltaMinus_strictMono`.
-   - `s2_near_saddle_complementary_witness`: plugs the 128-bit Arb bounds for
-     `POS_S2_near_saddle_10025` (`m₁^Schur / H₄ ∈ [1.33163, 1.33242]`) directly into the kernel
-     to prove `Δ₋ ∈ (0.809, 0.812)` and `Δ₊ ∈ (2.188, 2.191)`.
+   - `s2_near_saddle_complementary_witness`: takes the 128-bit Arb bounds for
+     `POS_S2_near_saddle_10025` (`m₁^Schur / H₄ ∈ [1.33163, 1.33242]`) as hypotheses and
+     proves `Δ₋ ∈ (0.809, 0.812)` and `Δ₊ ∈ (2.188, 2.191)`. Lean does not check the enclosure.
    - Five compiled negative controls (`ctl_principal_series_no_real_dim`,
      `ctl_edge_three_halves_no_strict_complementary`, `ctl_s1_witness_in_principal_series`,
      `ctl_schur_equal_when_uncoupled`, `ctl_courant_fischer_fails_along_v1`).
@@ -317,7 +317,7 @@ theorem block_diagonal_kinetic_preserves_complementary {n m : ℕ}
   have hle := (block_diagonal_kinetic_le_schur A B D K₁ K₂ hV hD hDdet hK₁ hK₂ hu hSchurNN).1
   exact lt_of_le_of_lt hle hComp
 
-/-! ### 3. `dS₄` Complementary-Series Equivalence & `R3b` Arb-Certified Witness -/
+/-! ### 3. `dS₄` Complementary-Series Equivalence & `R3b` Conditional Witness -/
 
 /-- Exact `dS₄` complementary-series equivalence: for `μ = m / H₄ > 0`, a strictly sub-edge real
     conformal dimension `Δ < 3/2` solving `Δ (3 - Δ) = μ²` exists iff `μ < 3/2`. -/
@@ -378,8 +378,9 @@ theorem ds4_deltaMinus_strictMono {μ₁ μ₂ : ℝ} (h1 : 0 < μ₁) (h12 : μ
   unfold ds4DeltaMinus
   linarith
 
-/-- **Kernel-Verified `R3b` Witness (`POS_S2_near_saddle_10025`):** Under the 128-bit Arb certified
-    enclosure `m₁^Schur / H₄ ∈ [1.33163, 1.33242]` (`arb_s2_spectrum_cert.json`, `163affc0`),
+/-- **Consequence of the `R3b` enclosure (`POS_S2_near_saddle_10025`):** if `μ = m₁^Schur / H₄`
+    lies in the 128-bit Arb enclosure `[1.33163, 1.33242]` (`arb_s2_spectrum_cert.json`,
+    `163affc0`), which is a hypothesis here and is not checked by Lean, then
     the mode lies strictly inside the `dS₄` complementary series with
     `Δ₋ ∈ (0.809, 0.812)` and `Δ₊ ∈ (2.188, 2.191)`. -/
 theorem s2_near_saddle_complementary_witness {μ : ℝ}
