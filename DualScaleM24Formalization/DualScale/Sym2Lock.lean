@@ -32,7 +32,7 @@ certifying exact scale invariance of the dynamical spectrum across scale transit
 - **Cosmological Perturbation Transfer:** Maps microscopic sub-Planckian quantum vacuum fluctuations directly onto macroscopic cosmic microwave background (CMB) power spectra.
 - **Exact Black Hole Area Quantization:** Explains why macroscopic horizon area $A \sim 4 G \hbar \ln(k)$ scales discretely from microscopic fermionic creation operators.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.DualScale

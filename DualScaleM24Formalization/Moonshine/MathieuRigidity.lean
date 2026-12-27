@@ -33,7 +33,7 @@ The integer $27720$ is the **BPS character lock**, certifying that this ratio is
 - **Topological Holography:** Connects 2D conformal field theory on $K3$ to the binary Golay code $\mathcal{G}_{24}$ and quantum error-correcting codes in AdS/CFT.
 - **Mock Modular Forms:** Bridges the physics of BPS states to the theory of Ramanujan mock theta functions and Rademacher expansions.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.Moonshine

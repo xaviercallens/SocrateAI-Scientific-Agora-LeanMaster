@@ -33,7 +33,7 @@ This identity represents the fundamental topological obstruction to the existenc
 - **Twisted K-Theory & D-Brane Charges:** Underpins the topological isomorphism of $H$-twisted K-theory groups $K^\ast_H(E) \cong K^{\ast+1}_{\hat{H}}(\hat{E})$ classifying non-perturbative D-brane charges.
 - **Non-Geometric Fluxes:** When $c_1(E) \smile c_1(\hat{E}) \ne 0$, T-duality exits standard differential geometry into non-commutative tori and non-geometric $R$-flux backgrounds.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.Moonshine.GysinSequence

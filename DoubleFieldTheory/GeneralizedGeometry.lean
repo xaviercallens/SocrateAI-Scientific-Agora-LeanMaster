@@ -25,7 +25,7 @@ which satisfies the $O(D, D)$ duality condition $\mathcal{H}^T \eta \mathcal{H} 
 - **Non-Geometric Fluxes:** Provides the mathematical foundation for $T$-folds and non-geometric flux vacua ($R$-flux and $Q$-flux), essential for moduli stabilization.
 - **Singularity Resolution:** Eliminates unphysical coordinate singularities in cosmological collapse via doubled coordinate covariance.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.GeneralizedGeometry
@@ -169,6 +169,12 @@ def BTwist (b : Int) : Mat2 :=
 The $B$-field twist preserves the split-signature metric $\eta$:
 $$(e^B)^T \eta e^B = \eta$$
 confirming that shifting the NS-NS 2-form is an exact generalized isometry.
+
+**Scope warning.** The statement below checks the two off-diagonal entries only. The
+diagonal entry of `(e^B)ᵀ η e^B` is `2b`, so in this `D = 1` model the matrix identity
+holds only for `b = 0` (`ODDIntegerClassification.btwist_isODD_iff`). An antisymmetric
+`B` has no component in `D = 1`; the genuine B-shift invariance is
+`OddMetricInvariance.eta2_bShear_invariant` (`D = 2`).
 -/
 theorem btwist_preserves_eta (b : Int) :
     (MatMul (MatTranspose (BTwist b)) (MatMul ODD_Eta (BTwist b))).b = ODD_Eta.b ∧

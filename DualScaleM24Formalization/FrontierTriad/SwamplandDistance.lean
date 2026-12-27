@@ -32,7 +32,7 @@ The lower bound $\rho \ge 10$ ensures non-perturbative de Sitter stability again
 - **UV Cutoff Collapse:** Demonstrates that attempting to tune string moduli to extreme limits triggers a dual tower collapse, restoring T-duality covariance.
 - **Moduli Stabilization:** Guides the construction of phenomenologically viable, anomaly-free string vacua.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace SocrateAI.FrontierTriad

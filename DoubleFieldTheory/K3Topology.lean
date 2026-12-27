@@ -30,7 +30,7 @@ The two zero-modes correspond to the two covariantly constant parallel Killing s
 - **Heterotic / Type IIA Duality:** The $\Gamma^{3, 19}$ lattice is the classical moduli space $O(3, 19) / (O(3) \times O(19))$ dual to heterotic strings on $T^4$.
 - **Tadpole Constraint:** The Euler number $\chi = 24$ sets the D-brane charge cancellation condition $N_{D9} = 24$.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.K3Topology

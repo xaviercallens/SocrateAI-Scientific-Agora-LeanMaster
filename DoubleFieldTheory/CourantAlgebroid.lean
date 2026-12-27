@@ -29,7 +29,7 @@ To preserve the gauge algebra and ensure closure of the generalized Lie derivati
 $$\eta^{MN} \partial_M \Phi \, \partial_N \Psi = 0 \iff \frac{\partial \Phi}{\partial x^i} \frac{\partial \Psi}{\partial \tilde{x}_i} + \frac{\partial \Phi}{\partial \tilde{x}_i} \frac{\partial \Psi}{\partial x^i} = 0$$
 Choosing the physical frame $\tilde{\partial}^i = 0$ collapses the doubled theory onto standard supergravity on $M$.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.CourantAlgebroid

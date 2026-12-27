@@ -42,7 +42,7 @@ and mathematical notations mirroring standard theoretical physics literature:
    $$\partial_M \Phi \, \partial^M \Psi \equiv \eta^{MN} \partial_M \Phi \, \partial_N \Psi = 0$$
    Written as `∂_M Φ ∂^M Ψ`.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.PhysicsDSL

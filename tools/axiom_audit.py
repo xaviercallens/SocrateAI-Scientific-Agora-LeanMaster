@@ -78,10 +78,12 @@ def main() -> int:
             print("   ", ln)
         return 2
 
-    blocks = re.split(r"(?='[^']+' (?:depends on axioms|does not depend on any axioms))", out)
+    # A declaration name may contain primes (`ext_iff'`, `foo'_aux`), so the name is "no white space" between
+    # quotes, and the opening quote must not follow a non-space character (it would be a prime inside a name).
+    blocks = re.split(r"(?<!\S)(?='\S+' (?:depends on axioms|does not depend on any axioms))", out)
     results = {}
     for blk in blocks:
-        m = re.match(r"'([^']+)' (depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", blk.strip(), re.S)
+        m = re.match(r"'(\S+)' (depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", blk.strip(), re.S)
         if m:
             axioms = {a.strip() for a in (m.group(3) or "").replace("\n", " ").split(",") if a.strip()}
             results[m.group(1)] = axioms
