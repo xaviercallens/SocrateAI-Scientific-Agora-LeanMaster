@@ -13,15 +13,12 @@ this engine coordinates the cycle of:
 """
 
 import argparse
-import csv
 import json
-import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Dict, Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 AUTORESEARCH_DIR = PROJECT_ROOT / "leanautoresearch"
@@ -30,7 +27,7 @@ LEDGER_JSONL = PROJECT_ROOT / "ledger.jsonl"
 LEDGER_MD = PROJECT_ROOT / "LEDGER.md"
 
 sys.path.insert(0, str(AUTORESEARCH_DIR))
-from prepare import OPEN_PROBLEMS, verify_safety_invariants
+from prepare import verify_safety_invariants
 from evaluator import LeanEvaluator
 from prover import get_active_experiments
 
