@@ -30,6 +30,11 @@ theorem dual_pair_symmetric (L_star L L_dual : Int)
   rw [Int.mul_comm]
   exact h
 
+/-- Theorem: Dual pairing symmetry holds as an equivalence. -/
+theorem dual_pair_symmetric_iff (L_star L L_dual : Int) :
+    isDualPair L_star L L_dual ↔ isDualPair L_star L_dual L := by
+  constructor <;> intro h <;> exact dual_pair_symmetric _ _ _ h
+
 /-- Theorem: The crossover scale L* is self-dual: L* · L* = L*². -/
 theorem self_dual_at_crossover (L_star : Int) :
     isDualPair L_star L_star L_star := by

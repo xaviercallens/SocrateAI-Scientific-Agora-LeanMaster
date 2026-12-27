@@ -188,4 +188,10 @@ theorem self_dual_symmetric (alpha : PosScale) :
   dsimp [scaleEq, buscherDual]
   ac_rfl
 
+/-- Positive control: two different representations of the same scale are equal. -/
+example : scaleEq ⟨2, 4, by decide, by decide⟩ ⟨1, 2, by decide, by decide⟩ := by decide
+
+/-- Negative control: the negation of scaleEq for two scales that are different rationals. -/
+example : ¬ scaleEq ⟨1, 2, by decide, by decide⟩ ⟨3, 4, by decide, by decide⟩ := by decide
+
 end SocrateAI.DualScale

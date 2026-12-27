@@ -52,4 +52,9 @@ theorem unit_state_satisfies_wgc :
   dsimp [satisfiesWGC]
   decide
 
+/-- Negative control: a state with mass larger than charge fails the WGC bound. -/
+example : ¬ satisfiesWGC ⟨1, 2, by decide⟩ := by
+  dsimp [satisfiesWGC]
+  decide
+
 end StringTheory.Foundation.StringTheory.Swampland

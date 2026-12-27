@@ -80,4 +80,10 @@ theorem k3_signature_sum_eq_b2 : k3SignaturePos + k3SignatureNeg = b2FromHodge k
 theorem k3_lattice_rank_eq_b2 : k3LatticeRank {} = b2FromHodge k3HodgeDiamond := by
   rfl
 
+/-- Positive control: with one E₈ lattice instead of two the rank is 3 × 2 + 1 × 8 = 14. -/
+example : k3LatticeRank { numE8Lattices := 1 } = 14 := rfl
+
+/-- Negative control: that decomposition does not have the rank 22 of the K3 lattice. -/
+example : k3LatticeRank { numE8Lattices := 1 } ≠ 22 := by decide
+
 end StringTheory.Foundation.K3.K3Surfaces

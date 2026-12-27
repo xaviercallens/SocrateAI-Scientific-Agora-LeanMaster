@@ -18,7 +18,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import List
 
 ENGINE_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ENGINE_DIR / "dag_manifest.json"
@@ -29,7 +29,7 @@ class AtlasIngestor:
     def __init__(self, manifest_path: Path = MANIFEST_PATH):
         self.manifest_path = manifest_path
         if self.manifest_path.exists():
-            with open(self.manifest_path, "r", encoding="utf-8") as f:
+            with open(self.manifest_path, encoding="utf-8") as f:
                 self.manifest = json.load(f)
         else:
             self.manifest = {"framework": "Prove2Me", "cards": []}

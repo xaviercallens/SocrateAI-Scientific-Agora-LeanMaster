@@ -11,14 +11,12 @@ Extracts, structures, and links the massive Lean 4 foundational corpora and pape
 - Foundational Physics Papers (Witten 1995, Vafa 2005, Strominger SYZ 1996)
 """
 
-import os
 import re
 import json
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any
 
 from leangraph.cache import LeanCacheManager
-from leangraph.types import DeclType, EdgeKind
 
 PAPERS_METADATA = [
     {
@@ -409,7 +407,7 @@ class BaseLeanGraphBuilder:
         print(f"\n📦 Successfully generated BaseLean4 Graph in {out_dir}/:")
         print(f"  - Total Nodes: {graph_data['total_nodes']} ({graph_data['papers_count']} papers, {graph_data['repositories_count']} repos)")
         print(f"  - Total Edges: {graph_data['total_edges']}")
-        print(f"  - Output Artifacts: JSON, NDJSON, DOT, GEXF, JSONL, and HTML Explorer\n")
+        print("  - Output Artifacts: JSON, NDJSON, DOT, GEXF, JSONL, and HTML Explorer\n")
 
     def _export_html(self, graph_data: Dict[str, Any], out_file: Path):
         nodes_js = json.dumps(graph_data["nodes"])
