@@ -72,6 +72,14 @@ def k3SignatureNeg : Nat := 19
 theorem k3_signature_is_minus_16 : (k3SignaturePos : Int) - (k3SignatureNeg : Int) = -16 := by
   rfl
 
+/-- Theorem: The sum of the signature components equals the second Betti number from Hodge numbers. -/
+theorem k3_signature_sum_eq_b2 : k3SignaturePos + k3SignatureNeg = b2FromHodge k3HodgeDiamond := by
+  rfl
+
+/-- Theorem: The rank of the standard K3 lattice decomposition equals the second Betti number from Hodge numbers. -/
+theorem k3_lattice_rank_eq_b2 : k3LatticeRank {} = b2FromHodge k3HodgeDiamond := by
+  rfl
+
 /-- Positive control: with one E₈ lattice instead of two the rank is 3 × 2 + 1 × 8 = 14. -/
 example : k3LatticeRank { numE8Lattices := 1 } = 14 := rfl
 
