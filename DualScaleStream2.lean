@@ -40,3 +40,4 @@ import DualScaleStream2.FrontierDS.TwistedCasimir
 import DualScaleStream2.FrontierDS.CoupledWindow
 import DualScaleStream2.FrontierDS.CoupledSaddleNode
 import DualScaleStream2.FrontierDS.BlockSchurBridge
+import DualScaleStream2.FrontierDS.DS4SpectralBridge
