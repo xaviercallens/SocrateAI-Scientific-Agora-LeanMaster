@@ -16,6 +16,13 @@ package «SocrateAI-Scientific-Agora-LeanMaster» where
 -- History: v4.33.1 (commit 0df444a3…) until the 2026-09-19 migration. See docs/INFRA_SETUP.md.
 require "leanprover-community" / "mathlib" @ git "v4.34.0-rc2"
 
+-- RamanujanNeuroSymbolic release v4.2 (merge commit f07b163), Lake package `dualscale` in `dualscale/lean`:
+-- the H61 involution law and coefficient tower, and the H76 Loeschian-square results, imported by `H61H76Glue`.
+-- Same toolchain (v4.34.0-rc2) and same Mathlib revision (85e3a25) as this project; pinned to the commit, not to a branch.
+require dualscale from git
+  "https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic" @
+    "f07b163d29e8ccc1df0b13db6831464a139a55a2" / "dualscale/lean"
+
 -- === Mathlib-free libraries (the verified Tier A core; build with zero packages) ===
 
 @[default_target]
@@ -65,6 +72,14 @@ lean_lib «DualScaleP0» where
 
 lean_lib «QSeriesBridge» where
   roots := #[`QSeriesBridge]
+
+-- === PR 2A of the owner's H61 & H76 programme (order of 2026-12-27): glue to RamanujanNeuroSymbolic v4.2 ===
+-- The dressed involution of H61 ("condenser") and the quartic obstruction on A₂^k (H76), on top of the
+-- `dualscale` dependency above. Statement wording not yet frozen by the owner.
+-- Not a default_target; build with `lake build H61H76Glue`.
+
+lean_lib «H61H76Glue» where
+  roots := #[`H61H76Glue]
 
 -- === Stream 3: micro/macro dual-scale cosmology pilot ===
 -- Separate `lean_lib` so a Stream 3 failure never turns Streams 1/2 red; imports neither.
