@@ -56,6 +56,13 @@ structure SixDSupersymmetry where
   chiralLeft : Nat := 1
   chiralRight : Nat := 1
 
+/--
+### DEFAULT INSTANCE: Six-Dimensional Supersymmetry
+**Field Values:** Spacetime dimension 6, 16 real supercharges (32/2), one left and one right chirality.
+
+**RAG & Graph Indexing:**
+- `@concept: SixDSupersymmetry`
+-/
 def defaultSixDSusy : SixDSupersymmetry := {}
 
 /--
@@ -134,6 +141,13 @@ structure DualityLattice where
   t4_gauge : Nat := 20
 deriving Repr, DecidableEq
 
+/--
+### DEFAULT INSTANCE: String-String Duality Lattice
+**Field Values:** b₂(K3) = 22, 4 momentum directions, 20 gauge directions.
+
+**RAG & Graph Indexing:**
+- `@concept: DualityLattice`
+-/
 def defaultDualityLattice : DualityLattice := {}
 
 /--
