@@ -17,6 +17,7 @@ import DualScaleStream2.TDuality.SL2Product
 import DualScaleStream2.TDuality.NilmanifoldHFlux
 import DualScaleStream2.TDuality.NonGeometricQFlux
 import DualScaleStream2.TDuality.NonGeometricRFlux
+import DualScaleStream2.TDuality.TFoldBlackHoleBridge
 import DualScaleStream2.DFT.GeneralizedMetric
 import DualScaleStream2.DFT.BShift
 import DualScaleStream2.DFT.SectionCondition
